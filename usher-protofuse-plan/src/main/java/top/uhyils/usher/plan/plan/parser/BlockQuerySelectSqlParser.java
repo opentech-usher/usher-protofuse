@@ -1,0 +1,292 @@
+package top.uhyils.usher.plan.plan.parser;
+
+import com.alibaba.druid.sql.ast.SQLExpr;
+import com.alibaba.druid.sql.ast.expr.SQLAllColumnExpr;
+import com.alibaba.druid.sql.ast.expr.SQLBinaryOpExpr;
+import com.alibaba.druid.sql.ast.expr.SQLBinaryOperator;
+import com.alibaba.druid.sql.ast.expr.SQLBooleanExpr;
+import com.alibaba.druid.sql.ast.expr.SQLCastExpr;
+import com.alibaba.druid.sql.ast.expr.SQLCharExpr;
+import com.alibaba.druid.sql.ast.expr.SQLIdentifierExpr;
+import com.alibaba.druid.sql.ast.expr.SQLMethodInvokeExpr;
+import com.alibaba.druid.sql.ast.expr.SQLNullExpr;
+import com.alibaba.druid.sql.ast.expr.SQLPropertyExpr;
+import com.alibaba.druid.sql.ast.expr.SQLQueryExpr;
+import com.alibaba.druid.sql.ast.expr.SQLVariantRefExpr;
+import com.alibaba.druid.sql.ast.statement.SQLJoinTableSource.JoinType;
+import com.alibaba.druid.sql.ast.statement.SQLSelect;
+import com.alibaba.druid.sql.ast.statement.SQLSelectItem;
+import com.alibaba.druid.sql.ast.statement.SQLSelectQuery;
+import com.alibaba.druid.sql.ast.statement.SQLSelectStatement;
+import com.alibaba.druid.sql.dialect.mysql.ast.expr.MySqlCharExpr;
+import com.alibaba.druid.sql.dialect.mysql.ast.statement.MySqlSelectQueryBlock;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import top.uhyils.usher.plan.exception.SqlParseException;
+import top.uhyils.usher.plan.plan.BinarySqlPlanImpl;
+import top.uhyils.usher.plan.plan.PlanFactory;
+import top.uhyils.usher.plan.plan.SqlPlan;
+import top.uhyils.usher.plan.plan.query.BlockQuerySelectSqlPlan;
+import top.uhyils.usher.plan.plan.query.MethodInvokePlan;
+import top.uhyils.usher.plan.plan.query.impl.ResultMappingPlanImpl;
+import top.uhyils.usher.plan.pojo.SqlTableSourceBinaryTreeInfo;
+import top.uhyils.usher.plan.sql.UsherSQLSelectItem;
+
+
+/**
+ * 常规查询语句解析类
+ *
+ * @author uhyils <247452312@qq.com>
+ * @version 1.0
+ * @date 文件创建日期 2021年11月20日 14时18分
+ */
+public class BlockQuerySelectSqlParser extends AbstractSelectSqlParser {
+
+
+    public BlockQuerySelectSqlParser() {
+    }
+
+    @Override
+    protected boolean doCanParse(SQLSelectStatement sql) {
+        SQLSelectQuery query = sql.getSelect().getQuery();
+        return query instanceof MySqlSelectQueryBlock;
+    }
+
+    @Override
+    protected List<SqlPlan> doParse(SQLSelectStatement sql, Map<String, String> headers) {
+        return parseSelect(sql.getSelect(), headers);
+    }
+
+    private List<UsherSQLSelectItem> parseSelectList(List<SqlPlan> planResults, List<SQLSelectItem> selectList, Map<String, String> headers) {
+        List<UsherSQLSelectItem> result = new ArrayList<>();
+        for (int i = 0; i < selectList.size(); i++) {
+            SQLSelectItem t = selectList.get(i);
+            // 解析语句块
+            UsherSQLSelectItem sqlSelectItems = parseSelectListItem(planResults, i, headers, t);
+            result.add(sqlSelectItems);
+        }
+        return result;
+    }
+
+    /**
+     * 解析可作为单个字段的语句块
+     *
+     * @param result     之前的结果
+     * @param index      语句块index
+     * @param headers
+     * @param selectItem 语句块
+     *
+     * @return
+     */
+    private UsherSQLSelectItem parseSelectListItem(List<SqlPlan> result, int index, Map<String, String> headers, SQLSelectItem selectItem) {
+        SQLExpr expr = selectItem.getExpr();
+        UsherSQLSelectItem expr1 = parseExpr(result, index, headers, selectItem, expr);
+        if (expr1 != null) {
+            return expr1;
+        }
+        throw new SqlParseException("查询报错,暂不支持类型:" + expr.getClass().getName() + ",内容为:" + selectItem);
+    }
+
+
+    /**
+     * 解析可作为单个字段的语句块
+     *
+     * @param result     之前的结果
+     * @param index      语句块index
+     * @param headers
+     * @param selectItem 语句块
+     *
+     * @return
+     */
+    private UsherSQLSelectItem parseExpr(List<SqlPlan> result, int index, Map<String, String> headers, SQLSelectItem selectItem, SQLExpr expr) {
+        // 查询参数的,或者查询常规,直接返回
+        if (expr instanceof SQLVariantRefExpr || (expr instanceof SQLPropertyExpr && ((SQLPropertyExpr) expr).getOwner() instanceof SQLVariantRefExpr)
+            || expr instanceof SQLPropertyExpr || expr instanceof SQLIdentifierExpr || expr instanceof SQLAllColumnExpr) {
+            return new UsherSQLSelectItem(expr, selectItem.getAlias(), selectItem);
+        }
+        if (expr instanceof SQLQueryExpr) {
+            String sql = expr.toString();
+            SqlPlan newPlan = reExecute(sql, headers, plans -> {
+                if (plans == null || plans.size() != 1) {
+                    throw new SqlParseException("子查询不唯一");
+                }
+                return plans.get(0);
+            });
+            result.add(newPlan);
+            return new UsherSQLSelectItem(new SQLIdentifierExpr("&" + newPlan.getId()), selectItem.getAlias(), selectItem);
+        }
+        if (expr instanceof SQLMethodInvokeExpr) {
+            SQLMethodInvokeExpr sqlMethodInvokeExpr = (SQLMethodInvokeExpr) expr;
+            String methodName = sqlMethodInvokeExpr.getMethodName();
+            List<SQLExpr> arguments = sqlMethodInvokeExpr.getArguments();
+            List<SQLExpr> newArguments = parseMethodArgument(result, headers, arguments);
+            MethodInvokePlan newPlan = PlanFactory.buildMethodInvokePlan(headers, index, methodName, newArguments, sqlMethodInvokeExpr);
+            result.add(newPlan);
+            return new UsherSQLSelectItem(new SQLIdentifierExpr("&" + newPlan.getId()), selectItem.getAlias(), selectItem, newPlan.getMethodEnum());
+        }
+        if (expr instanceof SQLBinaryOpExpr) {
+            SQLBinaryOpExpr binaryOpExpr = (SQLBinaryOpExpr) expr;
+            List<SQLExpr> sqlExprs = parseMethodArgument(result, headers, Arrays.asList(binaryOpExpr.getLeft(), binaryOpExpr.getRight()));
+            BinarySqlPlanImpl newPlan = new BinarySqlPlanImpl(headers, sqlExprs.get(0), binaryOpExpr.getOperator(), sqlExprs.get(1));
+            result.add(newPlan);
+            return new UsherSQLSelectItem(new SQLIdentifierExpr("&" + newPlan.getId()), selectItem.getAlias(), selectItem);
+        }
+        /**
+         * 这里修改需要对应{@link ResultMappingPlanImpl#makeOther()}中字段映射的逻辑
+         */
+        if (expr instanceof SQLCharExpr || expr instanceof SQLNullExpr || expr instanceof SQLBooleanExpr) {
+            return new UsherSQLSelectItem(expr, selectItem.getAlias(), selectItem);
+        }
+        if (expr instanceof SQLCastExpr) {
+            return parseExpr(result, index, headers, selectItem, ((SQLCastExpr) expr).getExpr());
+        }
+        return null;
+    }
+
+    /**
+     * 解析方法参数
+     *
+     * @param plans
+     * @param arguments
+     */
+    private List<SQLExpr> parseMethodArgument(List<SqlPlan> plans, Map<String, String> headers, List<SQLExpr> arguments) {
+        List<SQLExpr> result = new ArrayList<>(arguments.size());
+        for (int i = 0; i < arguments.size(); i++) {
+            SQLExpr argument = arguments.get(i);
+            if (argument instanceof SQLMethodInvokeExpr) {
+                SQLMethodInvokeExpr sqlMethodInvokeExpr = (SQLMethodInvokeExpr) argument;
+                String methodName = sqlMethodInvokeExpr.getMethodName();
+                List<SQLExpr> argumentsItem = sqlMethodInvokeExpr.getArguments();
+                List<SQLExpr> newArgumentsItem = parseMethodArgument(plans, headers, argumentsItem);
+                SqlPlan newPlan = PlanFactory.buildMethodInvokePlan(headers, i, methodName, newArgumentsItem, sqlMethodInvokeExpr);
+                plans.add(newPlan);
+                result.add(new MySqlCharExpr("&" + newPlan.getId()));
+            } else if (argument instanceof SQLBinaryOpExpr) {
+                SQLBinaryOpExpr binaryOpExpr = (SQLBinaryOpExpr) argument;
+                SQLExpr left = binaryOpExpr.getLeft();
+                SQLBinaryOperator operator = binaryOpExpr.getOperator();
+                SQLExpr right = binaryOpExpr.getRight();
+                List<SQLExpr> leftSqlExpr = parseMethodArgument(plans, headers, Arrays.asList(left));
+                List<SQLExpr> rightSqlExpr = parseMethodArgument(plans, headers, Arrays.asList(right));
+                SqlPlan newPlan = PlanFactory.buildBinarySqlPlan(headers, leftSqlExpr.get(leftSqlExpr.size() - 1), operator, rightSqlExpr.get(rightSqlExpr.size() - 1));
+                plans.add(newPlan);
+                result.add(new MySqlCharExpr("&" + newPlan.getId()));
+            } else {
+                result.add(argument);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * 制作执行计划 同时也会将生成的执行计划添加到参数plans中
+     *
+     * @param froms 目标表(多个)
+     *
+     * @return 此次制作执行计划新生成的执行计划
+     */
+    private List<SqlPlan> makeMainPlan(List<SqlPlan> plans, SqlTableSourceBinaryTreeInfo froms, Map<String, String> headers) {
+        List<SqlPlan> resultPlan = new ArrayList<>();
+        if (froms.isLevel()) {
+            SqlPlan sqlPlan = PlanFactory.buildBlockQuerySelectSqlPlan(froms, headers, new HashMap<>());
+            resultPlan.add(sqlPlan);
+            plans.add(sqlPlan);
+            return resultPlan;
+        } else {
+            JoinType joinType = froms.getJoinType();
+
+            switch (joinType) {
+                case INNER_JOIN:
+                    return makeInnerJoin(plans, froms, headers);
+                case LEFT_OUTER_JOIN:
+                    return makeLeftJoin(plans, froms, headers);
+                case RIGHT_OUTER_JOIN:
+                    return makeRightJoin(plans, froms, headers);
+                default:
+                    throw new SqlParseException("无指定连表方案");
+            }
+        }
+    }
+
+    private List<SqlPlan> makeRightJoin(List<SqlPlan> plans, SqlTableSourceBinaryTreeInfo froms, Map<String, String> headers) {
+        List<SqlPlan> resultPlan = new ArrayList<>();
+        List<SqlPlan> rightPlan = makeMainPlan(plans, froms.getRightTree(), headers);
+        resultPlan.addAll(rightPlan);
+        plans.addAll(rightPlan);
+        List<SqlPlan> leftPlan = makeMainPlan(plans, froms.getLeftTree(), headers);
+        resultPlan.addAll(leftPlan);
+        plans.addAll(leftPlan);
+
+        long leftPlanId = leftPlan.get(leftPlan.size() - 1).getId();
+        long rightPlanId = rightPlan.get(rightPlan.size() - 1).getId();
+
+        SqlPlan sqlPlan = PlanFactory.buildRightJoinSqlPlan(headers, froms, leftPlanId, rightPlanId);
+        resultPlan.add(sqlPlan);
+        plans.add(sqlPlan);
+        return resultPlan;
+    }
+
+    private List<SqlPlan> makeLeftJoin(List<SqlPlan> plans, SqlTableSourceBinaryTreeInfo froms, Map<String, String> headers) {
+        List<SqlPlan> resultPlan = new ArrayList<>();
+        List<SqlPlan> leftPlan = makeMainPlan(plans, froms.getLeftTree(), headers);
+        resultPlan.addAll(leftPlan);
+        List<SqlPlan> rightPlan = makeMainPlan(plans, froms.getRightTree(), headers);
+        resultPlan.addAll(rightPlan);
+
+        long leftPlanId = leftPlan.get(leftPlan.size() - 1).getId();
+        long rightPlanId = rightPlan.get(rightPlan.size() - 1).getId();
+        SqlPlan sqlPlan = PlanFactory.buildLeftJoinSqlPlan(headers, froms, leftPlanId, rightPlanId);
+        resultPlan.add(sqlPlan);
+        plans.add(sqlPlan);
+        return resultPlan;
+    }
+
+    private List<SqlPlan> makeInnerJoin(List<SqlPlan> plans, SqlTableSourceBinaryTreeInfo froms, Map<String, String> headers) {
+        List<SqlPlan> resultPlan = new ArrayList<>();
+        List<SqlPlan> leftPlan = makeMainPlan(plans, froms.getLeftTree(), headers);
+        resultPlan.addAll(leftPlan);
+        plans.addAll(leftPlan);
+        List<SqlPlan> rightPlan = makeMainPlan(plans, froms.getRightTree(), headers);
+        resultPlan.addAll(rightPlan);
+        plans.addAll(rightPlan);
+        long leftPlanId = leftPlan.get(leftPlan.size() - 1).getId();
+        long rightPlanId = rightPlan.get(rightPlan.size() - 1).getId();
+
+        SqlPlan sqlPlan = PlanFactory.buildInnerJoinSqlPlan(headers, froms, leftPlanId, rightPlanId);
+        resultPlan.add(sqlPlan);
+        plans.add(sqlPlan);
+        return resultPlan;
+    }
+
+
+    /**
+     * 解析select语句
+     *
+     * @param select
+     *
+     * @return
+     */
+    private List<SqlPlan> parseSelect(SQLSelect select, Map<String, String> headers) {
+        // 1. 处理where中的子查询
+        MySqlSelectQueryBlock query = (MySqlSelectQueryBlock) select.getQuery();
+        ArrayList<SqlPlan> plans = new ArrayList<>();
+        List<SQLBinaryOpExpr> where = parseSQLExprWhere(plans, query.getWhere(), headers);
+
+        // 2.处理from后需要查询的条件
+        List<SqlPlan> mainPlans = makeMainPlan(plans, transFrom(plans, query.getFrom(), where, headers), headers);
+
+        // 3.selectList 查询字段的子查询
+        SqlPlan lastMainPlan = mainPlans.get(mainPlans.size() - 1);
+        // 解析sql语句中字段
+        List<UsherSQLSelectItem> selectList = parseSelectList(plans, query.getSelectList(), headers);
+        // 添加结果字段映射节点
+        plans.add(PlanFactory.buildResultMappingPlan(headers, (BlockQuerySelectSqlPlan) lastMainPlan, selectList));
+
+        return plans;
+    }
+
+
+}

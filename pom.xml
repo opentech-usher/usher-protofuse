@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>top.uhyils.usher</groupId>
+    <artifactId>usher-protofuse</artifactId>
+    <version>2.1.0.11.usher-SNAPSHOT</version>
+    <name>usher-protofuse</name>
+    <description>
+        usher-protofuse 多协议融合
+    </description>
+    <packaging>pom</packaging>
+
+    <!--项目开发者列表-->
+    <url>https://github.com/247452312/usher-protofuse</url>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <java.version>1.8</java.version>
+        <druid.version>1.2.24</druid.version>
+        <transmittable-thread-local.version>2.14.4</transmittable-thread-local.version>
+        <maven.compiler.plugin.version>3.10.0</maven.compiler.plugin.version>
+        <maven-jar-plugin.version>3.4.2</maven-jar-plugin.version>
+        <commons-lang3.version>3.12.0</commons-lang3.version>
+        <log4j.version>1.7.32</log4j.version>
+        <fastjson2.version>2.0.59</fastjson2.version>
+        <mysql.version>8.0.19</mysql.version>
+        <jedis.version>3.2.0</jedis.version>
+        <hutool.version>5.3.8</hutool.version>
+        <httpclient.version>4.5.13</httpclient.version>
+        <httpcore.version>4.4.13</httpcore.version>
+        <poi.version>5.3.0</poi.version>
+        <netty.version>4.1.54.Final</netty.version>
+        <mapStruct.version>1.6.2</mapStruct.version>
+        <kotlin.version>1.6.20-RC</kotlin.version>
+        <math3.version>3.6.1</math3.version>
+        <commons-io.version>2.11.0</commons-io.version>
+        <ql.version>3.3.4</ql.version>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+        <usher.version>2.1.0.11.usher-SNAPSHOT</usher.version>
+        <commons-codec.version>1.15</commons-codec.version>
+    </properties>
+
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/license/mit</url>
+        </license>
+    </licenses>
+
+
+    <dependencyManagement>
+        <dependencies>
+
+            <dependency>
+                <groupId>top.uhyils.usher</groupId>
+                <artifactId>usher-common-base</artifactId>
+                <version>${usher.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>top.uhyils.usher</groupId>
+                <artifactId>usher-common-util-obj-pool</artifactId>
+                <version>${usher.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.uhyils.usher</groupId>
+                <artifactId>usher-common-ustream</artifactId>
+                <version>${usher.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.uhyils.usher</groupId>
+                <artifactId>usher-protofuse-common</artifactId>
+                <version>${usher.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.slf4j</groupId>
+                <artifactId>slf4j-api</artifactId>
+                <version>${log4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.uhyils.usher</groupId>
+                <artifactId>usher-protofuse-call-node</artifactId>
+                <version>${usher.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.uhyils.usher</groupId>
+                <artifactId>usher-protofuse-plan</artifactId>
+                <version>${usher.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.uhyils.usher</groupId>
+                <artifactId>usher-protofuse-protocol</artifactId>
+                <version>${usher.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>mysql</groupId>
+                <artifactId>mysql-connector-java</artifactId>
+                <version>${mysql.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>druid</artifactId>
+                <version>${druid.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-codec</groupId>
+                <artifactId>commons-codec</artifactId>
+                <version>${commons-codec.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>transmittable-thread-local</artifactId>
+                <version>${transmittable-thread-local.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-io</groupId>
+                <artifactId>commons-io</artifactId>
+                <version>${commons-io.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-lang3</artifactId>
+                <version>${commons-lang3.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.alibaba.fastjson2</groupId>
+                <artifactId>fastjson2</artifactId>
+                <version>${fastjson2.version}</version>
+            </dependency>
+
+            <!-- https://mvnrepository.com/artifact/redis.clients/jedis -->
+            <dependency>
+                <groupId>redis.clients</groupId>
+                <artifactId>jedis</artifactId>
+                <version>${jedis.version}</version>
+            </dependency>
+
+
+            <!--工具包-->
+            <dependency>
+                <groupId>cn.hutool</groupId>
+                <artifactId>hutool-all</artifactId>
+                <version>${hutool.version}</version>
+            </dependency>
+
+            <!-- httpclient -->
+            <dependency>
+                <groupId>org.apache.httpcomponents</groupId>
+                <artifactId>httpclient</artifactId>
+                <version>${httpclient.version}</version>
+            </dependency>
+            <!-- httpcore -->
+            <dependency>
+                <groupId>org.apache.httpcomponents</groupId>
+                <artifactId>httpcore</artifactId>
+                <version>${httpcore.version}</version>
+            </dependency>
+
+
+            <!-- poi -->
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi</artifactId>
+                <version>${poi.version}</version>
+            </dependency>
+
+            <!-- poi-ooxml -->
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi-ooxml</artifactId>
+                <version>${poi.version}</version>
+            </dependency>
+
+            <!-- https://mvnrepository.com/artifact/io.netty/netty-all -->
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-all</artifactId>
+                <version>${netty.version}</version>
+            </dependency>
+            <!--mapStruct-->
+            <dependency>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct</artifactId>
+                <version>${mapStruct.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct-processor</artifactId>
+                <version>${mapStruct.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>27.1-jre</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-math3</artifactId>
+                <version>${math3.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven.compiler.plugin.version}</version>
+                <configuration>
+                    <source>8</source>
+                    <target>8</target>
+                    <encoding>UTF-8</encoding>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.mapstruct</groupId>
+                            <artifactId>mapstruct-processor</artifactId>
+                            <version>${mapStruct.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.0.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>2.9.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- <plugin>
+                 <groupId>org.apache.maven.plugins</groupId>
+                 <artifactId>maven-gpg-plugin</artifactId>
+                 <version>1.6</version>
+                 <configuration>
+                     &lt;!&ndash; 改成你自己的路径 &ndash;&gt;
+                     <executable>C:/Program Files (x86)/GnuPG/bin/gpg.exe</executable>
+                 </configuration>
+                 <executions>
+                     <execution>
+                         <id>sign-artifacts</id>
+                         <phase>verify</phase>
+                         <goals>
+                             <goal>sign</goal>
+                         </goals>
+                     </execution>
+                 </executions>
+             </plugin>
+             &lt;!&ndash; 发布插件 &ndash;&gt;
+             <plugin>
+                 <groupId>org.sonatype.central</groupId>
+                 <artifactId>central-publishing-maven-plugin</artifactId>
+                 <version>0.5.0</version>
+                 <extensions>true</extensions>
+                 <configuration>
+                     <publishingServerId>usher</publishingServerId>
+                     <tokenAuth>true</tokenAuth>
+                     &lt;!&ndash; 若要自动发布，添加以下配置 &ndash;&gt;
+                     <autoPublish>true</autoPublish>
+                     &lt;!&ndash; 一直等到发布完成 &ndash;&gt;
+                     <waitUntil>published</waitUntil>
+                 </configuration>
+             </plugin>-->
+        </plugins>
+    </build>
+
+    <distributionManagement>
+        <snapshotRepository>
+            <url>https://central.sonatype.com</url>
+            <id>usher</id>
+        </snapshotRepository>
+    </distributionManagement>
+
+    <modules>
+        <module>usher-protofuse-common</module>
+        <module>usher-protofuse-call-node</module>
+        <module>usher-protofuse-plan</module>
+        <module>usher-protofuse-protocol</module>
+        <module>usher-protofuse-all</module>
+    </modules>
+    <profiles>
+        <!--增加一个配置，解决 JDK1.8 环境下发布出现的问题-->
+        <profile>
+            <properties>
+                <additionalparam>-Xdoclint:none</additionalparam>
+            </properties>
+            <id>disable-javadoc-doclint</id>
+            <activation>
+                <jdk>[1.8,)</jdk>
+            </activation>
+        </profile>
+        <profile>
+            <!-- 本地开发环境 -->
+            <properties>
+                <profiles.active>dev</profiles.active>
+            </properties>
+            <!-- 定义该配置的属性 -->
+            <id>dev</id>
+            <activation>
+                <!-- 设置默认激活这个配置 -->
+                <activeByDefault>true</activeByDefault>
+            </activation>
+        </profile>
+        <profile>
+            <!-- 测试环境 -->
+            <properties>
+                <profiles.active>test</profiles.active>
+            </properties>
+            <!-- 定义该配置的属性 -->
+            <id>test</id>
+        </profile>
+        <profile>
+            <!-- 准生产环境 -->
+            <properties>
+                <profiles.active>release</profiles.active>
+            </properties>
+            <!-- 定义该配置的属性 -->
+            <id>release</id>
+        </profile>
+        <profile>
+            <!-- 生产环境 -->
+            <properties>
+                <profiles.active>prod</profiles.active>
+            </properties>
+            <!-- 定义该配置的属性 -->
+            <id>prod</id>
+        </profile>
+    </profiles>
+    <!-- profile配置 -->
+    <scm>
+        <url>https://gitee.com/opentech_usher/usher-protofuse</url>
+        <connection>scm:git:git://gitee.com/opentech_usher/usher-protofuse.git</connection>
+        <developerConnection>scm:git:ssh://gitee.com/opentech_usher/usher-protofuse.git</developerConnection>
+    </scm>
+
+
+    <developers>
+        <!--某个项目开发者的信息-->
+        <developer>
+            <!--SCM里项目开发者的唯一标识符-->
+            <name>uhyils</name>
+            <!--项目开发者的全名-->
+            <id>uhyils</id>
+            <!--项目开发者的email-->
+            <email>uhyils@qq.com</email>
+
+            <!--项目开发者所在时区， -11到12范围内的整数。-->
+            <timezone>8</timezone>
+        </developer>
+    </developers>
+</project>
