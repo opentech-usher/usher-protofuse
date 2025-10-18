@@ -1,4 +1,4 @@
-package top.uhyils.usher.mysql.pojo.cqe;
+package top.uhyils.usher.common.pojo;
 
 import com.alibaba.fastjson2.JSONObject;
 import java.util.HashMap;

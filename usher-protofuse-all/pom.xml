@@ -26,6 +26,10 @@
             <groupId>top.uhyils.usher</groupId>
             <artifactId>usher-protofuse-plan</artifactId>
         </dependency>
+        <dependency>
+            <groupId>top.uhyils.usher</groupId>
+            <artifactId>usher-protofuse-protocol-mysql</artifactId>
+        </dependency>
 
     </dependencies>
 </project>

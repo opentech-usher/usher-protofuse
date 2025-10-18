@@ -3,8 +3,8 @@ package top.uhyils.usher.node.pojo.call;
 
 import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.pojo.DatabaseInfo;
-import top.uhyils.usher.node.pojo.SqlInvokeCommand;
-import top.uhyils.usher.node.pojo.TableInfo;
+import top.uhyils.usher.common.pojo.SqlInvokeCommand;
+import top.uhyils.usher.node.pojo.NodeTableInfo;
 
 /**
  * @author uhyils <247452312@qq.com>
@@ -12,12 +12,12 @@ import top.uhyils.usher.node.pojo.TableInfo;
  */
 public abstract class AbstractCallNode implements CallNode {
 
-    protected TableInfo tableInfo;
+    protected NodeTableInfo nodeTableInfo;
 
     protected SqlInvokeCommand myInvokeCommand;
 
-    public AbstractCallNode(SqlInvokeCommand myInvokeCommand, TableInfo tableInfo) {
-        this.tableInfo = tableInfo;
+    public AbstractCallNode(SqlInvokeCommand myInvokeCommand, NodeTableInfo nodeTableInfo) {
+        this.nodeTableInfo = nodeTableInfo;
         this.myInvokeCommand = myInvokeCommand;
     }
 
@@ -25,14 +25,14 @@ public abstract class AbstractCallNode implements CallNode {
      * 获取当前节点的数据库名
      */
     public String database() {
-        return tableInfo.getDatabaseName();
+        return nodeTableInfo.getDatabaseName();
     }
 
     /**
      * 获取当前节点的表名
      */
     public String tableName() {
-        return tableInfo.getTableName();
+        return nodeTableInfo.getTableName();
     }
 
     /**
@@ -53,7 +53,7 @@ public abstract class AbstractCallNode implements CallNode {
     }
 
     @Override
-    public TableInfo changeToTableInfo() {
-        return tableInfo;
+    public NodeTableInfo changeToTableInfo() {
+        return nodeTableInfo;
     }
 }

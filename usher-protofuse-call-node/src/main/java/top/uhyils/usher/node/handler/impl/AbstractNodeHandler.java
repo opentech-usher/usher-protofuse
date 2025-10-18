@@ -1,10 +1,10 @@
 package top.uhyils.usher.node.handler.impl;
 
 
+import top.uhyils.usher.common.pojo.SqlInvokeCommand;
 import top.uhyils.usher.node.handler.NodeHandler;
 import top.uhyils.usher.node.pojo.NodeFactory;
-import top.uhyils.usher.node.pojo.SqlInvokeCommand;
-import top.uhyils.usher.node.pojo.TableInfo;
+import top.uhyils.usher.node.pojo.NodeTableInfo;
 import top.uhyils.usher.node.pojo.call.CallNode;
 
 /**
@@ -15,12 +15,12 @@ public abstract class AbstractNodeHandler implements NodeHandler {
 
     @Override
     public CallNode makeNode(SqlInvokeCommand build) {
-        TableInfo tableInfo = findInfo(build);
-        return NodeFactory.makeNode(build, tableInfo);
+        NodeTableInfo nodeTableInfo = findInfo(build);
+        return NodeFactory.makeNode(build, nodeTableInfo);
     }
 
     @Override
-    public TableInfo findInfo(SqlInvokeCommand build) {
+    public NodeTableInfo findInfo(SqlInvokeCommand build) {
         String database = build.getDatabase();
         String table = build.getTable();
         return findByDatabaseAndTable(database, table);
@@ -34,6 +34,6 @@ public abstract class AbstractNodeHandler implements NodeHandler {
      *
      * @return
      */
-    protected abstract TableInfo findByDatabaseAndTable(String database, String table);
+    protected abstract NodeTableInfo findByDatabaseAndTable(String database, String table);
 
 }

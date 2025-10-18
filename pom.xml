@@ -42,6 +42,8 @@
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
         <usher.version>2.1.0.11.usher-SNAPSHOT</usher.version>
+        <spring.version>5.3.10</spring.version>
+        <spring-boot.version>2.5.5</spring-boot.version>
         <commons-codec.version>1.15</commons-codec.version>
     </properties>
 
@@ -58,11 +60,26 @@
         <dependencies>
 
             <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-autoconfigure</artifactId>
+                <version>${spring-boot.version}</version>
+            </dependency>
+
+            <dependency>
                 <groupId>top.uhyils.usher</groupId>
                 <artifactId>usher-common-base</artifactId>
                 <version>${usher.version}</version>
             </dependency>
-
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-context</artifactId>
+                <version>${spring.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-context</artifactId>
+                <version>${spring.version}</version>
+            </dependency>
             <dependency>
                 <groupId>top.uhyils.usher</groupId>
                 <artifactId>usher-common-util-obj-pool</artifactId>
@@ -76,6 +93,12 @@
             <dependency>
                 <groupId>top.uhyils.usher</groupId>
                 <artifactId>usher-protofuse-common</artifactId>
+                <version>${usher.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>top.uhyils.usher</groupId>
+                <artifactId>usher-protofuse-protocol-mysql</artifactId>
                 <version>${usher.version}</version>
             </dependency>
             <dependency>
@@ -311,6 +334,7 @@
         <module>usher-protofuse-plan</module>
         <module>usher-protofuse-protocol</module>
         <module>usher-protofuse-all</module>
+        <module>usher-protofuse-all/user-protofuse-all-mysql</module>
     </modules>
     <profiles>
         <!--增加一个配置，解决 JDK1.8 环境下发布出现的问题-->

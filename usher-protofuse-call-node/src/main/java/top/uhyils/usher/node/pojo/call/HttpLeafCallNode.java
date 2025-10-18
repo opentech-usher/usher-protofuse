@@ -1,17 +1,19 @@
 package top.uhyils.usher.node.pojo.call;
 
+import cn.hutool.core.lang.Pair;
 import cn.hutool.http.Method;
 import com.alibaba.fastjson2.JSONObject;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import top.uhyils.usher.common.enums.QuerySqlTypeEnum;
+import top.uhyils.usher.common.pojo.FieldInfo;
+import top.uhyils.usher.common.pojo.SqlInvokeCommand;
 import top.uhyils.usher.common.util.StringUtil;
 import top.uhyils.usher.node.exception.CallNodeException;
 import top.uhyils.usher.node.pojo.CallInfo;
-import top.uhyils.usher.node.pojo.NodeInvokeResult;
-import top.uhyils.usher.node.pojo.SqlInvokeCommand;
-import top.uhyils.usher.node.pojo.TableInfo;
+import top.uhyils.usher.node.pojo.NodeTableInfo;
 import top.uhyils.usher.node.util.HttpUtil;
 
 /**
@@ -36,13 +38,13 @@ public class HttpLeafCallNode extends AbstractLeafCallNode {
 
     private Method method;
 
-    public HttpLeafCallNode(SqlInvokeCommand myInvokeCommand, TableInfo tableInfo) {
-        super(myInvokeCommand, tableInfo);
-        init(myInvokeCommand, tableInfo);
+    public HttpLeafCallNode(SqlInvokeCommand myInvokeCommand, NodeTableInfo nodeTableInfo) {
+        super(myInvokeCommand, nodeTableInfo);
+        init(myInvokeCommand, nodeTableInfo);
     }
 
     @Override
-    public NodeInvokeResult call(Map<String, String> header, JSONObject params) {
+    public Pair<List<FieldInfo>, List<Map<String, Object>>> call(Map<String, String> header, JSONObject params) {
 
         // header来源有三处 1. 默认 2. 请求的header 3. 传入的header
         Map<String, String> sendHeaders = new HashMap<>(defaultHeaders);
@@ -73,8 +75,8 @@ public class HttpLeafCallNode extends AbstractLeafCallNode {
     /**
      * 初始化构建当前类,主要是获取url和method
      */
-    private void init(SqlInvokeCommand myInvokeCommand, TableInfo tableInfo) {
-        CallInfo callInfo = tableInfo.getCallInfo();
+    private void init(SqlInvokeCommand myInvokeCommand, NodeTableInfo nodeTableInfo) {
+        CallInfo callInfo = nodeTableInfo.getCallInfo();
         QuerySqlTypeEnum type = myInvokeCommand.getType();
         if (!callInfo.getSupportSqlTypes().contains(type)) {
             throw new CallNodeException("http根节点未设置指定调用方式:" + type.getCode());

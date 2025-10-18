@@ -1,5 +1,6 @@
 package top.uhyils.usher.node.pojo.call;
 
+import cn.hutool.core.lang.Pair;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
 import java.util.ArrayList;
@@ -7,11 +8,10 @@ import java.util.List;
 import java.util.Map;
 import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.pojo.FieldInfo;
+import top.uhyils.usher.common.pojo.SqlInvokeCommand;
 import top.uhyils.usher.common.util.FieldUtil;
 import top.uhyils.usher.common.util.StringUtil;
-import top.uhyils.usher.node.pojo.NodeInvokeResult;
-import top.uhyils.usher.node.pojo.SqlInvokeCommand;
-import top.uhyils.usher.node.pojo.TableInfo;
+import top.uhyils.usher.node.pojo.NodeTableInfo;
 
 /**
  * 叶子节点,承担着对实际业务发布的正常业务进行调用的功能,可以分别对不同种类的服务进行调用, 包括但不限于 http,mysql,mq,rpc
@@ -22,11 +22,11 @@ import top.uhyils.usher.node.pojo.TableInfo;
 public abstract class AbstractLeafCallNode extends AbstractCallNode {
 
 
-    public AbstractLeafCallNode(SqlInvokeCommand myInvokeCommand, TableInfo tableInfo) {
-        super(myInvokeCommand, tableInfo);
+    public AbstractLeafCallNode(SqlInvokeCommand myInvokeCommand, NodeTableInfo nodeTableInfo) {
+        super(myInvokeCommand, nodeTableInfo);
     }
 
-    protected NodeInvokeResult dealStrResult(String send) {
+    protected Pair<List<FieldInfo>, List<Map<String, Object>>> dealStrResult(String send) {
         List<Map<String, Object>> result;
         if (StringUtil.isJson(send)) {
             if (StringUtil.isJsonObject(send)) {
@@ -47,11 +47,8 @@ public abstract class AbstractLeafCallNode extends AbstractCallNode {
             resultItem.put(ProtofuseContent.DEFAULT_RESULT_NAME, send);
             result.add(resultItem);
         }
-        List<FieldInfo> fieldInfos = FieldUtil.makeFieldInfo(tableInfo.getDatabaseName(), StringUtil.isNotEmpty(myInvokeCommand.getAlias()) ? myInvokeCommand.getAlias() : tableInfo.getTableName(), tableInfo.getTableName(), 0, result);
+        List<FieldInfo> fieldInfos = FieldUtil.makeFieldInfo(nodeTableInfo.getDatabaseName(), StringUtil.isNotEmpty(myInvokeCommand.getAlias()) ? myInvokeCommand.getAlias() : nodeTableInfo.getTableName(), nodeTableInfo.getTableName(), 0, result);
 
-        NodeInvokeResult nodeInvokeResult = new NodeInvokeResult();
-        nodeInvokeResult.setFieldInfos(fieldInfos);
-        nodeInvokeResult.setResult(result);
-        return nodeInvokeResult;
+        return new Pair<>(fieldInfos, result);
     }
 }

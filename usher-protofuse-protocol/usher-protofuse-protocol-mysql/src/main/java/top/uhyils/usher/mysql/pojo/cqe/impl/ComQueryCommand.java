@@ -75,31 +75,9 @@ public class ComQueryCommand extends MysqlSqlCommand {
      * @param result
      */
     private void invokeSql(String sql, List<MysqlResponse> result) {
-        // todo 这里要放开
-        //        // 解析sql为执行计划
-        //        List<SqlPlan> sqlPlans = PlanUtil.analysisSqlToPlan(sql);
-        //        // 执行计划为空, 返回执行成功,无信息
-        //        if (CollectionUtil.isEmpty(sqlPlans)) {
-        //            result.add(new OkResponse(SqlTypeEnum.NULL));
-        //            return;
-        //        }
+        List<MysqlResponse> responses = mysqlServiceHandler.execute(sql);
+        result.addAll(responses);
 
-        //        NodeInvokeResult execute;
-        //        try {
-        //            execute = PlanUtil.execute(sqlPlans, new HashMap<>(), new JSONObject(), command -> {
-        //                CallNode callNode = MysqlUtil.parseCallNode(command, mysqlServiceHandler, handler);
-        //                return callNode.call(command.getHeader(), command.getParams());
-        //            });
-        //        } catch (SqlParseException e) {
-        //            logger.error("sql:" + sql + "\n", e);
-        //            throw e;
-        //        }
-        //        // 如果没有结果, 说明不是一个常规的查询语句,返回ok即可,如果报错,则在外部已经进行了try,catch
-        //        if (CollectionUtil.isEmpty(execute.getFieldInfos())) {
-        //            result.add(new OkResponse(SqlTypeEnum.NULL));
-        //            return;
-        //        }
-        //        result.add(new ResultSetResponse(execute.getFieldInfos(), execute.getResult()));
 
     }
 }

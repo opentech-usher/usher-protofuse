@@ -15,7 +15,7 @@ import top.uhyils.usher.common.enums.FieldTypeEnum;
 import top.uhyils.usher.common.enums.TableTypeEnum;
 import top.uhyils.usher.common.pojo.FieldInfo;
 import top.uhyils.usher.common.pojo.TableDTO;
-import top.uhyils.usher.common.pojo.TableInfo;
+import top.uhyils.usher.common.pojo.DBTableInfo;
 import top.uhyils.usher.common.util.StringUtil;
 import top.uhyils.usher.plan.PlanHandler;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
@@ -50,11 +50,11 @@ public class ITables extends AbstractSysTable {
                 return true;
             }
         }).forEach(t -> {
-            TableInfo tableInfo = new TableInfo();
-            tableInfo.setTableSchema(t.getDatabase());
-            tableInfo.setTableName(t.getTable());
-            tableInfo.setTableType(TableTypeEnum.BASE_TABLE);
-            newResults.add(JSONObject.parseObject(JSONObject.toJSONString(tableInfo)));
+            DBTableInfo DBTableInfo = new DBTableInfo();
+            DBTableInfo.setTableSchema(t.getDatabase());
+            DBTableInfo.setTableName(t.getTable());
+            DBTableInfo.setTableType(TableTypeEnum.BASE_TABLE);
+            newResults.add(JSONObject.parseObject(JSONObject.toJSONString(DBTableInfo)));
         });
 
         NodeInvokeResult nodeInvokeResult = new NodeInvokeResult(null);

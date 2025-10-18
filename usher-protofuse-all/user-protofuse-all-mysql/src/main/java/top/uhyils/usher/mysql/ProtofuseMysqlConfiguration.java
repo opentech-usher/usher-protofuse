@@ -1,0 +1,33 @@
+package top.uhyils.usher.mysql;
+
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.AutoConfigureAfter;
+import org.springframework.context.annotation.Bean;
+import top.uhyils.usher.mysql.impl.MysqlServiceHandlerImpl;
+
+/**
+ * @author uhyils <247452312@qq.com>
+ * @date 文件创建日期 2025年10月18日 11时25分
+ */
+@AutoConfigureAfter(MysqlProtofuseHandler.class)
+public class ProtofuseMysqlConfiguration {
+
+    @Value("${mysql-netty:3307}")
+    private Integer port;
+
+    @Bean
+    public MysqlNettyServer mysqlNettyServer() throws InterruptedException {
+        MysqlNettyServer mysqlNettyServer = new MysqlNettyServer(port);
+        mysqlNettyServer.init();
+        return mysqlNettyServer;
+    }
+
+    @Bean
+    public MysqlServiceHandler mysqlServiceHandler(MysqlProtofuseHandler mysqlProtofuseHandler) {
+        return new MysqlServiceHandlerImpl(mysqlProtofuseHandler);
+    }
+
+
+
+}

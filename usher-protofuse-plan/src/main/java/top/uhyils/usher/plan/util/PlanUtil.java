@@ -1,6 +1,7 @@
 package top.uhyils.usher.plan.util;
 
 
+import cn.hutool.core.collection.CollectionUtil;
 import com.alibaba.druid.sql.ast.SQLExpr;
 import com.alibaba.druid.sql.ast.SQLStatement;
 import com.alibaba.druid.sql.dialect.mysql.parser.MySqlStatementParser;
@@ -15,6 +16,7 @@ import java.util.stream.Collectors;
 import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.enums.FieldTypeEnum;
 import top.uhyils.usher.common.pojo.FieldInfo;
+import top.uhyils.usher.common.pojo.SqlInvokeCommand;
 import top.uhyils.usher.common.user.MysqlSession;
 import top.uhyils.usher.plan.content.ParserContent;
 import top.uhyils.usher.plan.enums.ParseEnum;
@@ -22,7 +24,6 @@ import top.uhyils.usher.plan.exception.SqlParseException;
 import top.uhyils.usher.plan.plan.SqlPlan;
 import top.uhyils.usher.plan.plan.parser.SqlParser;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
-import top.uhyils.usher.plan.pojo.SqlInvokeCommand;
 
 /**
  * @author uhyils <247452312@qq.com>
@@ -132,6 +133,9 @@ public final class PlanUtil {
      */
     public static NodeInvokeResult execute(List<SqlPlan> plans, Map<String, String> headers, JSONObject params, Function<SqlInvokeCommand, NodeInvokeResult> handler) {
 
+        if (CollectionUtil.isEmpty(plans)) {
+            return null;
+        }
         // 初始化参数
         Map<Long, NodeInvokeResult> planParamMap = makeFirstParam(params);
 

@@ -4,7 +4,7 @@ import java.util.List;
 import top.uhyils.usher.common.pojo.DatabaseInfo;
 import top.uhyils.usher.common.pojo.TableDTO;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
-import top.uhyils.usher.mysql.pojo.DTO.CompanyInfo;
+import top.uhyils.usher.mysql.pojo.DTO.UserInfo;
 import top.uhyils.usher.mysql.pojo.cqe.TableQuery;
 import top.uhyils.usher.mysql.pojo.cqe.UserQuery;
 import top.uhyils.usher.mysql.pojo.cqe.impl.MysqlAuthCommand;
@@ -42,7 +42,7 @@ public interface MysqlServiceHandler {
      *
      * @return
      */
-    List<CompanyInfo> queryUser(UserQuery userQuery);
+    List<UserInfo> queryUser(UserQuery userQuery);
 
     /**
      * 查询调用的表的信息
@@ -68,6 +68,14 @@ public interface MysqlServiceHandler {
      *
      * @return
      */
-    List<TableDTO> findTableByCompanyAndDatabase(Long companyId, List<String> databases);
+    List<TableDTO> findTableByUserAndDatabase(Long companyId, List<String> databases);
 
+    /**
+     * 执行sql
+     *
+     * @param sql
+     *
+     * @return
+     */
+    List<MysqlResponse> execute(String sql);
 }

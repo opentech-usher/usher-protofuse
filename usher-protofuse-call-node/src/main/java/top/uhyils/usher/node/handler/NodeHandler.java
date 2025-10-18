@@ -1,8 +1,8 @@
 package top.uhyils.usher.node.handler;
 
 
-import top.uhyils.usher.node.pojo.SqlInvokeCommand;
-import top.uhyils.usher.node.pojo.TableInfo;
+import top.uhyils.usher.common.pojo.SqlInvokeCommand;
+import top.uhyils.usher.node.pojo.NodeTableInfo;
 import top.uhyils.usher.node.pojo.call.CallNode;
 
 /**
@@ -31,5 +31,5 @@ public interface NodeHandler {
      *
      * @return
      */
-    TableInfo findInfo(SqlInvokeCommand build);
+    NodeTableInfo findInfo(SqlInvokeCommand build);
 }

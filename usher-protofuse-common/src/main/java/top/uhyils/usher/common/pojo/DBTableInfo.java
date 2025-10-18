@@ -10,7 +10,7 @@ import top.uhyils.usher.common.enums.TableTypeEnum;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2022年09月08日 09时30分
  */
-public class TableInfo implements Serializable {
+public class DBTableInfo implements Serializable {
 
     /**
      * 结构信息,固定为def

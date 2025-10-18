@@ -6,7 +6,7 @@ import java.io.Serializable;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2025年01月10日 16时30分
  */
-public class CompanyInfo implements Serializable {
+public class UserInfo implements Serializable {
 
     private static final long serialVersionUID = -1L;
 

@@ -12,11 +12,11 @@ import java.util.Map.Entry;
 import java.util.stream.Collectors;
 import top.uhyils.usher.common.enums.FieldTypeEnum;
 import top.uhyils.usher.common.pojo.FieldInfo;
+import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
 import top.uhyils.usher.common.util.StringUtil;
 import top.uhyils.usher.plan.PlanHandler;
 import top.uhyils.usher.plan.pojo.GlobalVariablesInfo;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
-import top.uhyils.usher.plan.pojo.SqlGlobalVariables;
 import top.uhyils.usher.plan.util.SqlStringUtil;
 
 /**

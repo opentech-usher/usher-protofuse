@@ -1,11 +1,13 @@
 package top.uhyils.usher.node.pojo.call;
 
+import cn.hutool.core.lang.Pair;
 import com.alibaba.fastjson2.JSONObject;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import top.uhyils.usher.common.pojo.DatabaseInfo;
-import top.uhyils.usher.node.pojo.NodeInvokeResult;
-import top.uhyils.usher.node.pojo.TableInfo;
+import top.uhyils.usher.common.pojo.FieldInfo;
+import top.uhyils.usher.node.pojo.NodeTableInfo;
 
 /**
  * 执行节点
@@ -22,14 +24,14 @@ public interface CallNode {
      * @param header 请求头,按需使用
      * @param params 请求体
      */
-    NodeInvokeResult call(Map<String, String> header, JSONObject params);
+    Pair<List<FieldInfo>, List<Map<String, Object>>> call(Map<String, String> header, JSONObject params);
 
     /**
      * 节点执行
      *
      * @param params 请求体
      */
-    default NodeInvokeResult call(JSONObject params) {
+    default Pair<List<FieldInfo>, List<Map<String, Object>>> call(JSONObject params) {
         return call(new HashMap<>(16), params);
     }
 
@@ -46,5 +48,5 @@ public interface CallNode {
      *
      * @return
      */
-    TableInfo changeToTableInfo();
+    NodeTableInfo changeToTableInfo();
 }

@@ -8,7 +8,7 @@ import java.io.Serializable;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2025年01月10日 09时28分
  */
-public class TableInfo implements Serializable {
+public class NodeTableInfo implements Serializable {
 
     /**
      * 节点的唯一id

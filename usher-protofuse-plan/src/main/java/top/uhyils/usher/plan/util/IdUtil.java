@@ -49,14 +49,14 @@ public class IdUtil {
     private static final Long SEQUENCE_DISPLACEMENT = TIME_DISPLACEMENT - SEQUENCE_BIT;
 
     /**
+     * 分布式编码位数
+     */
+    private static final Long DISTRIBUTED_BIT = 5L;
+    /**
      * 分布式编码位移
      */
     private static final Long DISTRIBUTED_DISPLACEMENT = SEQUENCE_DISPLACEMENT - DISTRIBUTED_BIT;
 
-    /**
-     * 分布式编码位数
-     */
-    private static final Long DISTRIBUTED_BIT = 5L;
 
 
     /*时间end*/
