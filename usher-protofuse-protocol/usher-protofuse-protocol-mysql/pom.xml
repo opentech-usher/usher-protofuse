@@ -11,10 +11,22 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
+    <name>${project.artifactId}</name>
+    <description>
+        usher-protofuse - mysql协议接受实现
+    </description>
+
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
     <parent>
         <groupId>top.uhyils.usher</groupId>
         <artifactId>usher-protofuse-protocol</artifactId>
-        <version>2.1.0.11.usher-SNAPSHOT</version>
+        <version>2.1.0.11.usher</version>
     </parent>
     <dependencies>
         <dependency>
