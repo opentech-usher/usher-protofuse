@@ -1,6 +1,7 @@
 package top.uhyils.usher.mysql;
 
 
+import io.netty.channel.ChannelHandlerContext;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -8,11 +9,14 @@ import top.uhyils.usher.common.pojo.DatabaseInfo;
 import top.uhyils.usher.common.pojo.TableDTO;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
 import top.uhyils.usher.common.user.LoginUserDTO;
+import top.uhyils.usher.common.user.MysqlSession;
 import top.uhyils.usher.mysql.pojo.DTO.UserInfo;
 import top.uhyils.usher.mysql.pojo.cqe.TableQuery;
 import top.uhyils.usher.mysql.pojo.cqe.UserQuery;
 import top.uhyils.usher.mysql.pojo.cqe.impl.MysqlAuthCommand;
+import top.uhyils.usher.mysql.pojo.entity.MysqlTcpLink;
 import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
+import top.uhyils.usher.mysql.pojo.response.impl.AuthResponse;
 
 /**
  * @author uhyils <247452312@qq.com>
@@ -98,5 +102,98 @@ public interface MysqlProtofuseHandler {
      */
     List<TableDTO> queryTable();
 
+    /*--------------------------------------------------切面---------------------------------------------------------------------------*/
+
+    /**
+     * 初始化链接切面
+     *
+     * @param userInfo
+     * @param authResponse
+     */
+    default void onChannelActive(MysqlSession userInfo, AuthResponse authResponse) {
+
+    }
+
+    /**
+     * 链接断开切面
+     *
+     * @param mysqlTcpLink
+     */
+    default void onHandlerRemoved(MysqlTcpLink mysqlTcpLink) {
+
+    }
+
+    /**
+     * mysql协议异常切面
+     *
+     * @param ctx
+     * @param cause
+     */
+    default void onExceptionCaught(ChannelHandlerContext ctx, Throwable cause) {
+
+    }
+
+    /**
+     * mysql协议响应切面
+     *
+     * @param ctx
+     * @param mysqlBytes
+     */
+    default void onChannelRead(ChannelHandlerContext ctx, byte[] mysqlBytes) {
+
+    }
+
+    /**
+     * mysql协议响应前切面
+     *
+     * @param ctx
+     * @param mysqlSession
+     * @param invoke
+     */
+    default void beforeChannelReadDoResponse(ChannelHandlerContext ctx, MysqlSession mysqlSession, List<MysqlResponse> invoke) {
+
+    }
+
+    /**
+     * mysql协议响应后切面
+     *
+     * @param ctx
+     * @param mysqlSession
+     * @param invoke
+     */
+    default void afterChannelReadDoResponse(ChannelHandlerContext ctx, MysqlSession mysqlSession, List<MysqlResponse> invoke) {
+
+    }
+
+    /**
+     * sql执行前切面
+     *
+     * @param sqlList
+     *
+     * @return
+     */
+    default String[] beforeSqlInvoke(String[] sqlList) {
+        return sqlList;
+    }
+
+    /**
+     * 单个sql执行后切面
+     *
+     * @param sql
+     * @param execute
+     */
+    default void afterSqlInvoke(String sql, List<MysqlResponse> execute) {
+
+    }
+
+    /**
+     * 全部sql执行后切面
+     *
+     * @param sqls
+     * @param result
+     */
+    default void afterAllSqlInvoke(String[] sqls, List<MysqlResponse> result) {
+
+    }
 
 }

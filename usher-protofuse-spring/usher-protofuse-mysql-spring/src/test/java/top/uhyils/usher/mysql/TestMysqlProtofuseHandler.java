@@ -2,6 +2,7 @@ package top.uhyils.usher.mysql;
 
 
 import com.alibaba.fastjson2.JSONObject;
+import io.netty.channel.ChannelHandlerContext;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -13,10 +14,12 @@ import top.uhyils.usher.common.enums.QuerySqlTypeEnum;
 import top.uhyils.usher.common.pojo.DatabaseInfo;
 import top.uhyils.usher.common.pojo.TableDTO;
 import top.uhyils.usher.common.user.LoginUserDTO;
+import top.uhyils.usher.common.user.MysqlSession;
 import top.uhyils.usher.mysql.pojo.DTO.UserInfo;
 import top.uhyils.usher.mysql.pojo.cqe.TableQuery;
 import top.uhyils.usher.mysql.pojo.cqe.UserQuery;
 import top.uhyils.usher.mysql.pojo.cqe.impl.MysqlAuthCommand;
+import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
 import top.uhyils.usher.node.pojo.CallInfo;
 import top.uhyils.usher.node.pojo.NodeTableInfo;
 
@@ -112,6 +115,77 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
     @Override
     public List<TableDTO> findTableByUserIdAndDatabase(Long userId, List<String> databases) {
         return tableDTOS.stream().filter(e -> databases.contains(e.getDatabase())).collect(Collectors.toList());
+    }
+
+    /**
+     * mysql协议响应切面
+     *
+     * @param ctx
+     * @param mysqlBytes
+     */
+    @Override
+    public void onChannelRead(ChannelHandlerContext ctx, byte[] mysqlBytes) {
+        super.onChannelRead(ctx, mysqlBytes);
+        // 每次响应前清理trace
+    }
+
+    /**
+     * mysql协议响应前切面
+     *
+     * @param ctx
+     * @param mysqlSession
+     * @param invoke
+     */
+    @Override
+    public void beforeChannelReadDoResponse(ChannelHandlerContext ctx, MysqlSession mysqlSession, List<MysqlResponse> invoke) {
+        super.beforeChannelReadDoResponse(ctx, mysqlSession, invoke);
+        // 将当前登录用户转移到当前系统的登录用户中
+    }
+
+    /**
+     * mysql协议响应后切面
+     *
+     * @param ctx
+     * @param mysqlSession
+     * @param invoke
+     */
+    @Override
+    public void afterChannelReadDoResponse(ChannelHandlerContext ctx, MysqlSession mysqlSession, List<MysqlResponse> invoke) {
+        super.afterChannelReadDoResponse(ctx, mysqlSession, invoke);
+    }
+
+    /**
+     * sql执行前切面
+     *
+     * @param sqlList
+     *
+     * @return
+     */
+    @Override
+    public String[] beforeSqlInvoke(String[] sqlList) {
+        return super.beforeSqlInvoke(sqlList);
+    }
+
+    /**
+     * 单个sql执行后切面
+     *
+     * @param sql
+     * @param execute
+     */
+    @Override
+    public void afterSqlInvoke(String sql, List<MysqlResponse> execute) {
+        super.afterSqlInvoke(sql, execute);
+    }
+
+    /**
+     * 全部sql执行后切面
+     *
+     * @param sqls
+     * @param result
+     */
+    @Override
+    public void afterAllSqlInvoke(String[] sqls, List<MysqlResponse> result) {
+        super.afterAllSqlInvoke(sqls, result);
     }
 
     /**

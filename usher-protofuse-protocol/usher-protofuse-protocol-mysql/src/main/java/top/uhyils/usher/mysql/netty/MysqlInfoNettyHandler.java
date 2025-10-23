@@ -72,10 +72,6 @@ public class MysqlInfoNettyHandler extends ChannelInboundHandlerAdapter implemen
 
     private static final Logger logger = LoggerFactory.getLogger(MysqlInfoNettyHandler.class);
 
-    static {
-
-    }
-
 
     /**
      * mysql协议相关服务处理器
@@ -95,6 +91,8 @@ public class MysqlInfoNettyHandler extends ChannelInboundHandlerAdapter implemen
     @Override
     public void handlerRemoved(ChannelHandlerContext ctx) throws Exception {
         super.handlerRemoved(ctx);
+        // 链接断开切面
+        mysqlServiceHandler.onHandlerRemoved(MysqlContent.MYSQL_TCP_INFO.get());
         MysqlContent.MYSQL_TCP_INFO.remove();
     }
 
@@ -116,6 +114,8 @@ public class MysqlInfoNettyHandler extends ChannelInboundHandlerAdapter implemen
         ProtofuseContent.CALLER_INFO.set(userInfo);
         logger.info("mysql 连接! ip:{}", inetSocketAddress.toString());
         AuthResponse authResponse = AuthResponse.build();
+        // 初始化链接切面
+        mysqlServiceHandler.onChannelActive(userInfo, authResponse);
         List<byte[]> msgs = authResponse.toByte();
         value.getAndIncrementStatus();
         value.addIndex();
@@ -131,6 +131,8 @@ public class MysqlInfoNettyHandler extends ChannelInboundHandlerAdapter implemen
 
     @Override
     public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) throws Exception {
+        // mysql协议异常切面
+        mysqlServiceHandler.onExceptionCaught(ctx, cause);
         // 屏蔽特定的连接重置异常
         if (cause instanceof IOException && cause.getMessage().contains("你的主机中的软件中止了一个已建立的连接")) {
             // 只记录debug级别日志，不记录error
@@ -164,6 +166,8 @@ public class MysqlInfoNettyHandler extends ChannelInboundHandlerAdapter implemen
          * 因{@link MysqlDecoder#decode} 所以这里一定为byte[]
          */
         byte[] mysqlBytes = (byte[]) msg;
+        // mysql协议响应切面
+        mysqlServiceHandler.onChannelRead(ctx, mysqlBytes);
 
         MysqlTcpLink mysqlTcpLink = MysqlTcpLink.findByCache();
         // mysql 此次请求携带的信息
@@ -172,8 +176,13 @@ public class MysqlInfoNettyHandler extends ChannelInboundHandlerAdapter implemen
         try {
             // 1.判断请求登录情况
             MysqlCommand mysqlCommand = findCommandByStatus(mysqlTcpLink, mysqlBytes);
-            sendResponse(mysqlCommand.invoke());
+            List<MysqlResponse> invoke = mysqlCommand.invoke();
+            // mysql协议响应前切面
+            mysqlServiceHandler.beforeChannelReadDoResponse(ctx, ProtofuseContent.CALLER_INFO.get(), invoke);
+            sendResponse(invoke);
             mysqlTcpLink.getAndIncrementStatus();
+            // mysql协议响应后切面
+            mysqlServiceHandler.afterChannelReadDoResponse(ctx, ProtofuseContent.CALLER_INFO.get(), invoke);
 
         } catch (ProtofuseException e) {
             logger.error("", e);

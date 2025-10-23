@@ -16,7 +16,7 @@ import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2022年08月16日 17时19分
  */
-public interface MysqlServiceHandler {
+public interface MysqlServiceHandler extends MysqlServiceAspect {
 
     /**
      * mysql登录

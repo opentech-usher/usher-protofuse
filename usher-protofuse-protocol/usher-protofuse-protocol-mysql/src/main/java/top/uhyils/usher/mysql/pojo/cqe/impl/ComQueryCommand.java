@@ -47,10 +47,14 @@ public class ComQueryCommand extends MysqlSqlCommand {
             logger.debug("mysql协议sql执行了:{}", completeSql);
         }
         String[] split = completeSql.split(";");
+        split = mysqlServiceHandler.beforeSqlInvoke(split);
         List<MysqlResponse> result = new ArrayList<>();
         for (String sql : split) {
-            invokeSql(sql, result);
+            List<MysqlResponse> execute = mysqlServiceHandler.execute(sql);
+            result.addAll(execute);
+            mysqlServiceHandler.afterSqlInvoke(sql, execute);
         }
+        mysqlServiceHandler.afterAllSqlInvoke(split, result);
         if (logger.isDebugEnabled()) {
             logger.debug("mysql协议sql回应:{}", result.stream().map(MysqlResponse::toResponseStr).collect(Collectors.joining()));
         }
@@ -68,16 +72,4 @@ public class ComQueryCommand extends MysqlSqlCommand {
         this.completeSql = proto.get_null_str();
     }
 
-    /**
-     * 解析并执行sql
-     *
-     * @param sql
-     * @param result
-     */
-    private void invokeSql(String sql, List<MysqlResponse> result) {
-        List<MysqlResponse> responses = mysqlServiceHandler.execute(sql);
-        result.addAll(responses);
-
-
-    }
 }

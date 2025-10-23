@@ -8,8 +8,14 @@ import java.io.Serializable;
  */
 public class MysqlSession implements Serializable {
 
+    /**
+     * 当前所在数据库
+     */
     private String databaseName;
 
+    /**
+     * 当前用户
+     */
     private LoginUserDTO userDTO;
 
     public String getDatabaseName() {
