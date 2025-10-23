@@ -33,7 +33,7 @@ public class ResultSetResponse extends AbstractMysqlResponse {
     /**
      * 要返回的信息
      */
-    private final List<Map<String, Object>> jsonInfo;
+    private final List<JSONObject> jsonInfo;
 
     /**
      * 数据库状态
@@ -45,11 +45,11 @@ public class ResultSetResponse extends AbstractMysqlResponse {
      */
     private final int warnCount;
 
-    public ResultSetResponse(List<FieldInfo> fields, List<Map<String, Object>> jsonInfo, MysqlServerStatusEnum serverStatus) {
+    public ResultSetResponse(List<FieldInfo> fields, List<JSONObject> jsonInfo, MysqlServerStatusEnum serverStatus) {
         this(fields, jsonInfo, serverStatus, MysqlContent.MYSQL_TCP_INFO.get().warnCount());
     }
 
-    public ResultSetResponse(List<FieldInfo> fields, List<Map<String, Object>> jsonInfo, MysqlServerStatusEnum serverStatus, int warnCount) {
+    public ResultSetResponse(List<FieldInfo> fields, List<JSONObject> jsonInfo, MysqlServerStatusEnum serverStatus, int warnCount) {
         super();
         this.fields = fields;
         this.jsonInfo = jsonInfo;
@@ -57,7 +57,7 @@ public class ResultSetResponse extends AbstractMysqlResponse {
         this.warnCount = warnCount;
     }
 
-    public ResultSetResponse(List<FieldInfo> fields, List<Map<String, Object>> jsonInfo) {
+    public ResultSetResponse(List<FieldInfo> fields, List<JSONObject> jsonInfo) {
         this(fields, jsonInfo, MysqlServerStatusEnum.SERVER_STATUS_NO_BACKSLASH_ESCAPES, MysqlContent.MYSQL_TCP_INFO.get().warnCount());
     }
 

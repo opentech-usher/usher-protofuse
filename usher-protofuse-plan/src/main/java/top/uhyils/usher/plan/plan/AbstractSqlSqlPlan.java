@@ -145,19 +145,19 @@ public abstract class AbstractSqlSqlPlan implements SqlSqlPlan {
      */
     protected NodeInvokeResult tileResultJson(NodeInvokeResult nodeInvokeResult) {
         List<FieldInfo> fieldInfos = nodeInvokeResult.getFieldInfos();
-        List<? extends Map<String, Object>> result = nodeInvokeResult.getResult();
+        List<JSONObject> result = nodeInvokeResult.getResult();
         if (fieldInfos == null || fieldInfos.isEmpty() || result == null || result.isEmpty()) {
             return nodeInvokeResult;
         }
         boolean change = false;
         Map<String, FieldInfo> fieldInfoMap = fieldInfos.stream().collect(Collectors.toMap(FieldInfo::getFieldName, t -> t));
-        List<Map<String, Object>> newResult = new ArrayList<>();
+        List<JSONObject> newResult = new ArrayList<>();
         // 遍历行
         for (int i = 0; i < result.size(); i++) {
-            Map<String, Object> resultItemJson = result.get(i);
+            JSONObject resultItemJson = result.get(i);
 
             JSONObject newLine = new JSONObject();
-            List<Map<String, Object>> newResultTemp = new ArrayList<>();
+            List<JSONObject> newResultTemp = new ArrayList<>();
             // 初始只有一行
             newResultTemp.add(newLine);
 
@@ -170,11 +170,11 @@ public abstract class AbstractSqlSqlPlan implements SqlSqlPlan {
                 // 一行展开成多行
                 if (value instanceof JSONArray) {
                     JSONArray jsonArrayValue = (JSONArray) value;
-                    List<Map<String, Object>> newResultTempTemp = new ArrayList<>();
+                    List<JSONObject> newResultTempTemp = new ArrayList<>();
                     for (Object o : jsonArrayValue) {
                         // 每一行都要进行自我复制成多行
-                        for (Map<String, Object> item : newResultTemp) {
-                            Map<String, Object> copy = new HashMap<>(item);
+                        for (JSONObject item : newResultTemp) {
+                            JSONObject copy = item.clone();
                             copy.put(resultCell.getKey(), o);
                             newResultTempTemp.add(copy);
                         }
@@ -199,7 +199,7 @@ public abstract class AbstractSqlSqlPlan implements SqlSqlPlan {
                     }
                     fieldInfos = fieldInfoTemp;
                 } else {
-                    for (Map<String, Object> item : newResultTemp) {
+                    for (JSONObject item : newResultTemp) {
                         item.put(resultCell.getKey(), resultCell.getValue());
                     }
                 }

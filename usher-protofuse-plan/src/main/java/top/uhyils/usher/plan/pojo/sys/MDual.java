@@ -24,7 +24,7 @@ public class MDual extends AbstractSysTable {
     @Override
     public NodeInvokeResult doGetResultNoParams() {
         // dual查询的时候返回结果至少一行,用来给其他常量提前填充值
-        List<Map<String, Object>> result = new ArrayList<>();
+        List<JSONObject> result = new ArrayList<>();
         result.add(new JSONObject());
         return NodeInvokeResult.build(new ArrayList<>(), result, null);
     }

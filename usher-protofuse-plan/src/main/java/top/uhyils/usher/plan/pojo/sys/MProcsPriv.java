@@ -1,5 +1,6 @@
 package top.uhyils.usher.plan.pojo.sys;
 
+import com.alibaba.fastjson2.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -31,7 +32,7 @@ public class MProcsPriv extends AbstractSysTable {
         fieldInfos.add(new FieldInfo("mysql", "procs_priv", "procs_priv", "Proc_priv", "Proc_priv", 0, 1, FieldTypeEnum.FIELD_TYPE_VARCHAR, (short) 0, (byte) 0));
         fieldInfos.add(new FieldInfo("mysql", "procs_priv", "procs_priv", "Timestamp", "Timestamp", 0, 1, FieldTypeEnum.FIELD_TYPE_DATETIME, (short) 0, (byte) 0));
 
-        List<Map<String, Object>> result = new ArrayList<>();
+        List<JSONObject> result = new ArrayList<>();
         return NodeInvokeResult.build(fieldInfos, result, null);
     }
 }

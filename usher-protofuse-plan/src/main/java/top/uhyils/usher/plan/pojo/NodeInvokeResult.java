@@ -1,5 +1,6 @@
 package top.uhyils.usher.plan.pojo;
 
+import com.alibaba.fastjson2.JSONObject;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
@@ -20,7 +21,7 @@ public class NodeInvokeResult implements Serializable {
     /**
      * 结果
      */
-    private List<Map<String, Object>> result;
+    private List<JSONObject> result;
 
     /**
      * 来源执行计划
@@ -31,7 +32,7 @@ public class NodeInvokeResult implements Serializable {
         this.sourcePlan = sourcePlan;
     }
 
-    public static NodeInvokeResult build(List<FieldInfo> fieldInfos, List<Map<String, Object>> result, SqlPlan plan) {
+    public static NodeInvokeResult build(List<FieldInfo> fieldInfos, List<JSONObject> result, SqlPlan plan) {
         NodeInvokeResult build = new NodeInvokeResult(plan);
         build.setFieldInfos(fieldInfos);
         build.setResult(result);
@@ -46,11 +47,11 @@ public class NodeInvokeResult implements Serializable {
         this.fieldInfos = fieldInfos;
     }
 
-    public List<Map<String, Object>> getResult() {
+    public List<JSONObject> getResult() {
         return result;
     }
 
-    public void setResult(List<Map<String, Object>> result) {
+    public void setResult(List<JSONObject> result) {
         this.result = result;
     }
 

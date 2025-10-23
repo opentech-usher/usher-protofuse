@@ -44,7 +44,7 @@ public class HttpLeafCallNode extends AbstractLeafCallNode {
     }
 
     @Override
-    public Pair<List<FieldInfo>, List<Map<String, Object>>> call(Map<String, String> header, JSONObject params) {
+    public Pair<List<FieldInfo>, List<JSONObject>> call(Map<String, String> header, JSONObject params) {
 
         // header来源有三处 1. 默认 2. 请求的header 3. 传入的header
         Map<String, String> sendHeaders = new HashMap<>(defaultHeaders);

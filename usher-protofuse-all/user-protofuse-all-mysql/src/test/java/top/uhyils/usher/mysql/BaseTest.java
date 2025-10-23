@@ -4,6 +4,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ContextConfiguration;
 
 
 /**
@@ -12,8 +13,7 @@ import org.springframework.boot.test.context.SpringBootTest;
  * @date 文件创建日期 2021年09月05日 18时20分
  */
 
-//@ContextConfiguration(locations = {"classpath:application.yml"})
-@SpringBootTest
+@SpringBootTest(classes = Application.class)
 public class BaseTest {
 
     private Long start;

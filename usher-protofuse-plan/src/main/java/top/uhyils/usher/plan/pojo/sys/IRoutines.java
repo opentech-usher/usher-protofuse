@@ -1,5 +1,6 @@
 package top.uhyils.usher.plan.pojo.sys;
 
+import com.alibaba.fastjson2.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -25,7 +26,7 @@ public class IRoutines extends AbstractSysTable {
     @Override
     public NodeInvokeResult doGetResultNoParams() {
 
-        List<Map<String, Object>> newResults = new ArrayList<>();
+        List<JSONObject> newResults = new ArrayList<>();
 
         NodeInvokeResult nodeInvokeResult = new NodeInvokeResult(null);
         nodeInvokeResult.setResult(newResults);

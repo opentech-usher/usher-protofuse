@@ -21,7 +21,7 @@ public interface PlanHandler {
      *
      * @return
      */
-    List<TableDTO> findTableByCompanyAndDatabase(Long userId, List<String> databases);
+    List<TableDTO> findTableByUserIdAndDatabase(Long userId, List<String> databases);
 
 
     /**

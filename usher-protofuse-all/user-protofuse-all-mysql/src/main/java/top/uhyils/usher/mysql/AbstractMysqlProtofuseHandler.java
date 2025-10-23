@@ -3,6 +3,7 @@ package top.uhyils.usher.mysql;
 
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.lang.Pair;
+import com.alibaba.fastjson2.JSONObject;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -13,15 +14,12 @@ import org.apache.commons.codec.binary.Base64;
 import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.pojo.DatabaseInfo;
 import top.uhyils.usher.common.pojo.FieldInfo;
-import top.uhyils.usher.common.pojo.SqlInvokeCommand;
 import top.uhyils.usher.common.pojo.TableDTO;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
 import top.uhyils.usher.common.user.LoginUserDTO;
 import top.uhyils.usher.mysql.content.MysqlContent;
 import top.uhyils.usher.mysql.enums.SqlTypeEnum;
-import top.uhyils.usher.mysql.pojo.DTO.UserInfo;
 import top.uhyils.usher.mysql.pojo.cqe.TableQuery;
-import top.uhyils.usher.mysql.pojo.cqe.UserQuery;
 import top.uhyils.usher.mysql.pojo.cqe.impl.MysqlAuthCommand;
 import top.uhyils.usher.mysql.pojo.entity.MysqlTcpLink;
 import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
@@ -29,7 +27,7 @@ import top.uhyils.usher.mysql.pojo.response.impl.ErrResponse;
 import top.uhyils.usher.mysql.pojo.response.impl.OkResponse;
 import top.uhyils.usher.mysql.pojo.response.impl.ResultSetResponse;
 import top.uhyils.usher.mysql.util.MysqlUtil;
-import top.uhyils.usher.node.handler.NodeHandler;
+import top.uhyils.usher.node.handler.impl.AbstractNodeHandler;
 import top.uhyils.usher.node.pojo.NodeTableInfo;
 import top.uhyils.usher.node.pojo.call.CallNode;
 import top.uhyils.usher.plan.PlanHandler;
@@ -52,11 +50,11 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
      */
     @Override
     public MysqlResponse mysqlLogin(MysqlAuthCommand command) {
-        UserInfo userInfo = findPasswordByUsername(command.getUsername());
+        LoginUserHandler userHandler = findByUsername(command.getUsername());
 
         MysqlTcpLink mysqlTcpLink = MysqlContent.MYSQL_TCP_INFO.get();
         // 1.2 密码再次加密为mysql
-        byte[] bytes = MysqlUtil.encodePassword(userInfo.getSk().getBytes(StandardCharsets.UTF_8), mysqlTcpLink.randomByte());
+        byte[] bytes = MysqlUtil.encodePassword(userHandler.password().getBytes(StandardCharsets.UTF_8), mysqlTcpLink.randomByte());
         String userPassword = Base64.encodeBase64String(bytes);
         boolean equals = Objects.equals(userPassword, command.getChallenge());
 
@@ -64,35 +62,12 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
         if (equals) {
             // 2.登录成功  注意: 登录成功后,需要将用户信息存入tcp连接的缓存中,不需要token,和redis
             String ip = mysqlTcpLink.findLocalAddress().getAddress().getHostName();
-            LoginUserDTO sqlUserDTO = loginSuccess(command, ip);
+            // 登录成功回调
+            LoginUserDTO sqlUserDTO = buildLoginUserAfterLoginSuccess(command, ip, userHandler.userContext());
             ProtofuseContent.CALLER_INFO.get().setUserDTO(sqlUserDTO);
             return new OkResponse(SqlTypeEnum.NULL);
         }
         return ErrResponse.build("密码错误,密码请使用secretKey");
-    }
-
-    /**
-     * 查询user
-     *
-     * @param userQuery
-     *
-     * @return
-     */
-    @Override
-    public List<UserInfo> queryUser(UserQuery userQuery) {
-        return Collections.emptyList();
-    }
-
-    /**
-     * 查询调用的表的信息
-     *
-     * @param tableQuery
-     *
-     * @return
-     */
-    @Override
-    public List<TableDTO> queryTable(TableQuery tableQuery) {
-        return Collections.emptyList();
     }
 
     /**
@@ -102,21 +77,9 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
      */
     @Override
     public SqlGlobalVariables findMysqlGlobalVariables() {
-        return null;
+        return new SqlGlobalVariables();
     }
 
-    /**
-     * 根据公司id和数据库名查询对应表
-     *
-     * @param userId
-     * @param databases
-     *
-     * @return
-     */
-    @Override
-    public List<TableDTO> findTableByUserAndDatabase(Long userId, List<String> databases) {
-        return Collections.emptyList();
-    }
 
     /**
      * 执行sql
@@ -135,7 +98,7 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
                 boolean isSysTable = MysqlContent.SYS_DATABASE.contains(command.getDatabase());
                 CallNode callNode = isSysTable ? new SysProviderInterface(command, planHandler()) : nodeHandler().makeNode(command);
 
-                Pair<List<FieldInfo>, List<Map<String, Object>>> call = callNode.call(command.getHeader(), command.getParams());
+                Pair<List<FieldInfo>, List<JSONObject>> call = callNode.call(command.getHeader(), command.getParams());
                 NodeInvokeResult nodeInvokeResult = new NodeInvokeResult(null);
                 nodeInvokeResult.setFieldInfos(call.getKey());
                 nodeInvokeResult.setResult(call.getValue());
@@ -146,7 +109,7 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
             throw e;
         }
         // 如果没有结果, 说明不是一个常规的查询语句,返回ok即可,如果报错,则在外部已经进行了try,catch
-        if (CollectionUtil.isEmpty(execute.getFieldInfos())) {
+        if (execute == null || CollectionUtil.isEmpty(execute.getFieldInfos())) {
             result.add(new OkResponse(SqlTypeEnum.NULL));
             return result;
         }
@@ -154,13 +117,12 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
         return result;
     }
 
-    @Override
     public PlanHandler planHandler() {
         return new PlanHandler() {
 
             @Override
-            public List<TableDTO> findTableByCompanyAndDatabase(Long userId, List<String> databases) {
-                return AbstractMysqlProtofuseHandler.this.findTableByCompanyAndDatabase(userId, databases);
+            public List<TableDTO> findTableByUserIdAndDatabase(Long userId, List<String> databases) {
+                return AbstractMysqlProtofuseHandler.this.findTableByUserIdAndDatabase(userId, databases);
             }
 
             @Override
@@ -180,27 +142,15 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
         };
     }
 
-    /**
-     * 根据公司id和数据库名查询对应表
-     *
-     * @param userId
-     * @param databases
-     *
-     * @return
-     */
-    @Override
-    public List<TableDTO> findTableByCompanyAndDatabase(Long userId, List<String> databases) {
-        return Collections.emptyList();
-    }
 
     /**
-     * 查询user
+     * 查询当前登录的user
      *
      * @return
      */
     @Override
     public List<LoginUserDTO> queryUser() {
-        return Collections.emptyList();
+        return Collections.singletonList(ProtofuseContent.CALLER_INFO.get().getUserDTO());
     }
 
     /**
@@ -210,47 +160,77 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
      */
     @Override
     public List<TableDTO> queryTable() {
-        return Collections.emptyList();
+        return queryTable(new TableQuery());
     }
 
-    @Override
-    public NodeHandler nodeHandler() {
-        return new NodeHandler() {
+    public AbstractNodeHandler nodeHandler() {
+        return new AbstractNodeHandler() {
 
+            /**
+             * 根据数据库和表名获取表信息
+             *
+             * @param database
+             * @param table
+             *
+             * @return
+             */
             @Override
-            public CallNode makeNode(SqlInvokeCommand build) {
-                return AbstractMysqlProtofuseHandler.this.makeNode(build);
-            }
-
-            @Override
-            public NodeTableInfo findInfo(SqlInvokeCommand build) {
-                return AbstractMysqlProtofuseHandler.this.findInfo(build);
+            protected NodeTableInfo findByDatabaseAndTable(String database, String table) {
+                return AbstractMysqlProtofuseHandler.this.findByDatabaseAndTable(database, table);
             }
         };
     }
 
     /**
-     * 根据命令创建节点
+     * 根据数据库和表名获取表信息
      *
-     * @param build
+     * @param database
+     * @param table
      *
      * @return
      */
-    @Override
-    public CallNode makeNode(SqlInvokeCommand build) {
-        return null;
-    }
+    protected abstract NodeTableInfo findByDatabaseAndTable(String database, String table);
+
 
     /**
-     * 获取节点信息
+     * 登录成功回调
      *
-     * @param build
+     * @param command     登录请求
+     * @param ip          登录ip
+     * @param userContext 登录用户信息
      *
      * @return
      */
-    @Override
-    public NodeTableInfo findInfo(SqlInvokeCommand build) {
-        return null;
+    protected abstract LoginUserDTO buildLoginUserAfterLoginSuccess(MysqlAuthCommand command, String ip, Object userContext);
+
+    /**
+     * 根据用户名获取用户信息,需要返回明文密码
+     *
+     * @param username
+     *
+     * @return
+     */
+    protected abstract LoginUserHandler findByUsername(String username);
+
+    /**
+     * 登录时获取用户相关信息
+     */
+    public interface LoginUserHandler {
+
+        /**
+         * 密码明文
+         *
+         * @return
+         */
+        String password();
+
+        /**
+         * 用户信息
+         *
+         * @return
+         */
+        Object userContext();
+
     }
 
 

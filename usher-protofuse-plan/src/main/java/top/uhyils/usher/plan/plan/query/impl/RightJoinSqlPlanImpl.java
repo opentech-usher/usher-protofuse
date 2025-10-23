@@ -27,20 +27,20 @@ public class RightJoinSqlPlanImpl extends RightJoinSqlPlan {
         // on里的条件
         List<List<SQLBinaryOpExpr>> lists = splitCondition();
 
-        List<Map<String, Object>> leftResults = this.leftResult.getResult();
-        List<Map<String, Object>> rightResults = this.rightResult.getResult();
+        List<JSONObject> leftResults = this.leftResult.getResult();
+        List<JSONObject> rightResults = this.rightResult.getResult();
 
-        List<Map<String, Object>> result = new ArrayList<>();
+        List<JSONObject> result = new ArrayList<>();
         String leftAlias = leftTree.getTableSource().getAlias();
         String rightAlias = rightTree.getTableSource().getAlias();
-        for (Object rightResult : rightResults) {
-            JSONObject jsonRightResult = (JSONObject) rightResult;
+        for (JSONObject rightResult : rightResults) {
+            JSONObject jsonRightResult = rightResult;
             boolean haveLine = false;
-            for (Object leftResult : leftResults) {
-                JSONObject jsonLeftResult = (JSONObject) leftResult;
+            for (JSONObject leftResult : leftResults) {
+                JSONObject jsonLeftResult = leftResult;
                 // 如果这是一个可以合并的行
                 if (checkMerge(jsonLeftResult, jsonRightResult, lists, leftAlias, rightAlias)) {
-                    Map<String, Object> copy = jsonRightResult.clone();
+                    JSONObject copy = jsonRightResult.clone();
                     copy.putAll(jsonLeftResult);
                     haveLine = true;
                     result.add(copy);
@@ -48,7 +48,7 @@ public class RightJoinSqlPlanImpl extends RightJoinSqlPlan {
             }
             // 如果没有一条符合的,就单独搞一个right添加进入
             if (!haveLine) {
-                Map<String, Object> copy = jsonRightResult.clone();
+                JSONObject copy = jsonRightResult.clone();
                 result.add(copy);
             }
         }

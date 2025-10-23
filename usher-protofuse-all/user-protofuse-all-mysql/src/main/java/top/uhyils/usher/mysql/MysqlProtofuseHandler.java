@@ -5,7 +5,6 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import top.uhyils.usher.common.pojo.DatabaseInfo;
-import top.uhyils.usher.common.pojo.SqlInvokeCommand;
 import top.uhyils.usher.common.pojo.TableDTO;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
 import top.uhyils.usher.common.user.LoginUserDTO;
@@ -14,10 +13,6 @@ import top.uhyils.usher.mysql.pojo.cqe.TableQuery;
 import top.uhyils.usher.mysql.pojo.cqe.UserQuery;
 import top.uhyils.usher.mysql.pojo.cqe.impl.MysqlAuthCommand;
 import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
-import top.uhyils.usher.node.handler.NodeHandler;
-import top.uhyils.usher.node.pojo.NodeTableInfo;
-import top.uhyils.usher.node.pojo.call.CallNode;
-import top.uhyils.usher.plan.PlanHandler;
 
 /**
  * @author uhyils <247452312@qq.com>
@@ -76,7 +71,7 @@ public interface MysqlProtofuseHandler {
      *
      * @return
      */
-    List<TableDTO> findTableByUserAndDatabase(Long userId, List<String> databases);
+    List<TableDTO> findTableByUserIdAndDatabase(Long userId, List<String> databases);
 
     /**
      * 执行sql
@@ -87,21 +82,9 @@ public interface MysqlProtofuseHandler {
      */
     List<MysqlResponse> execute(String sql);
 
-    PlanHandler planHandler();
 
     /**
-     * 根据公司id和数据库名查询对应表
-     *
-     * @param userId
-     * @param databases
-     *
-     * @return
-     */
-    List<TableDTO> findTableByCompanyAndDatabase(Long userId, List<String> databases);
-
-
-    /**
-     * 查询user
+     * 查询当前登录的user
      *
      * @return
      */
@@ -115,26 +98,5 @@ public interface MysqlProtofuseHandler {
      */
     List<TableDTO> queryTable();
 
-    NodeHandler nodeHandler();
-
-
-    /**
-     * 根据命令创建节点
-     *
-     * @param build
-     *
-     * @return
-     */
-    CallNode makeNode(SqlInvokeCommand build);
-
-
-    /**
-     * 获取节点信息
-     *
-     * @param build
-     *
-     * @return
-     */
-    NodeTableInfo findInfo(SqlInvokeCommand build);
 
 }

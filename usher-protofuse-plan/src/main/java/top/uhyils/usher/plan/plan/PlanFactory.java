@@ -58,7 +58,7 @@ public class PlanFactory {
     }
 
 
-    public static AbstractResultMappingPlan buildResultMappingPlan(Map<String, String> headers, BlockQuerySelectSqlPlan lastMainPlan, List<UsherSQLSelectItem> selectList) {
+    public static AbstractResultMappingPlan buildResultMappingPlan(Map<String, String> headers, SqlPlan lastMainPlan, List<UsherSQLSelectItem> selectList) {
         return new ResultMappingPlanImpl(headers, lastMainPlan, selectList);
     }
 

@@ -3,7 +3,6 @@ package top.uhyils.usher.plan.plan.query.impl;
 import com.alibaba.druid.sql.ast.expr.SQLBinaryOpExpr;
 import com.alibaba.fastjson2.JSONObject;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import top.uhyils.usher.plan.plan.query.InnerJoinSqlPlan;
@@ -28,15 +27,15 @@ public class InnerJoinSqlPlanImpl extends InnerJoinSqlPlan {
         // on里的条件
         List<List<SQLBinaryOpExpr>> lists = splitCondition();
 
-        List<Map<String, Object>> leftResults = this.leftResult.getResult();
-        List<Map<String, Object>> rightResults = this.rightResult.getResult();
+        List<JSONObject> leftResults = this.leftResult.getResult();
+        List<JSONObject> rightResults = this.rightResult.getResult();
 
-        List<Map<String, Object>> result = new ArrayList<>();
+        List<JSONObject> result = new ArrayList<>();
         String leftAlias = leftTree.getTableSource().getAlias();
         String rightAlias = rightTree.getTableSource().getAlias();
 
-        List<Map<String, Object>> leftCopy = copyList(leftResults);
-        List<Map<String, Object>> rightCopy = copyList(rightResults);
+        List<JSONObject> leftCopy = copyList(leftResults);
+        List<JSONObject> rightCopy = copyList(rightResults);
 
         for (Object rightResult : rightResults) {
             JSONObject jsonRightResult = (JSONObject) rightResult;
@@ -44,7 +43,7 @@ public class InnerJoinSqlPlanImpl extends InnerJoinSqlPlan {
                 JSONObject jsonLeftResult = (JSONObject) leftResult;
                 // 如果这是一个可以合并的行
                 if (checkMerge(jsonLeftResult, jsonRightResult, lists, leftAlias, rightAlias)) {
-                    Map<String, Object> copy = jsonRightResult.clone();
+                    JSONObject copy = jsonRightResult.clone();
                     copy.putAll(jsonLeftResult);
                     result.add(copy);
                     leftCopy.remove(leftResult);
@@ -53,25 +52,25 @@ public class InnerJoinSqlPlanImpl extends InnerJoinSqlPlan {
             }
         }
         //这里加left
-        for (Object leftResult : leftCopy) {
-            JSONObject jsonLeftResult = (JSONObject) leftResult;
-            Map<String, Object> copy = jsonLeftResult.clone();
+        for (JSONObject leftResult : leftCopy) {
+            JSONObject jsonLeftResult = leftResult;
+            JSONObject copy = jsonLeftResult.clone();
             result.add(copy);
         }
         //这里加 right
-        for (Object rightResult : rightCopy) {
-            JSONObject jsonRightResult = (JSONObject) rightResult;
-            Map<String, Object> copy = jsonRightResult.clone();
+        for (JSONObject rightResult : rightCopy) {
+            JSONObject jsonRightResult = rightResult;
+            JSONObject copy = jsonRightResult.clone();
             result.add(copy);
         }
         nodeInvokeResult.setResult(result);
         return nodeInvokeResult;
     }
 
-    private List<Map<String, Object>> copyList(List<Map<String, Object>> list) {
-        List<Map<String, Object>> results = new ArrayList<>();
-        for (Map<String, Object> objectMap : list) {
-            results.add(new HashMap<>(objectMap));
+    private List<JSONObject> copyList(List<JSONObject> list) {
+        List<JSONObject> results = new ArrayList<>();
+        for (JSONObject objectMap : list) {
+            results.add(objectMap.clone());
         }
         return results;
     }

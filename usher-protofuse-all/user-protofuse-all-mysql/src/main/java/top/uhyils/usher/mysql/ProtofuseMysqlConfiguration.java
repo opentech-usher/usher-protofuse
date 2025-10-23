@@ -16,18 +16,18 @@ public class ProtofuseMysqlConfiguration {
     @Value("${mysql-netty:3307}")
     private Integer port;
 
-    @Bean
-    public MysqlNettyServer mysqlNettyServer() throws InterruptedException {
-        MysqlNettyServer mysqlNettyServer = new MysqlNettyServer(port);
-        mysqlNettyServer.init();
-        return mysqlNettyServer;
-    }
 
     @Bean
     public MysqlServiceHandler mysqlServiceHandler(MysqlProtofuseHandler mysqlProtofuseHandler) {
         return new MysqlServiceHandlerImpl(mysqlProtofuseHandler);
     }
 
+    @Bean
+    public MysqlNettyServer mysqlNettyServer(MysqlServiceHandler mysqlServiceHandler) throws InterruptedException {
+        MysqlNettyServer mysqlNettyServer = new MysqlNettyServer(mysqlServiceHandler, port);
+        mysqlNettyServer.init();
+        return mysqlNettyServer;
+    }
 
 
 }

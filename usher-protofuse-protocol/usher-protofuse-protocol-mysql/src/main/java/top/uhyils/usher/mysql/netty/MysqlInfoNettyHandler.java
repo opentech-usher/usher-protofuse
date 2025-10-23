@@ -8,6 +8,7 @@ import io.netty.channel.ChannelFutureListener;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandler;
 import io.netty.channel.ChannelInboundHandlerAdapter;
+import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -130,7 +131,16 @@ public class MysqlInfoNettyHandler extends ChannelInboundHandlerAdapter implemen
 
     @Override
     public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) throws Exception {
-        super.exceptionCaught(ctx, cause);
+        // 屏蔽特定的连接重置异常
+        if (cause instanceof IOException && cause.getMessage().contains("你的主机中的软件中止了一个已建立的连接")) {
+            // 只记录debug级别日志，不记录error
+            logger.debug("Connection reset by client: " + ctx.channel().remoteAddress());
+        } else {
+            // 记录其他异常
+            logger.error("Exception in channel handler", cause);
+        }
+        ctx.close();
+
         Channel channel = ctx.channel();
         if (channel.isActive()) {
             ctx.close();

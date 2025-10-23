@@ -38,9 +38,9 @@ public class ITables extends AbstractSysTable {
         String schemaNames = (String) params.get("table_schema");
 
         Long userId = (Long) params.get("user_id");
-        List<TableDTO> callNodeDTOS = handler.findTableByCompanyAndDatabase(userId, Collections.singletonList(schemaNames));
+        List<TableDTO> callNodeDTOS = handler.findTableByUserIdAndDatabase(userId, Collections.singletonList(schemaNames));
 
-        List<Map<String, Object>> newResults = new ArrayList<>();
+        List<JSONObject> newResults = new ArrayList<>();
         Set<String> dbSet = new HashSet<>();
         callNodeDTOS.stream().filter(t -> {
             if (dbSet.contains(t.getDatabase())) {
@@ -59,12 +59,12 @@ public class ITables extends AbstractSysTable {
 
         NodeInvokeResult nodeInvokeResult = new NodeInvokeResult(null);
         if (CollectionUtil.isNotEmpty(newResults)) {
-            List<Map<String, Object>> tempResults = new ArrayList<>();
+            List<JSONObject> tempResults = new ArrayList<>();
             Map<String, Object> first = newResults.get(0);
             Map<String, String> fieldNameMap = first.keySet().stream().collect(Collectors.toMap(t -> t, t -> StringUtil.toUnderline(t).toUpperCase()));
             for (int i = 0; i < newResults.size(); i++) {
-                Map<String, Object> newResult = newResults.get(i);
-                Map<String, Object> tempNewResultMap = new HashMap<>(newResult.size());
+                JSONObject newResult = newResults.get(i);
+                JSONObject tempNewResultMap = new JSONObject(newResult.size());
                 for (Entry<String, Object> newResultItem : newResult.entrySet()) {
                     String key = newResultItem.getKey();
                     Object value = newResultItem.getValue();

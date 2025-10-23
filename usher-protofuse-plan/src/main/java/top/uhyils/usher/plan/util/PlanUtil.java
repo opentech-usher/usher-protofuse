@@ -160,7 +160,7 @@ public final class PlanUtil {
     private static Map<Long, NodeInvokeResult> makeFirstParam(JSONObject params) {
         Map<Long, NodeInvokeResult> planParamMap = new HashMap<>();
 
-        List<Map<String, Object>> jsonArray = new ArrayList<>();
+        List<JSONObject> jsonArray = new ArrayList<>();
         if (params != null) {
             jsonArray.add(params);
         }
@@ -176,7 +176,7 @@ public final class PlanUtil {
      *
      * @return
      */
-    private static NodeInvokeResult paramsToResult(List<Map<String, Object>> params) {
+    private static NodeInvokeResult paramsToResult(List<JSONObject> params) {
         if (params == null || params.isEmpty()) {
             return new NodeInvokeResult(null);
         }
@@ -184,7 +184,7 @@ public final class PlanUtil {
 
         LinkedList<FieldInfo> fieldInfos = new LinkedList<>();
         List<String> fields = params.stream().flatMap(t -> t.keySet().stream()).distinct().collect(Collectors.toList());
-        JSONObject firstParam = (JSONObject) params.get(0);
+        JSONObject firstParam = params.get(0);
         MysqlSession mysqlSession = ProtofuseContent.CALLER_INFO.get();
         first:
         for (int i = 0; i < fields.size(); i++) {

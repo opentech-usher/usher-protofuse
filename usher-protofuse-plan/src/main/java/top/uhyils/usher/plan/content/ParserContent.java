@@ -18,7 +18,7 @@ public class ParserContent {
 
     private static final Collection<SqlParser> PARSERS = new HashSet<>();
 
-    {
+    static {
         ParserContent.addParser(new SetSqlParser(), new ShowSqlParser(), new UseSqlParser());
     }
 

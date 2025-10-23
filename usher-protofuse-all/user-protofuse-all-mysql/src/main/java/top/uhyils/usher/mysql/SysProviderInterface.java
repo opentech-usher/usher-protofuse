@@ -39,7 +39,7 @@ public class SysProviderInterface implements CallNode {
 
 
     @Override
-    public Pair<List<FieldInfo>, List<Map<String, Object>>> call(Map<String, String> header, JSONObject params) {
+    public Pair<List<FieldInfo>, List<JSONObject>> call(Map<String, String> header, JSONObject params) {
         if (!(StringUtil.isNotEmpty(mysqlInvokeCommand.getDatabase()) && StringUtil.isNotEmpty(mysqlInvokeCommand.getTable()))) {
             throw new RuntimeException("数据库不存在或表不存在");
         }

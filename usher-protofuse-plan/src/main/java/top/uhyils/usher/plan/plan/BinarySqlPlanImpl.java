@@ -2,8 +2,8 @@ package top.uhyils.usher.plan.plan;
 
 import com.alibaba.druid.sql.ast.SQLExpr;
 import com.alibaba.druid.sql.ast.expr.SQLBinaryOperator;
+import com.alibaba.fastjson2.JSONObject;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import top.uhyils.usher.common.content.ProtofuseContent;
@@ -34,7 +34,7 @@ public class BinarySqlPlanImpl extends BinarySqlPlan {
         nodeInvokeResult.setFieldInfos(fieldInfos);
 
         /*判断结果是什么*/
-        List<Map<String, Object>> result = new ArrayList<>();
+        List<JSONObject> result = new ArrayList<>();
         ExprParseResultInfo<Object> left = UsherSqlPlanUtil.parse(leftExpr, lastAllPlanResult, lastNodeInvokeResult);
         ExprParseResultInfo<Object> right = UsherSqlPlanUtil.parse(rightExpr, lastAllPlanResult, lastNodeInvokeResult);
 
@@ -58,7 +58,7 @@ public class BinarySqlPlanImpl extends BinarySqlPlan {
             } else {
                 aFloat = calculate(operator, (Number) rightItem, (String) leftItem);
             }
-            Map<String, Object> e = new HashMap<>();
+            JSONObject e = new JSONObject();
             e.put(ProtofuseContent.DEFAULT_RESULT_NAME, aFloat);
             result.add(e);
         }

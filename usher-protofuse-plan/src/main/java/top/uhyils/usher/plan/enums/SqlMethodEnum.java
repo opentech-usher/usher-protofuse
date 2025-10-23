@@ -43,7 +43,7 @@ public enum SqlMethodEnum {
             // todo 这里需要添加 sql语句中有group的情况
             int size = parentInvokeResult.getResult().size();
 
-            List<Map<String, Object>> maps = new ArrayList<>();
+            List<JSONObject> maps = new ArrayList<>();
             JSONObject e = new JSONObject();
             e.put(fieldName, size);
             maps.add(e);
@@ -52,9 +52,9 @@ public enum SqlMethodEnum {
             throw new ProtofuseException("暂不支持count方法中使用等号来判断");
         } else {
             // count中为字段名称
-            List<Map<String, Object>> result = parentInvokeResult.getResult();
+            List<JSONObject> result = parentInvokeResult.getResult();
             long size = result.stream().filter(t -> t.containsKey(fieldName) && t.get(fieldName) != null).count();
-            List<Map<String, Object>> maps = new ArrayList<>();
+            List<JSONObject> maps = new ArrayList<>();
             JSONObject e = new JSONObject();
             e.put(fieldName, size);
             maps.add(e);
@@ -81,7 +81,7 @@ public enum SqlMethodEnum {
             }
         }
 
-        List<Map<String, Object>> result = new ArrayList<>();
+        List<JSONObject> result = new ArrayList<>();
         for (StringBuilder stringBuilder : argList) {
             String string = stringBuilder.toString();
             JSONObject item = new JSONObject();
@@ -100,7 +100,7 @@ public enum SqlMethodEnum {
         ExprParseResultInfo<String> leftStr = UsherSqlPlanUtil.parse(arguments.get(0), lastAllPlanResult, parentInvokeResult);
         ExprParseResultInfo<Number> rightNumber = UsherSqlPlanUtil.parse(arguments.get(1), lastAllPlanResult, parentInvokeResult);
 
-        List<Map<String, Object>> result = new ArrayList<>();
+        List<JSONObject> result = new ArrayList<>();
         // 如果两边都是常量,size为1 否则 哪边是列表size是哪边 如果两边都是,则使用左边字符串为准
         long size = !leftStr.isConstant() ? leftStr.getListResult().size() : (!rightNumber.isConstant() ? rightNumber.getListResult().size() : 1);
         for (int i = 0; i < size; i++) {
@@ -122,7 +122,7 @@ public enum SqlMethodEnum {
         // 如果两边都是常量,size为1 否则 哪边是列表size是哪边 如果两边都是,则使用左边字符串为准
         long size = !leftStr.isConstant() ? leftStr.getListResult().size() : (!rightStr.isConstant() ? rightStr.getListResult().size() : 1);
 
-        List<Map<String, Object>> result = new ArrayList<>();
+        List<JSONObject> result = new ArrayList<>();
         for (int i = 0; i < size; i++) {
             String ls = leftStr.isConstant() ? leftStr.get() : leftStr.get(i);
             String rs = rightStr.isConstant() ? rightStr.get() : rightStr.get(i);
@@ -146,10 +146,10 @@ public enum SqlMethodEnum {
             throw new ProtofuseException("暂不支持sum方法中使用等号来判断");
         } else {
             // count中为字段名称
-            List<Map<String, Object>> result = parentInvokeResult.getResult();
+            List<JSONObject> result = parentInvokeResult.getResult();
             long sum = result.stream().filter(t -> t.containsKey(fieldName) && t.get(fieldName) != null).mapToLong(t -> (long) t.get(fieldName)).sum();
 
-            List<Map<String, Object>> maps = new ArrayList<>();
+            List<JSONObject> maps = new ArrayList<>();
             JSONObject item = new JSONObject();
             item.put(fieldName, sum);
             maps.add(item);
@@ -157,7 +157,7 @@ public enum SqlMethodEnum {
         }
     }), VERSION("version", 0, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
 
-        List<Map<String, Object>> maps = new ArrayList<>();
+        List<JSONObject> maps = new ArrayList<>();
         JSONObject item = new JSONObject();
         item.put(fieldName, ProtofuseContent.VERSION);
         maps.add(item);
@@ -168,7 +168,7 @@ public enum SqlMethodEnum {
     }), SCHEMA("schema", 0, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
         MysqlSession value = ProtofuseContent.CALLER_INFO.get();
 
-        List<Map<String, Object>> maps = new ArrayList<>();
+        List<JSONObject> maps = new ArrayList<>();
         JSONObject item = new JSONObject();
         item.put(fieldName, value.getDatabaseName());
         maps.add(item);
@@ -177,14 +177,14 @@ public enum SqlMethodEnum {
         MysqlSession value = ProtofuseContent.CALLER_INFO.get();
         LoginUserDTO userDTO = value.getUserDTO();
 
-        List<Map<String, Object>> maps = new ArrayList<>();
+        List<JSONObject> maps = new ArrayList<>();
         JSONObject item = new JSONObject();
         item.put(fieldName, userDTO.getUsername() + "@" + userDTO.getIp());
         maps.add(item);
         return maps;
     }), LOWER("lower", 1, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
         SQLExpr argName = arguments.get(0);
-        List<Map<String, Object>> maps = new ArrayList<>();
+        List<JSONObject> maps = new ArrayList<>();
         for (Object objectMap : parentInvokeResult.getResult()) {
             JSONObject object = (JSONObject) objectMap;
             JSONObject item = new JSONObject();
@@ -193,9 +193,9 @@ public enum SqlMethodEnum {
         }
         return maps;
     }), GROUP_CONCAT("group_concat", 1, String.class, true, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
-        List<Map<String, Object>> parentResult = parentInvokeResult.getResult();
+        List<JSONObject> parentResult = parentInvokeResult.getResult();
 
-        List<Map<String, Object>> result = new ArrayList<>();
+        List<JSONObject> result = new ArrayList<>();
 
         StringBuilder sb = new StringBuilder();
         // 遍历每一行
@@ -212,10 +212,7 @@ public enum SqlMethodEnum {
         e.put(fieldName, sb.toString());
         result.add(e);
         return result;
-    }), COALESCE("coalesce", -1, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
-        List<Map<String, Object>> result = new ArrayList<>();
-        return result;
-    }),
+    }), COALESCE("coalesce", -1, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> new ArrayList<>()),
 
     ;
 
@@ -313,7 +310,7 @@ public enum SqlMethodEnum {
      *
      * @return
      */
-    public List<Map<String, Object>> makeResult(Map<Long, NodeInvokeResult> lastAllPlanResult, NodeInvokeResult parentInvokeResult, List<SQLExpr> arguments, String fieldName, Map<String, String> header, Function<SqlInvokeCommand, NodeInvokeResult> handler) {
+    public List<JSONObject> makeResult(Map<Long, NodeInvokeResult> lastAllPlanResult, NodeInvokeResult parentInvokeResult, List<SQLExpr> arguments, String fieldName, Map<String, String> header, Function<SqlInvokeCommand, NodeInvokeResult> handler) {
         return function.makeResult(lastAllPlanResult, parentInvokeResult, arguments, fieldName, header, handler);
     }
 
@@ -329,6 +326,6 @@ public enum SqlMethodEnum {
          *
          * @return
          */
-        List<Map<String, Object>> makeResult(Map<Long, NodeInvokeResult> lastAllPlanResult, NodeInvokeResult parentInvokeResult, List<SQLExpr> arguments, String fieldName, Map<String, String> header, Function<SqlInvokeCommand, NodeInvokeResult> handler);
+        List<JSONObject> makeResult(Map<Long, NodeInvokeResult> lastAllPlanResult, NodeInvokeResult parentInvokeResult, List<SQLExpr> arguments, String fieldName, Map<String, String> header, Function<SqlInvokeCommand, NodeInvokeResult> handler);
     }
 }

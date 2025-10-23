@@ -1,5 +1,6 @@
 package top.uhyils.usher.plan.pojo.sys;
 
+import com.alibaba.fastjson2.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -25,7 +26,7 @@ public class ICollatinos extends AbstractSysTable {
     protected NodeInvokeResult doGetResultNoParams() {
         NodeInvokeResult nodeInvokeResult = new NodeInvokeResult(null);
 
-        List<Map<String, Object>> result = new ArrayList<>();
+        List<JSONObject> result = new ArrayList<>();
         nodeInvokeResult.setResult(result);
         List<FieldInfo> fieldInfos = new ArrayList<>();
         fieldInfos.add(new FieldInfo("information_schema", "collatinos", "collatinos", "COLLATION_NAME", "COLLATION_NAME", 0, 1, FieldTypeEnum.FIELD_TYPE_VARCHAR, (short) 0, (byte) 0));

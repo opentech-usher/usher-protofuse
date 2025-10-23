@@ -91,7 +91,7 @@ public class MysqlServiceHandlerImpl implements MysqlServiceHandler {
      */
     @Override
     public List<TableDTO> findTableByUserAndDatabase(Long userId, List<String> databases) {
-        return mysqlProtofuseHandler.findTableByUserAndDatabase(userId, databases);
+        return mysqlProtofuseHandler.findTableByUserIdAndDatabase(userId, databases);
     }
 
     /**

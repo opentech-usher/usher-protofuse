@@ -26,8 +26,8 @@ public abstract class AbstractLeafCallNode extends AbstractCallNode {
         super(myInvokeCommand, nodeTableInfo);
     }
 
-    protected Pair<List<FieldInfo>, List<Map<String, Object>>> dealStrResult(String send) {
-        List<Map<String, Object>> result;
+    protected Pair<List<FieldInfo>, List<JSONObject>> dealStrResult(String send) {
+        List<JSONObject> result;
         if (StringUtil.isJson(send)) {
             if (StringUtil.isJsonObject(send)) {
                 result = new ArrayList<>();

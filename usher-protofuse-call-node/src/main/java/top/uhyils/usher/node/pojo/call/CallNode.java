@@ -24,14 +24,14 @@ public interface CallNode {
      * @param header 请求头,按需使用
      * @param params 请求体
      */
-    Pair<List<FieldInfo>, List<Map<String, Object>>> call(Map<String, String> header, JSONObject params);
+    Pair<List<FieldInfo>, List<JSONObject>> call(Map<String, String> header, JSONObject params);
 
     /**
      * 节点执行
      *
      * @param params 请求体
      */
-    default Pair<List<FieldInfo>, List<Map<String, Object>>> call(JSONObject params) {
+    default Pair<List<FieldInfo>, List<JSONObject>> call(JSONObject params) {
         return call(new HashMap<>(16), params);
     }
 

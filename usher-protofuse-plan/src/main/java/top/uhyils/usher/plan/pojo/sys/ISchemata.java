@@ -36,7 +36,7 @@ public class ISchemata extends AbstractSysTable {
         List<String> schemaNames = (List<String>) params.get("table_schema");
         List<DatabaseInfo> callNodeDTOS = handler.getAllDatabaseInfo();
 
-        List<Map<String, Object>> newResults = new ArrayList<>();
+        List<JSONObject> newResults = new ArrayList<>();
 
         UStream<DatabaseInfo> distinct = UStream.of(callNodeDTOS).distinct(DatabaseInfo::getSchemaName);
         if (CollectionUtil.isNotEmpty(schemaNames)) {
@@ -46,12 +46,12 @@ public class ISchemata extends AbstractSysTable {
 
         NodeInvokeResult nodeInvokeResult = new NodeInvokeResult(null);
         if (CollectionUtil.isNotEmpty(newResults)) {
-            List<Map<String, Object>> tempResults = new ArrayList<>();
-            Map<String, Object> first = newResults.get(0);
+            List<JSONObject> tempResults = new ArrayList<>();
+            JSONObject first = newResults.get(0);
             Map<String, String> fieldNameMap = first.keySet().stream().collect(Collectors.toMap(t -> t, t -> StringUtil.toUnderline(t).toUpperCase()));
             for (int i = 0; i < newResults.size(); i++) {
-                Map<String, Object> newResult = newResults.get(i);
-                Map<String, Object> tempNewResultMap = new HashMap<>(newResult.size());
+                JSONObject newResult = newResults.get(i);
+                JSONObject tempNewResultMap = new JSONObject(newResult.size());
                 for (Entry<String, Object> newResultItem : newResult.entrySet()) {
                     String key = newResultItem.getKey();
                     Object value = newResultItem.getValue();

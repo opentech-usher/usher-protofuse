@@ -1,5 +1,6 @@
 package top.uhyils.usher.plan.pojo.sys;
 
+import com.alibaba.fastjson2.JSONObject;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -40,10 +41,10 @@ public abstract class AbstractSysTable implements SysTable {
             return nodeInvokeResult;
         }
 
-        List<Map<String, Object>> result = nodeInvokeResult.getResult();
-        Iterator<Map<String, Object>> iterator = result.iterator();
+        List<JSONObject> result = nodeInvokeResult.getResult();
+        Iterator<JSONObject> iterator = result.iterator();
         while (iterator.hasNext()) {
-            Map<String, Object> jsonNext = iterator.next();
+            JSONObject jsonNext = iterator.next();
             boolean pass = true;
             // 遍历条件.筛选
             for (Entry<String, Object> param : params.entrySet()) {

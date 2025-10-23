@@ -8,7 +8,6 @@ import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
 import java.text.MessageFormat;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -57,7 +56,7 @@ public class ResultMappingPlanImpl extends AbstractResultMappingPlan {
      */
     private NodeInvokeResult lastQueryPlanResult;
 
-    public ResultMappingPlanImpl(Map<String, String> headers, BlockQuerySelectSqlPlan lastMainPlan, List<UsherSQLSelectItem> selectList) {
+    public ResultMappingPlanImpl(Map<String, String> headers, SqlPlan lastMainPlan, List<UsherSQLSelectItem> selectList) {
         super(headers, lastMainPlan, selectList);
         this.sqlSystemVariables = JSONObject.parseObject(JSON.toJSONString(new SqlGlobalVariables()));
         // 是否是每行一个结果
@@ -129,7 +128,7 @@ public class ResultMappingPlanImpl extends AbstractResultMappingPlan {
         // 需要从上一个结果中获取的字段
         /*1.如果结果列只有一个* 则直接返回 (如果除了*还有其他的 则报错)*/
         List<FieldInfo> lastFieldInfos = this.lastQueryPlanResult.getFieldInfos();
-        List<Map<String, Object>> lastResult = this.lastQueryPlanResult.getResult();
+        List<JSONObject> lastResult = this.lastQueryPlanResult.getResult();
         // 只允许有一个*
         if (selectList.stream().map(t1 -> t1.getExpr().toString()).collect(Collectors.toList()).contains("*")) {
             if (selectList.size() != 1) {
@@ -139,7 +138,7 @@ public class ResultMappingPlanImpl extends AbstractResultMappingPlan {
         }
 
         List<FieldInfo> newFieldInfo = new ArrayList<>();
-        List<Map<String, Object>> newResultList = new ArrayList<>();
+        List<JSONObject> newResultList = new ArrayList<>();
 
         for (UsherSQLSelectItem needField : selectList) {
             SQLExpr expr = needField.getExpr();
@@ -155,9 +154,8 @@ public class ResultMappingPlanImpl extends AbstractResultMappingPlan {
                     newResultList.add(new JSONObject());
                 }
 
-                for (Object objectMap : newResultList) {
-                    JSONObject jsonObjectMap = (JSONObject) objectMap;
-                    jsonObjectMap.put(fieldName, ((SQLBooleanExpr) expr).getValue() ? 1 : 0);
+                for (JSONObject objectMap : newResultList) {
+                    objectMap.put(fieldName, ((SQLBooleanExpr) expr).getValue() ? 1 : 0);
                 }
                 continue;
             }
@@ -186,7 +184,7 @@ public class ResultMappingPlanImpl extends AbstractResultMappingPlan {
                         if (newResultList.size() <= i) {
                             newResultList.add(new JSONObject(16));
                         }
-                        JSONObject stringObjectMap = (JSONObject) newResultList.get(i);
+                        JSONObject stringObjectMap = newResultList.get(i);
                         stringObjectMap.put(finalName, o);
                     }
                 }
@@ -199,9 +197,9 @@ public class ResultMappingPlanImpl extends AbstractResultMappingPlan {
                 }
                 FieldInfo fieldInfo = dealLastFieldInfo(newFieldInfo, specialLastFieldInfos.get(0), finalName);
                 newFieldInfo.add(fieldInfo);
-                List<Map<String, Object>> result = nodeInvokeResult.getResult();
+                List<JSONObject> result = nodeInvokeResult.getResult();
                 Object needFieldResult = null;
-                if (result != null && result.size() > 0) {
+                if (result != null && !result.isEmpty()) {
                     Map<String, Object> stringObjectMap = result.get(0);
                     needFieldResult = stringObjectMap.get(specialLastFieldInfos.get(0).getFieldName());
                 }
@@ -281,7 +279,7 @@ public class ResultMappingPlanImpl extends AbstractResultMappingPlan {
      * @return
      */
     private NodeInvokeResult makeMethodNoSingleLine() {
-        Map<String, Object> resultItem = new HashMap<>();
+        JSONObject resultItem = new JSONObject();
         List<FieldInfo> fieldInfos = new ArrayList<>();
         Map<String, FieldInfo> fieldInfoMap = this.lastQueryPlanResult.getFieldInfos().stream().collect(Collectors.toMap(t -> SqlStringUtil.cleanQuotation(t.getFieldName()), t -> t));
 
@@ -323,10 +321,10 @@ public class ResultMappingPlanImpl extends AbstractResultMappingPlan {
                 //                Asserts.assertTrue(allowFault, "不允许错误的sql语句, 在有合并意义的语句中不能出现实际行");
 
                 /*获取对应字段的结果*/
-                List<Map<String, Object>> lastResult = this.lastQueryPlanResult.getResult();
+                List<JSONObject> lastResult = this.lastQueryPlanResult.getResult();
                 Object newResult = null;
                 if (lastResult != null && !lastResult.isEmpty()) {
-                    JSONObject first = (JSONObject) lastResult.get(0);
+                    JSONObject first = lastResult.get(0);
                     for (Entry<String, Object> entry : first.entrySet()) {
                         if (Objects.equals(SqlStringUtil.cleanQuotation(needFieldStr), SqlStringUtil.cleanQuotation(entry.getKey())) || Objects.equals(needFieldStr, "*")) {
                             newResult = entry.getValue();
@@ -338,7 +336,7 @@ public class ResultMappingPlanImpl extends AbstractResultMappingPlan {
                 fieldInfos.add(fieldInfoMap.get(SqlStringUtil.cleanQuotation(needFieldStr)));
             }
         }
-        List<Map<String, Object>> result = new ArrayList<>();
+        List<JSONObject> result = new ArrayList<>();
         result.add(resultItem);
         NodeInvokeResult nodeInvokeResult = new NodeInvokeResult(this);
         nodeInvokeResult.setFieldInfos(fieldInfos);

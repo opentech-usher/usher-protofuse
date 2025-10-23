@@ -283,7 +283,7 @@ public class BlockQuerySelectSqlParser extends AbstractSelectSqlParser {
         // 解析sql语句中字段
         List<UsherSQLSelectItem> selectList = parseSelectList(plans, query.getSelectList(), headers);
         // 添加结果字段映射节点
-        plans.add(PlanFactory.buildResultMappingPlan(headers, (BlockQuerySelectSqlPlan) lastMainPlan, selectList));
+        plans.add(PlanFactory.buildResultMappingPlan(headers, lastMainPlan, selectList));
 
         return plans;
     }

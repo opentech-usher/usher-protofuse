@@ -2,6 +2,7 @@ package top.uhyils.usher.common.util;
 
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -16,7 +17,7 @@ import top.uhyils.usher.common.pojo.FieldInfo;
  */
 public class FieldUtil {
 
-    public static List<FieldInfo> makeFieldInfo(String dbName, String tableName, String tableRealName, int startIndex, List<Map<String, Object>> values) {
+    public static List<FieldInfo> makeFieldInfo(String dbName, String tableName, String tableRealName, int startIndex, List<JSONObject> values) {
         if (values.isEmpty()) {
             return new ArrayList<>();
         }

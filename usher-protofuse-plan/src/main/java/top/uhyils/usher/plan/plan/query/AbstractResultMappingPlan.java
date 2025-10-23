@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import top.uhyils.usher.plan.plan.AbstractSqlSqlPlan;
+import top.uhyils.usher.plan.plan.SqlPlan;
 import top.uhyils.usher.plan.sql.UsherSQLSelectItem;
 
 /**
@@ -71,9 +72,9 @@ public abstract class AbstractResultMappingPlan extends AbstractSqlSqlPlan {
     /**
      * 主sql执行计划
      */
-    protected final BlockQuerySelectSqlPlan lastMainPlan;
+    protected final SqlPlan lastMainPlan;
 
-    protected AbstractResultMappingPlan(Map<String, String> headers, BlockQuerySelectSqlPlan lastMainPlan, List<UsherSQLSelectItem> selectList) {
+    protected AbstractResultMappingPlan(Map<String, String> headers, SqlPlan lastMainPlan, List<UsherSQLSelectItem> selectList) {
         super(null, headers, new HashMap<>());
         this.selectList = selectList;
         this.lastMainPlan = lastMainPlan;
