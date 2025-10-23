@@ -24,6 +24,12 @@
         </license>
     </licenses>
 
+
+    <packaging>pom</packaging>
+    <modules>
+        <module>usher-protofuse-mysql-spring</module>
+    </modules>
+
     <parent>
         <groupId>top.uhyils.usher</groupId>
         <artifactId>usher-protofuse</artifactId>

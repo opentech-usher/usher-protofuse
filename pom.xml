@@ -330,7 +330,6 @@
         <module>usher-protofuse-plan</module>
         <module>usher-protofuse-protocol</module>
         <module>usher-protofuse-spring</module>
-        <module>usher-protofuse-spring/user-protofuse-mysql-spring</module>
     </modules>
     <profiles>
         <!--增加一个配置，解决 JDK1.8 环境下发布出现的问题-->
