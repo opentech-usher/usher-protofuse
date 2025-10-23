@@ -5,7 +5,6 @@ import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -25,7 +24,7 @@ import top.uhyils.usher.plan.util.SqlStringUtil;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2022年09月22日 09时30分
  */
-public class PGlobalVariables extends AbstractSysTable {
+public class PGlobalVariables extends AbstractSysModule {
     //
     //    /**
     //     * mysql全局系统参数

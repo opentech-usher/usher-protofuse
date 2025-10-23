@@ -14,17 +14,17 @@ public class FieldInfo {
     /**
      * 库名
      */
-    private String dbName;
+    private String namespace;
 
     /**
      * 表名
      */
-    private String tableName;
+    private String module;
 
     /**
      * 表原始名称
      */
-    private String tableRealName;
+    private String moduleRealName;
 
     /**
      * 字段名称
@@ -63,10 +63,10 @@ public class FieldInfo {
     private byte accuracy;
 
 
-    public FieldInfo(String dbName, String tableName, String tableRealName, String fieldName, String fieldRealName, int length, int index, FieldTypeEnum fieldType, short fieldMark, byte accuracy) {
-        this.dbName = dbName;
-        this.tableName = tableName;
-        this.tableRealName = tableRealName;
+    public FieldInfo(String namespace, String module, String moduleRealName, String fieldName, String fieldRealName, int length, int index, FieldTypeEnum fieldType, short fieldMark, byte accuracy) {
+        this.namespace = namespace;
+        this.module = module;
+        this.moduleRealName = moduleRealName;
         this.fieldName = fieldName;
         this.fieldRealName = fieldRealName;
         this.length = length;
@@ -85,7 +85,7 @@ public class FieldInfo {
      * @return
      */
     public FieldInfo copyWithNewFieldName(String newFieldName) {
-        return new FieldInfo(this.dbName, this.tableName, this.tableRealName, newFieldName, this.fieldRealName, this.length, this.index, this.fieldType, this.fieldMark, this.accuracy);
+        return new FieldInfo(this.namespace, this.module, this.moduleRealName, newFieldName, this.fieldRealName, this.length, this.index, this.fieldType, this.fieldMark, this.accuracy);
     }
 
     /**
@@ -97,7 +97,7 @@ public class FieldInfo {
      * @return
      */
     public FieldInfo copyWithNewFieldName(String newTableName, String newFieldName) {
-        return new FieldInfo(this.dbName, newTableName, this.tableRealName, newFieldName, this.fieldRealName, this.length, this.index, this.fieldType, this.fieldMark, this.accuracy);
+        return new FieldInfo(this.namespace, newTableName, this.moduleRealName, newFieldName, this.fieldRealName, this.length, this.index, this.fieldType, this.fieldMark, this.accuracy);
     }
 
     /**
@@ -111,16 +111,16 @@ public class FieldInfo {
         return copyWithNewFieldName(this.fieldName + "(" + index + ")");
     }
 
-    public String getDbName() {
-        return dbName;
+    public String getNamespace() {
+        return namespace;
     }
 
-    public String getTableRealName() {
-        return tableRealName;
+    public String getModuleRealName() {
+        return moduleRealName;
     }
 
-    public void changeByTableAlias(String tableAlias) {
-        this.tableName = tableAlias;
+    public void changeByModuleAlias(String moduleAlias) {
+        this.module = moduleAlias;
     }
 
     public int getLength() {
@@ -151,8 +151,8 @@ public class FieldInfo {
         return index;
     }
 
-    public String getTableName() {
-        return tableName;
+    public String getModule() {
+        return module;
     }
 
     /**
@@ -161,8 +161,8 @@ public class FieldInfo {
      * @return
      */
     public String getTableNameDotFieldName() {
-        if (tableName != null && !tableName.isEmpty()) {
-            return tableName + "." + fieldName;
+        if (module != null && !module.isEmpty()) {
+            return module + "." + fieldName;
         }
         return fieldName;
     }
@@ -176,23 +176,23 @@ public class FieldInfo {
             return false;
         }
         FieldInfo fieldInfo = (FieldInfo) o;
-        return length == fieldInfo.length && index == fieldInfo.index && fieldMark == fieldInfo.fieldMark && accuracy == fieldInfo.accuracy && Objects.equals(dbName, fieldInfo.dbName) && Objects.equals(tableName, fieldInfo.tableName) && Objects.equals(tableRealName, fieldInfo.tableRealName) && Objects.equals(fieldName, fieldInfo.fieldName) && Objects.equals(fieldRealName, fieldInfo.fieldRealName) && fieldType == fieldInfo.fieldType;
+        return length == fieldInfo.length && index == fieldInfo.index && fieldMark == fieldInfo.fieldMark && accuracy == fieldInfo.accuracy && Objects.equals(namespace, fieldInfo.namespace) && Objects.equals(module, fieldInfo.module) && Objects.equals(moduleRealName, fieldInfo.moduleRealName) && Objects.equals(fieldName, fieldInfo.fieldName) && Objects.equals(fieldRealName, fieldInfo.fieldRealName) && fieldType == fieldInfo.fieldType;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(dbName, tableName, tableRealName, fieldName, fieldRealName, length, index, fieldType, fieldMark, accuracy);
+        return Objects.hash(namespace, module, moduleRealName, fieldName, fieldRealName, length, index, fieldType, fieldMark, accuracy);
     }
 
     @Override
     public String toString() {
         return new StringBuilder("{")
             .append("\"dbName\":\"")
-            .append(dbName).append('\"')
+            .append(namespace).append('\"')
             .append(",\"tableName\":\"")
-            .append(tableName).append('\"')
+            .append(module).append('\"')
             .append(",\"tableRealName\":\"")
-            .append(tableRealName).append('\"')
+            .append(moduleRealName).append('\"')
             .append(",\"fieldName\":\"")
             .append(fieldName).append('\"')
             .append(",\"fieldRealName\":\"")

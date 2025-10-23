@@ -7,13 +7,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import top.uhyils.usher.common.enums.QuerySqlTypeEnum;
+import top.uhyils.usher.common.enums.InvokeTypeEnum;
 import top.uhyils.usher.common.pojo.FieldInfo;
 import top.uhyils.usher.common.pojo.SqlInvokeCommand;
 import top.uhyils.usher.common.util.StringUtil;
 import top.uhyils.usher.node.exception.CallNodeException;
 import top.uhyils.usher.node.pojo.CallInfo;
-import top.uhyils.usher.node.pojo.NodeTableInfo;
+import top.uhyils.usher.node.pojo.NodeModuleInfo;
 import top.uhyils.usher.node.util.HttpUtil;
 
 /**
@@ -38,9 +38,9 @@ public class HttpLeafCallNode extends AbstractLeafCallNode {
 
     private Method method;
 
-    public HttpLeafCallNode(SqlInvokeCommand myInvokeCommand, NodeTableInfo nodeTableInfo) {
-        super(myInvokeCommand, nodeTableInfo);
-        init(myInvokeCommand, nodeTableInfo);
+    public HttpLeafCallNode(SqlInvokeCommand myInvokeCommand, NodeModuleInfo nodeModuleInfo) {
+        super(myInvokeCommand, nodeModuleInfo);
+        init(myInvokeCommand, nodeModuleInfo);
     }
 
     @Override
@@ -75,9 +75,9 @@ public class HttpLeafCallNode extends AbstractLeafCallNode {
     /**
      * 初始化构建当前类,主要是获取url和method
      */
-    private void init(SqlInvokeCommand myInvokeCommand, NodeTableInfo nodeTableInfo) {
-        CallInfo callInfo = nodeTableInfo.getCallInfo();
-        QuerySqlTypeEnum type = myInvokeCommand.getType();
+    private void init(SqlInvokeCommand myInvokeCommand, NodeModuleInfo nodeModuleInfo) {
+        CallInfo callInfo = nodeModuleInfo.getCallInfo();
+        InvokeTypeEnum type = myInvokeCommand.getType();
         if (!callInfo.getSupportSqlTypes().contains(type)) {
             throw new CallNodeException("http根节点未设置指定调用方式:" + type.getCode());
         }

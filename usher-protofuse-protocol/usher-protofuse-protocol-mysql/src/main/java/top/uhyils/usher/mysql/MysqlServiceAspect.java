@@ -3,7 +3,7 @@ package top.uhyils.usher.mysql;
 
 import io.netty.channel.ChannelHandlerContext;
 import java.util.List;
-import top.uhyils.usher.common.user.MysqlSession;
+import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.mysql.pojo.entity.MysqlTcpLink;
 import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
 import top.uhyils.usher.mysql.pojo.response.impl.AuthResponse;
@@ -20,7 +20,7 @@ public interface MysqlServiceAspect {
      * @param userInfo
      * @param authResponse
      */
-    void onChannelActive(MysqlSession userInfo, AuthResponse authResponse);
+    void onChannelActive(ProtofuseSession userInfo, AuthResponse authResponse);
 
     /**
      * 链接断开切面
@@ -49,19 +49,19 @@ public interface MysqlServiceAspect {
      * mysql协议响应前切面
      *
      * @param ctx
-     * @param mysqlSession
+     * @param protofuseSession
      * @param invoke
      */
-    void beforeChannelReadDoResponse(ChannelHandlerContext ctx, MysqlSession mysqlSession, List<MysqlResponse> invoke);
+    void beforeChannelReadDoResponse(ChannelHandlerContext ctx, ProtofuseSession protofuseSession, List<MysqlResponse> invoke);
 
     /**
      * mysql协议响应后切面
      *
      * @param ctx
-     * @param mysqlSession
+     * @param protofuseSession
      * @param invoke
      */
-    void afterChannelReadDoResponse(ChannelHandlerContext ctx, MysqlSession mysqlSession, List<MysqlResponse> invoke);
+    void afterChannelReadDoResponse(ChannelHandlerContext ctx, ProtofuseSession protofuseSession, List<MysqlResponse> invoke);
 
     /**
      * sql执行前切面

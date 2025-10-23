@@ -4,7 +4,7 @@ import com.alibaba.fastjson2.JSONObject;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
-import top.uhyils.usher.common.enums.QuerySqlTypeEnum;
+import top.uhyils.usher.common.enums.InvokeTypeEnum;
 import top.uhyils.usher.common.exception.ProtofuseException;
 
 /**
@@ -28,12 +28,12 @@ public class SqlInvokeCommandBuilder {
     /**
      * 库名称
      */
-    private String database;
+    private String namespace;
 
     /**
      * 表名称
      */
-    private String table;
+    private String module;
 
 
     /**
@@ -49,12 +49,12 @@ public class SqlInvokeCommandBuilder {
     /**
      * 类型
      */
-    private QuerySqlTypeEnum type;
+    private InvokeTypeEnum type;
 
     public SqlInvokeCommandBuilder() {
     }
 
-    public void type(QuerySqlTypeEnum type) {
+    public void type(InvokeTypeEnum type) {
         this.type = type;
     }
 
@@ -100,24 +100,24 @@ public class SqlInvokeCommandBuilder {
     /**
      * 添加table
      *
-     * @param tableName
+     * @param module
      *
      * @return
      */
-    public SqlInvokeCommandBuilder fillTable(String tableName) {
-        this.table = tableName;
+    public SqlInvokeCommandBuilder fillModule(String module) {
+        this.module = module;
         return this;
     }
 
     /**
      * 添加库
      *
-     * @param database
+     * @param namespace
      *
      * @return
      */
-    public SqlInvokeCommandBuilder fillDatabase(String database) {
-        this.database = database;
+    public SqlInvokeCommandBuilder fillNamespace(String namespace) {
+        this.namespace = namespace;
         return this;
     }
 
@@ -158,8 +158,8 @@ public class SqlInvokeCommandBuilder {
         invokeCommand.setAlias(this.alias);
         invokeCommand.setHeader(this.header);
         invokeCommand.setParams(this.params);
-        invokeCommand.setDatabase(this.database);
-        invokeCommand.setTable(this.table);
+        invokeCommand.setNamespace(this.namespace);
+        invokeCommand.setModule(this.module);
         invokeCommand.setType(this.type);
         invokeCommand.setUpdateItems(this.updateItems);
         return invokeCommand;

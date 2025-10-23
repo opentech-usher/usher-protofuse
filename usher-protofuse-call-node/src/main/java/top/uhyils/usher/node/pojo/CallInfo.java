@@ -4,7 +4,7 @@ import com.alibaba.fastjson2.JSONObject;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
-import top.uhyils.usher.common.enums.QuerySqlTypeEnum;
+import top.uhyils.usher.common.enums.InvokeTypeEnum;
 
 /**
  * 叶子节点真正执行时需要的信息
@@ -17,26 +17,26 @@ public class CallInfo implements Serializable {
     /**
      * 支持的类型
      */
-    private List<QuerySqlTypeEnum> supportSqlTypes;
+    private List<InvokeTypeEnum> supportSqlTypes;
 
     /**
      * 对应的类型支持的参数
      */
-    private Map<QuerySqlTypeEnum, JSONObject> params;
+    private Map<InvokeTypeEnum, JSONObject> params;
 
-    public List<QuerySqlTypeEnum> getSupportSqlTypes() {
+    public List<InvokeTypeEnum> getSupportSqlTypes() {
         return supportSqlTypes;
     }
 
-    public void setSupportSqlTypes(List<QuerySqlTypeEnum> supportSqlTypes) {
+    public void setSupportSqlTypes(List<InvokeTypeEnum> supportSqlTypes) {
         this.supportSqlTypes = supportSqlTypes;
     }
 
-    public Map<QuerySqlTypeEnum, JSONObject> getParams() {
+    public Map<InvokeTypeEnum, JSONObject> getParams() {
         return params;
     }
 
-    public void setParams(Map<QuerySqlTypeEnum, JSONObject> params) {
+    public void setParams(Map<InvokeTypeEnum, JSONObject> params) {
         this.params = params;
     }
 }

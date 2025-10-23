@@ -5,9 +5,9 @@ import com.alibaba.fastjson2.JSONObject;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import top.uhyils.usher.common.pojo.DatabaseInfo;
+import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.FieldInfo;
-import top.uhyils.usher.node.pojo.NodeTableInfo;
+import top.uhyils.usher.node.pojo.NodeModuleInfo;
 
 /**
  * 执行节点
@@ -41,12 +41,12 @@ public interface CallNode {
      *
      * @return
      */
-    DatabaseInfo changeToDatabaseInfo();
+    NamespaceInfo changeToNamespaceInfo();
 
     /**
      * 将节点信息转换为数据库信息
      *
      * @return
      */
-    NodeTableInfo changeToTableInfo();
+    NodeModuleInfo changeToModuleInfo();
 }

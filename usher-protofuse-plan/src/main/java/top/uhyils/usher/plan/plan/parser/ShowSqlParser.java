@@ -42,7 +42,7 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import top.uhyils.usher.common.content.ProtofuseContent;
-import top.uhyils.usher.common.user.MysqlSession;
+import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.common.util.StringUtil;
 import top.uhyils.usher.plan.exception.SqlParseException;
 import top.uhyils.usher.plan.plan.EmptySqlPlan;
@@ -199,18 +199,18 @@ public class ShowSqlParser implements SqlParser {
     }
 
     private List<SqlPlan> doParse(MySqlShowTableStatusStatement sql, Map<String, String> headers) {
-        MysqlSession mysqlSession = ProtofuseContent.CALLER_INFO.get();
-        if (mysqlSession == null) {
+        ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
+        if (protofuseSession == null) {
             throw new SqlParseException("No database selected");
         }
-        String database = mysqlSession.getDatabaseName();
-        if (StringUtil.isEmpty(database)) {
+        String namespace = protofuseSession.getNamespace();
+        if (StringUtil.isEmpty(namespace)) {
             throw new SqlParseException("No database selected");
         }
 
         SQLExpr like = sql.getLike();
         StringBuilder transSql = new StringBuilder().append("SELECT\n").append("\tTABLE_NAME AS `Name`,\n").append("\t`ENGINE` AS `Engine`,\n").append("\t`VERSION` AS `Version`,\n").append("\tROW_FORMAT AS Row_format,\n").append("\tTABLE_ROWS AS `Rows`,\n").append("\tAVG_ROW_LENGTH AS `Avg_row_length`,\n").append("\tDATA_LENGTH AS `Data_length`,\n").append("\tMAX_DATA_LENGTH AS `Max_data_length`,\n").append("\tINDEX_LENGTH AS `Index_length`,\n").append("\tDATA_FREE as `Data_free`,\n").append("\tAUTO_INCREMENT as `Auto_increment`,\n").append("\tCREATE_TIME as `Create_time`,\n").append("\tUPDATE_TIME as `Update_time`,\n").append("\tCHECK_TIME as `Check_time`,\n").append("\tTABLE_COLLATION as `Collation`,\n")
-                                                    /*.append("\tCHECKSUB as `Checksub`,\n")*/.append("\tCREATE_OPTIONS as `Create_options`,\n").append("\tTABLE_COMMENT as `Comment`\n").append("FROM\n").append("\tinformation_schema.`TABLES` where TABLE_SCHEMA='").append(database).append("' ");
+                                                    /*.append("\tCHECKSUB as `Checksub`,\n")*/.append("\tCREATE_OPTIONS as `Create_options`,\n").append("\tTABLE_COMMENT as `Comment`\n").append("FROM\n").append("\tinformation_schema.`TABLES` where TABLE_SCHEMA='").append(namespace).append("' ");
         if (like != null) {
             transSql.append(" and TABLE_NAME like '");
             transSql.append(like);
@@ -241,11 +241,11 @@ public class ShowSqlParser implements SqlParser {
     private List<SqlPlan> doParse(SQLShowTablesStatement sql, Map<String, String> headers) {
         String simpleName = StringUtil.removeQuotes(sql.getDatabase().getSimpleName());
         if (StringUtil.isEmpty(simpleName)) {
-            MysqlSession mysqlSession = ProtofuseContent.CALLER_INFO.get();
-            if (mysqlSession == null) {
+            ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
+            if (protofuseSession == null) {
                 throw new SqlParseException("No database selected");
             }
-            simpleName = mysqlSession.getDatabaseName();
+            simpleName = protofuseSession.getNamespace();
         }
         if (StringUtil.isEmpty(simpleName)) {
             throw new SqlParseException("No database selected");

@@ -3,7 +3,7 @@ package top.uhyils.usher.mysql.pojo.cqe;
 
 import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.user.LoginUserDTO;
-import top.uhyils.usher.common.user.MysqlSession;
+import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.mysql.content.MySqlLoginInfoHelper;
 
 /**
@@ -19,8 +19,8 @@ public abstract class AbstractMysqlCommand implements MysqlCommand {
     protected byte[] mysqlBytes;
 
     protected AbstractMysqlCommand(byte[] mysqlBytes) {
-        MysqlSession mysqlSession = ProtofuseContent.CALLER_INFO.get();
-        LoginUserDTO userInfo = mysqlSession.getUserDTO();
+        ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
+        LoginUserDTO userInfo = protofuseSession.getUserDTO();
         if (userInfo != null) {
             String token = userInfo.findToken();
             MySqlLoginInfoHelper.setToken(token);

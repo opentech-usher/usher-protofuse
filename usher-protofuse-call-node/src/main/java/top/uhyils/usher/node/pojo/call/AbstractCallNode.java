@@ -2,9 +2,9 @@ package top.uhyils.usher.node.pojo.call;
 
 
 import top.uhyils.usher.common.content.ProtofuseContent;
-import top.uhyils.usher.common.pojo.DatabaseInfo;
+import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.SqlInvokeCommand;
-import top.uhyils.usher.node.pojo.NodeTableInfo;
+import top.uhyils.usher.node.pojo.NodeModuleInfo;
 
 /**
  * @author uhyils <247452312@qq.com>
@@ -12,27 +12,27 @@ import top.uhyils.usher.node.pojo.NodeTableInfo;
  */
 public abstract class AbstractCallNode implements CallNode {
 
-    protected NodeTableInfo nodeTableInfo;
+    protected NodeModuleInfo nodeModuleInfo;
 
     protected SqlInvokeCommand myInvokeCommand;
 
-    public AbstractCallNode(SqlInvokeCommand myInvokeCommand, NodeTableInfo nodeTableInfo) {
-        this.nodeTableInfo = nodeTableInfo;
+    public AbstractCallNode(SqlInvokeCommand myInvokeCommand, NodeModuleInfo nodeModuleInfo) {
+        this.nodeModuleInfo = nodeModuleInfo;
         this.myInvokeCommand = myInvokeCommand;
     }
 
     /**
      * 获取当前节点的数据库名
      */
-    public String database() {
-        return nodeTableInfo.getDatabaseName();
+    public String namespace() {
+        return nodeModuleInfo.getNamespace();
     }
 
     /**
      * 获取当前节点的表名
      */
-    public String tableName() {
-        return nodeTableInfo.getTableName();
+    public String module() {
+        return nodeModuleInfo.getModule();
     }
 
     /**
@@ -41,19 +41,19 @@ public abstract class AbstractCallNode implements CallNode {
      * @return
      */
     @Override
-    public DatabaseInfo changeToDatabaseInfo() {
-        DatabaseInfo databaseInfo = new DatabaseInfo();
-        databaseInfo.setCatalogName(ProtofuseContent.CATALOG_NAME);
-        databaseInfo.setSchemaName(database());
-        databaseInfo.setDefaultCharacterSetName(ProtofuseContent.DEFAULT_CHARACTER_SET_NAME);
-        databaseInfo.setDefaultCollationName(ProtofuseContent.DEFAULT_COLLATION_NAME);
-        databaseInfo.setSqlPath(null);
-        databaseInfo.setDefaultEncryption("NO");
-        return databaseInfo;
+    public NamespaceInfo changeToNamespaceInfo() {
+        NamespaceInfo namespaceInfo = new NamespaceInfo();
+        namespaceInfo.setCatalogName(ProtofuseContent.CATALOG_NAME);
+        namespaceInfo.setSchemaName(namespace());
+        namespaceInfo.setDefaultCharacterSetName(ProtofuseContent.DEFAULT_CHARACTER_SET_NAME);
+        namespaceInfo.setDefaultCollationName(ProtofuseContent.DEFAULT_COLLATION_NAME);
+        namespaceInfo.setSqlPath(null);
+        namespaceInfo.setDefaultEncryption("NO");
+        return namespaceInfo;
     }
 
     @Override
-    public NodeTableInfo changeToTableInfo() {
-        return nodeTableInfo;
+    public NodeModuleInfo changeToModuleInfo() {
+        return nodeModuleInfo;
     }
 }

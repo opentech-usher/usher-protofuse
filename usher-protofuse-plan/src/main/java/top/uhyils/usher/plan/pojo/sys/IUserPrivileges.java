@@ -18,7 +18,7 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2023年08月23日 13时51分
  */
-public class IUserPrivileges extends AbstractSysTable {
+public class IUserPrivileges extends AbstractSysModule {
 
 
     public IUserPrivileges(PlanHandler handler, Map<String, Object> params) {

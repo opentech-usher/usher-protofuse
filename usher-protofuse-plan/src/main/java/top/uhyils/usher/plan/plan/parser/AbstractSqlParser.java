@@ -27,7 +27,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import top.uhyils.usher.common.content.ProtofuseContent;
-import top.uhyils.usher.common.user.MysqlSession;
+import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.plan.exception.SqlParseException;
 import top.uhyils.usher.plan.plan.SqlPlan;
 import top.uhyils.usher.plan.pojo.SqlTableSourceBinaryTreeInfo;
@@ -157,7 +157,7 @@ public abstract class AbstractSqlParser implements SqlParser {
     protected SqlTableSourceBinaryTreeInfo transFrom(List<SqlPlan> plans, SQLTableSource from, List<SQLBinaryOpExpr> where, Map<String, String> headers) {
         if (from == null) {
             // 无from语句,默认字段为@@前缀的系统变量, 并且如果from为空,则默认查询dual表
-            SQLExprTableSource dual = new SQLExprTableSource(new SQLPropertyExpr(ProtofuseContent.DUAL_DATABASES, "dual"), null);
+            SQLExprTableSource dual = new SQLExprTableSource(new SQLPropertyExpr(ProtofuseContent.DUAL_NAMESPACE, "dual"), null);
             return pool.getOrCreateObject(dual, where);
         } else if (from instanceof SQLJoinTableSource) {
             SQLJoinTableSource sqlJoinTableSource = (SQLJoinTableSource) from;
@@ -187,8 +187,8 @@ public abstract class AbstractSqlParser implements SqlParser {
                 plans.addAll(parse);
                 SqlPlan lastPlan = parse.get(parse.size() - 1);
                 long lastPlanId = lastPlan.getId();
-                MysqlSession mysqlSession = ProtofuseContent.CALLER_INFO.get();
-                return new SQLExprTableSource(new SQLPropertyExpr(mysqlSession.getDatabaseName(), "&" + lastPlanId), from.getAlias());
+                ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
+                return new SQLExprTableSource(new SQLPropertyExpr(protofuseSession.getNamespace(), "&" + lastPlanId), from.getAlias());
             });
             return pool.getOrCreateObject(sqlExprTableSource, where);
         } else {

@@ -16,7 +16,7 @@ import org.slf4j.LoggerFactory;
 import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.exception.ProtofuseException;
 import top.uhyils.usher.common.pojo.FieldInfo;
-import top.uhyils.usher.common.user.MysqlSession;
+import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.common.util.StringUtil;
 import top.uhyils.usher.mysql.enums.MysqlCommandTypeEnum;
 
@@ -64,22 +64,22 @@ public final class MysqlUtil {
     }
 
     public static byte[] toFieldBytes(FieldInfo fieldInfo) {
-        MysqlSession userInfo = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession userInfo = ProtofuseContent.CALLER_INFO.get();
         List<byte[]> results = new ArrayList<>();
         int count = 0;
         // 目录名称
         results.add(DIR_NAME);
         count += DIR_NAME.length;
         // 数据库名称
-        byte[] e = MysqlUtil.varString(fieldInfo.getDbName() != null ? fieldInfo.getDbName() : userInfo.getDatabaseName());
+        byte[] e = MysqlUtil.varString(fieldInfo.getNamespace() != null ? fieldInfo.getNamespace() : userInfo.getNamespace());
         results.add(e);
         count += e.length;
         // 数据表名称
-        byte[] e1 = MysqlUtil.varString(fieldInfo.getTableName());
+        byte[] e1 = MysqlUtil.varString(fieldInfo.getModule());
         results.add(e1);
         count += e1.length;
         // 数据表原始名称
-        byte[] e2 = MysqlUtil.varString(fieldInfo.getTableRealName());
+        byte[] e2 = MysqlUtil.varString(fieldInfo.getModuleRealName());
         results.add(e2);
         count += e2.length;
         // 列字段名称

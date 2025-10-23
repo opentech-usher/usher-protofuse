@@ -15,7 +15,7 @@ import top.uhyils.usher.plan.util.SqlStringUtil;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2023年08月01日 10时14分
  */
-public abstract class AbstractSysTable implements SysTable {
+public abstract class AbstractSysModule implements SysTable {
 
     /**
      * 入参
@@ -24,17 +24,17 @@ public abstract class AbstractSysTable implements SysTable {
 
     protected PlanHandler handler;
 
-    protected AbstractSysTable(PlanHandler handler, Map<String, Object> params) {
+    protected AbstractSysModule(PlanHandler handler, Map<String, Object> params) {
         this.params = params;
         this.handler = handler;
     }
 
     @Override
-    public NodeInvokeResult getResult(String tableAlias) {
+    public NodeInvokeResult getResult(String moduleAlias) {
         NodeInvokeResult nodeInvokeResult = doGetResultNoParams();
-        if (SqlStringUtil.isNotEmpty(tableAlias)) {
+        if (SqlStringUtil.isNotEmpty(moduleAlias)) {
             for (FieldInfo fieldInfo : nodeInvokeResult.getFieldInfos()) {
-                fieldInfo.changeByTableAlias(tableAlias);
+                fieldInfo.changeByModuleAlias(moduleAlias);
             }
         }
         if (params == null || params.isEmpty()) {

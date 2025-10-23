@@ -8,14 +8,14 @@ import java.io.Serializable;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2023年08月30日 17时17分
  */
-public class TableDTO implements Serializable {
+public class ModuleDTO implements Serializable {
 
     private static final long serialVersionUID = -1L;
 
     /**
-     * 厂商id
+     * 用户id
      */
-    private Long companyId;
+    private Long userId;
 
     /**
      * 转换节点id
@@ -25,34 +25,34 @@ public class TableDTO implements Serializable {
     /**
      * 数据库名称
      */
-    private String database;
+    private String namespace;
 
     /**
      * 表
      */
-    private String table;
+    private String module;
 
     @Override
     public String toString() {
         return new StringBuilder("{")
-            .append("\"companyId\":\"")
-            .append(companyId).append('\"')
+            .append("\"userId\":\"")
+            .append(userId).append('\"')
             .append(",\"nodeId\":\"")
             .append(nodeId).append('\"')
-            .append(",\"database\":\"")
-            .append(database).append('\"')
-            .append(",\"table\":\"")
-            .append(table).append('\"')
+            .append(",\"namespace\":\"")
+            .append(namespace).append('\"')
+            .append(",\"module\":\"")
+            .append(module).append('\"')
             .append('}')
             .toString();
     }
 
-    public Long getCompanyId() {
-        return companyId;
+    public Long getUserId() {
+        return userId;
     }
 
-    public void setCompanyId(Long companyId) {
-        this.companyId = companyId;
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 
     public Long getNodeId() {
@@ -63,19 +63,19 @@ public class TableDTO implements Serializable {
         this.nodeId = nodeId;
     }
 
-    public String getDatabase() {
-        return database;
+    public String getNamespace() {
+        return namespace;
     }
 
-    public void setDatabase(String database) {
-        this.database = database;
+    public void setNamespace(String namespace) {
+        this.namespace = namespace;
     }
 
-    public String getTable() {
-        return table;
+    public String getModule() {
+        return module;
     }
 
-    public void setTable(String table) {
-        this.table = table;
+    public void setModule(String module) {
+        this.module = module;
     }
 }

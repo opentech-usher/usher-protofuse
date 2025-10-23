@@ -8,7 +8,7 @@ import java.io.Serializable;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2025年01月10日 09时28分
  */
-public class NodeTableInfo implements Serializable {
+public class NodeModuleInfo implements Serializable {
 
     /**
      * 节点的唯一id
@@ -18,12 +18,12 @@ public class NodeTableInfo implements Serializable {
     /**
      * 数据库名称
      */
-    private String databaseName;
+    private String namespace;
 
     /**
      * 表名称
      */
-    private String tableName;
+    private String module;
 
     /**
      * 节点类型因为是字符串类型,所以支持扩展,如果需要扩展,则需要从{@link NodeFactory#addSupportType} 添加自定义的根节点类型以及对应构建方式
@@ -43,20 +43,20 @@ public class NodeTableInfo implements Serializable {
         this.nodeId = nodeId;
     }
 
-    public String getDatabaseName() {
-        return databaseName;
+    public String getNamespace() {
+        return namespace;
     }
 
-    public void setDatabaseName(String databaseName) {
-        this.databaseName = databaseName;
+    public void setNamespace(String namespace) {
+        this.namespace = namespace;
     }
 
-    public String getTableName() {
-        return tableName;
+    public String getModule() {
+        return module;
     }
 
-    public void setTableName(String tableName) {
-        this.tableName = tableName;
+    public void setModule(String module) {
+        this.module = module;
     }
 
     public CallInfo getCallInfo() {

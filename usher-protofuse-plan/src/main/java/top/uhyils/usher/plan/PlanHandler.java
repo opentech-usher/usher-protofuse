@@ -2,8 +2,8 @@ package top.uhyils.usher.plan;
 
 
 import java.util.List;
-import top.uhyils.usher.common.pojo.DatabaseInfo;
-import top.uhyils.usher.common.pojo.TableDTO;
+import top.uhyils.usher.common.pojo.NamespaceInfo;
+import top.uhyils.usher.common.pojo.ModuleDTO;
 import top.uhyils.usher.common.user.LoginUserDTO;
 
 /**
@@ -17,11 +17,11 @@ public interface PlanHandler {
      * 根据公司id和数据库名查询对应表
      *
      * @param userId
-     * @param databases
+     * @param namespaces
      *
      * @return
      */
-    List<TableDTO> findTableByUserIdAndDatabase(Long userId, List<String> databases);
+    List<ModuleDTO> findModuleByUserIdAndNamespace(Long userId, List<String> namespaces);
 
 
     /**
@@ -36,13 +36,13 @@ public interface PlanHandler {
      *
      * @return
      */
-    List<DatabaseInfo> getAllDatabaseInfo();
+    List<NamespaceInfo> getAllNamespaceInfo();
 
     /**
      * 查询调用的表的信息
      *
      * @return
      */
-    List<TableDTO> queryTable();
+    List<ModuleDTO> queryModule();
 
 }

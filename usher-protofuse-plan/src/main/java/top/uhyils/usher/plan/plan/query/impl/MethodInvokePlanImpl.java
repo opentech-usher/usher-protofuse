@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import org.slf4j.helpers.MessageFormatter;
 import top.uhyils.usher.common.content.ProtofuseContent;
-import top.uhyils.usher.common.user.MysqlSession;
+import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.plan.plan.query.MethodInvokePlan;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
 
@@ -24,11 +24,11 @@ public class MethodInvokePlanImpl extends MethodInvokePlan {
 
     @Override
     public NodeInvokeResult invoke(Map<String, String> headers) {
-        MysqlSession mysqlTcpLink = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession mysqlTcpLink = ProtofuseContent.CALLER_INFO.get();
         NodeInvokeResult nodeInvokeResult = new NodeInvokeResult(this);
         String fieldName = toFieldName();
 
-        nodeInvokeResult.setFieldInfos(Collections.singletonList(methodEnum.makeFieldInfo(mysqlTcpLink.getDatabaseName(), ProtofuseContent.DEFAULT_METHOD_CALL_TABLE, ProtofuseContent.DEFAULT_METHOD_CALL_TABLE, this.index, fieldName)));
+        nodeInvokeResult.setFieldInfos(Collections.singletonList(methodEnum.makeFieldInfo(mysqlTcpLink.getNamespace(), ProtofuseContent.DEFAULT_METHOD_CALL_TABLE, ProtofuseContent.DEFAULT_METHOD_CALL_TABLE, this.index, fieldName)));
         nodeInvokeResult.setResult(methodEnum.makeResult(lastAllPlanResult, lastNodeInvokeResult, arguments, fieldName, headers, handler));
         return nodeInvokeResult;
     }

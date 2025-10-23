@@ -15,7 +15,7 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2022年09月14日 09时40分
  */
-public class IEngines extends AbstractSysTable {
+public class IEngines extends AbstractSysModule {
 
 
     public IEngines(PlanHandler handler, Map<String, Object> params) {

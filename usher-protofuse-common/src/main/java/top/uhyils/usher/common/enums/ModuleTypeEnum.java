@@ -6,7 +6,7 @@ package top.uhyils.usher.common.enums;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2022年09月08日 09时33分
  */
-public enum TableTypeEnum {
+public enum ModuleTypeEnum {
     /**
      * 基本表
      */
@@ -25,7 +25,7 @@ public enum TableTypeEnum {
     private final String code;
 
 
-    TableTypeEnum(String code) {
+    ModuleTypeEnum(String code) {
         this.code = code;
     }
 

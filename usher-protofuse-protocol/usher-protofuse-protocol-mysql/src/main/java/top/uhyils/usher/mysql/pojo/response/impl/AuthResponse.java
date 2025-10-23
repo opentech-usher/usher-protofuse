@@ -6,7 +6,7 @@ import java.util.Collections;
 import java.util.List;
 import org.apache.commons.lang3.RandomUtils;
 import top.uhyils.usher.common.content.ProtofuseContent;
-import top.uhyils.usher.common.user.MysqlSession;
+import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.mysql.content.MysqlContent;
 import top.uhyils.usher.mysql.enums.MysqlServerStatusEnum;
 import top.uhyils.usher.mysql.pojo.entity.MysqlTcpLink;
@@ -38,8 +38,8 @@ public class AuthResponse extends AbstractMysqlResponse {
 
     @Override
     public String toResponseStr() {
-        MysqlSession mysqlSession = ProtofuseContent.CALLER_INFO.get();
-        return "认证成功," + mysqlSession.getUserDTO().getUsername();
+        ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
+        return "认证成功," + protofuseSession.getUserDTO().getUsername();
     }
 
     /**

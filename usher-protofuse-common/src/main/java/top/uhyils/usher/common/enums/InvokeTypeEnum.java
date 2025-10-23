@@ -7,7 +7,7 @@ import java.util.Objects;
  * @version 1.0
  * @date 文件创建日期 2021年11月04日 08时24分
  */
-public enum QuerySqlTypeEnum {
+public enum InvokeTypeEnum {
     /**
      * 查询
      */
@@ -32,12 +32,12 @@ public enum QuerySqlTypeEnum {
 
     private final String code;
 
-    QuerySqlTypeEnum(String code) {
+    InvokeTypeEnum(String code) {
         this.code = code;
     }
 
-    public static QuerySqlTypeEnum findByName(String querySqlType) {
-        for (QuerySqlTypeEnum value : values()) {
+    public static InvokeTypeEnum findByName(String querySqlType) {
+        for (InvokeTypeEnum value : values()) {
             if (Objects.equals(value.code, querySqlType)) {
                 return value;
             }

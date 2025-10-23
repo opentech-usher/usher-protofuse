@@ -1,7 +1,7 @@
 package top.uhyils.usher.common.content;
 
 import com.alibaba.ttl.TransmittableThreadLocal;
-import top.uhyils.usher.common.user.MysqlSession;
+import top.uhyils.usher.common.user.ProtofuseSession;
 
 /**
  * @author uhyils <247452312@qq.com>
@@ -13,7 +13,7 @@ public class ProtofuseContent {
     /**
      * 当前发起请求的用户的用户信息
      */
-    public static final ThreadLocal<MysqlSession> CALLER_INFO = new TransmittableThreadLocal<>();
+    public static final ThreadLocal<ProtofuseSession> CALLER_INFO = new TransmittableThreadLocal<>();
 
     /**
      * 默认字符集
@@ -59,7 +59,7 @@ public class ProtofuseContent {
     /**
      * dual表对应的db
      */
-    public static final String DUAL_DATABASES = "mysql";
+    public static final String DUAL_NAMESPACE = "mysql";
 
     /**
      * 通用中间字段名称

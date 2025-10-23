@@ -15,7 +15,7 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2022年09月16日 09时54分
  */
-public class IView extends AbstractSysTable {
+public class IView extends AbstractSysModule {
 
     public IView(PlanHandler handler, Map<String, Object> params) {
         super(handler, params);

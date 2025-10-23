@@ -4,7 +4,6 @@ import cn.hutool.core.collection.CollectionUtil;
 import com.alibaba.fastjson2.JSONObject;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -12,9 +11,9 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.stream.Collectors;
 import top.uhyils.usher.common.enums.FieldTypeEnum;
-import top.uhyils.usher.common.enums.TableTypeEnum;
+import top.uhyils.usher.common.enums.ModuleTypeEnum;
 import top.uhyils.usher.common.pojo.FieldInfo;
-import top.uhyils.usher.common.pojo.TableDTO;
+import top.uhyils.usher.common.pojo.ModuleDTO;
 import top.uhyils.usher.common.pojo.DBTableInfo;
 import top.uhyils.usher.common.util.StringUtil;
 import top.uhyils.usher.plan.PlanHandler;
@@ -26,7 +25,7 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2022年09月08日 09时13分
  */
-public class ITables extends AbstractSysTable {
+public class ITables extends AbstractSysModule {
 
     public ITables(PlanHandler handler, Map<String, Object> params) {
         super(handler, params);
@@ -38,22 +37,22 @@ public class ITables extends AbstractSysTable {
         String schemaNames = (String) params.get("table_schema");
 
         Long userId = (Long) params.get("user_id");
-        List<TableDTO> callNodeDTOS = handler.findTableByUserIdAndDatabase(userId, Collections.singletonList(schemaNames));
+        List<ModuleDTO> callNodeDTOS = handler.findModuleByUserIdAndNamespace(userId, Collections.singletonList(schemaNames));
 
         List<JSONObject> newResults = new ArrayList<>();
         Set<String> dbSet = new HashSet<>();
         callNodeDTOS.stream().filter(t -> {
-            if (dbSet.contains(t.getDatabase())) {
+            if (dbSet.contains(t.getNamespace())) {
                 return false;
             } else {
-                dbSet.add(t.getDatabase());
+                dbSet.add(t.getNamespace());
                 return true;
             }
         }).forEach(t -> {
             DBTableInfo DBTableInfo = new DBTableInfo();
-            DBTableInfo.setTableSchema(t.getDatabase());
-            DBTableInfo.setTableName(t.getTable());
-            DBTableInfo.setTableType(TableTypeEnum.BASE_TABLE);
+            DBTableInfo.setTableSchema(t.getNamespace());
+            DBTableInfo.setTableName(t.getModule());
+            DBTableInfo.setTableType(ModuleTypeEnum.BASE_TABLE);
             newResults.add(JSONObject.parseObject(JSONObject.toJSONString(DBTableInfo)));
         });
 

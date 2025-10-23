@@ -144,12 +144,12 @@ public class ResultMappingPlanImpl extends AbstractResultMappingPlan {
             SQLExpr expr = needField.getExpr();
             if (expr instanceof SQLNullExpr) {
                 String fieldName = SqlStringUtil.isEmpty(needField.getAlias()) ? "NULL" : needField.getAlias();
-                newFieldInfo.add(new FieldInfo(ProtofuseContent.DUAL_DATABASES, ProtofuseContent.DEFAULT_NULL_TABLE, ProtofuseContent.DEFAULT_NULL_TABLE, fieldName, fieldName, 0, 0, FieldTypeEnum.FIELD_TYPE_NULL, (short) 0, (byte) 0));
+                newFieldInfo.add(new FieldInfo(ProtofuseContent.DUAL_NAMESPACE, ProtofuseContent.DEFAULT_NULL_TABLE, ProtofuseContent.DEFAULT_NULL_TABLE, fieldName, fieldName, 0, 0, FieldTypeEnum.FIELD_TYPE_NULL, (short) 0, (byte) 0));
                 continue;
             }
             if (expr instanceof SQLBooleanExpr) {
                 String fieldName = SqlStringUtil.isEmpty(needField.getAlias()) ? ((SQLBooleanExpr) expr).getValue().toString() : needField.getAlias();
-                newFieldInfo.add(new FieldInfo(ProtofuseContent.DUAL_DATABASES, ProtofuseContent.DEFAULT_NULL_TABLE, ProtofuseContent.DEFAULT_NULL_TABLE, fieldName, fieldName, 0, 0, FieldTypeEnum.FIELD_TYPE_BIT, (short) 0, (byte) 0));
+                newFieldInfo.add(new FieldInfo(ProtofuseContent.DUAL_NAMESPACE, ProtofuseContent.DEFAULT_NULL_TABLE, ProtofuseContent.DEFAULT_NULL_TABLE, fieldName, fieldName, 0, 0, FieldTypeEnum.FIELD_TYPE_BIT, (short) 0, (byte) 0));
                 if (newResultList.isEmpty()) {
                     newResultList.add(new JSONObject());
                 }
@@ -174,7 +174,7 @@ public class ResultMappingPlanImpl extends AbstractResultMappingPlan {
                     needTableName = needFieldStr.substring(0, index);
                 }
                 for (FieldInfo lastFieldInfo : lastFieldInfos) {
-                    if (!Objects.equals(lastFieldInfo.getTableName(), needTableName)) {
+                    if (!Objects.equals(lastFieldInfo.getModule(), needTableName)) {
                         continue;
                     }
                     FieldInfo fieldInfo = dealLastFieldInfo(newFieldInfo, lastFieldInfo, finalName);
@@ -221,7 +221,7 @@ public class ResultMappingPlanImpl extends AbstractResultMappingPlan {
                 }
 
                 /*4.如果列是查询系统配置的,则返回*/
-                newFieldInfo.add(new FieldInfo(ProtofuseContent.DUAL_DATABASES, "dual", "dual", finalName, needFieldStr, 0, 0, FieldTypeEnum.FIELD_TYPE_VARCHAR, (short) 0, (byte) 0));
+                newFieldInfo.add(new FieldInfo(ProtofuseContent.DUAL_NAMESPACE, "dual", "dual", finalName, needFieldStr, 0, 0, FieldTypeEnum.FIELD_TYPE_VARCHAR, (short) 0, (byte) 0));
                 String variableName = needFieldStr;
                 if (needFieldStr.startsWith("@@")) {
                     variableName = variableName.substring(2);
@@ -237,7 +237,7 @@ public class ResultMappingPlanImpl extends AbstractResultMappingPlan {
                     jsonObjectMap.put(finalName, o);
                 }
             } else if (needFieldStr.startsWith("'") && needFieldStr.endsWith("'")) {
-                newFieldInfo.add(new FieldInfo(ProtofuseContent.DUAL_DATABASES, "dual", "dual", finalName, needFieldStr, 0, 0, FieldTypeEnum.FIELD_TYPE_VARCHAR, (short) 0, (byte) 0));
+                newFieldInfo.add(new FieldInfo(ProtofuseContent.DUAL_NAMESPACE, "dual", "dual", finalName, needFieldStr, 0, 0, FieldTypeEnum.FIELD_TYPE_VARCHAR, (short) 0, (byte) 0));
                 for (Object stringObjectMap : newResultList) {
                     JSONObject jsonObjectMap = (JSONObject) stringObjectMap;
                     jsonObjectMap.put(finalName, SqlStringUtil.cleanSingleQuotationMark(needFieldStr));
@@ -305,7 +305,7 @@ public class ResultMappingPlanImpl extends AbstractResultMappingPlan {
                 }
 
             } else if (needFieldStr.startsWith("@@") || needField.isGlobal()) {
-                fieldInfos.add(new FieldInfo(ProtofuseContent.DUAL_DATABASES, "dual", "dual", finalName, finalName, 0, 0, FieldTypeEnum.FIELD_TYPE_VARCHAR, (short) 0, (byte) 0));
+                fieldInfos.add(new FieldInfo(ProtofuseContent.DUAL_NAMESPACE, "dual", "dual", finalName, finalName, 0, 0, FieldTypeEnum.FIELD_TYPE_VARCHAR, (short) 0, (byte) 0));
                 String variableName = needFieldStr;
                 if (needFieldStr.startsWith("@@")) {
                     variableName = variableName.substring(2);

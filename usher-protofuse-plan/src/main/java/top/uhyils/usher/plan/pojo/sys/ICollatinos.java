@@ -15,7 +15,7 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2023年08月02日 10时39分
  */
-public class ICollatinos extends AbstractSysTable {
+public class ICollatinos extends AbstractSysModule {
 
 
     public ICollatinos(PlanHandler handler, Map<String, Object> params) {

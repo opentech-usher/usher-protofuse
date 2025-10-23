@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import top.uhyils.usher.common.content.ProtofuseContent;
-import top.uhyils.usher.common.enums.QuerySqlTypeEnum;
+import top.uhyils.usher.common.enums.InvokeTypeEnum;
 import top.uhyils.usher.common.pojo.SqlInvokeCommand;
 import top.uhyils.usher.common.pojo.SqlInvokeCommandBuilder;
 import top.uhyils.usher.plan.exception.SqlParseException;
@@ -38,7 +38,7 @@ public class DeleteSqlPlanImpl extends AbstractSqlSqlPlan {
     @Override
     public NodeInvokeResult invoke(Map<String, String> headers) {
         SqlInvokeCommandBuilder sqlInvokeCommandBuilder = new SqlInvokeCommandBuilder();
-        sqlInvokeCommandBuilder.type(QuerySqlTypeEnum.DELETE);
+        sqlInvokeCommandBuilder.type(InvokeTypeEnum.DELETE);
         sqlInvokeCommandBuilder.addArgs(params);
         sqlInvokeCommandBuilder.addHeader(headers);
         SQLExprTableSource tableSource = froms.getTableSource();
@@ -81,15 +81,15 @@ public class DeleteSqlPlanImpl extends AbstractSqlSqlPlan {
             }
         }
         sqlInvokeCommandBuilder.addArgs(whereParams);
-        String database = ProtofuseContent.CALLER_INFO.get().getDatabaseName();
+        String namespace = ProtofuseContent.CALLER_INFO.get().getNamespace();
         if (owner != null) {
-            sqlInvokeCommandBuilder.fillDatabase(owner);
-        } else if (SqlStringUtil.isNotEmpty(database)) {
-            sqlInvokeCommandBuilder.fillDatabase(database);
+            sqlInvokeCommandBuilder.fillNamespace(owner);
+        } else if (SqlStringUtil.isNotEmpty(namespace)) {
+            sqlInvokeCommandBuilder.fillNamespace(namespace);
         } else {
             throw new SqlParseException("No database selected");
         }
-        sqlInvokeCommandBuilder.fillTable(tableName);
+        sqlInvokeCommandBuilder.fillModule(tableName);
         SqlInvokeCommand build = sqlInvokeCommandBuilder.build();
         NodeInvokeResult nodeInvokeResult = handler.apply(build);
         nodeInvokeResult.setSourcePlan(this);

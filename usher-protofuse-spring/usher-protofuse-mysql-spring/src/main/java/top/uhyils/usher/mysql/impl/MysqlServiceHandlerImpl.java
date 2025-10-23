@@ -3,10 +3,10 @@ package top.uhyils.usher.mysql.impl;
 
 import io.netty.channel.ChannelHandlerContext;
 import java.util.List;
-import top.uhyils.usher.common.pojo.DatabaseInfo;
-import top.uhyils.usher.common.pojo.TableDTO;
+import top.uhyils.usher.common.pojo.NamespaceInfo;
+import top.uhyils.usher.common.pojo.ModuleDTO;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
-import top.uhyils.usher.common.user.MysqlSession;
+import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.mysql.MysqlProtofuseHandler;
 import top.uhyils.usher.mysql.MysqlServiceHandler;
 import top.uhyils.usher.mysql.pojo.DTO.UserInfo;
@@ -47,7 +47,7 @@ public class MysqlServiceHandlerImpl implements MysqlServiceHandler {
      * @return
      */
     @Override
-    public List<DatabaseInfo> getAllDatabaseInfo() {
+    public List<NamespaceInfo> getAllDatabaseInfo() {
         return mysqlProtofuseHandler.getAllDatabaseInfo();
     }
 
@@ -71,7 +71,7 @@ public class MysqlServiceHandlerImpl implements MysqlServiceHandler {
      * @return
      */
     @Override
-    public List<TableDTO> queryTable(TableQuery tableQuery) {
+    public List<ModuleDTO> queryTable(TableQuery tableQuery) {
         return mysqlProtofuseHandler.queryTable(tableQuery);
     }
 
@@ -94,7 +94,7 @@ public class MysqlServiceHandlerImpl implements MysqlServiceHandler {
      * @return
      */
     @Override
-    public List<TableDTO> findTableByUserAndDatabase(Long userId, List<String> databases) {
+    public List<ModuleDTO> findTableByUserAndDatabase(Long userId, List<String> databases) {
         return mysqlProtofuseHandler.findTableByUserIdAndDatabase(userId, databases);
     }
 
@@ -117,7 +117,7 @@ public class MysqlServiceHandlerImpl implements MysqlServiceHandler {
      * @param authResponse
      */
     @Override
-    public void onChannelActive(MysqlSession userInfo, AuthResponse authResponse) {
+    public void onChannelActive(ProtofuseSession userInfo, AuthResponse authResponse) {
         mysqlProtofuseHandler.onChannelActive(userInfo, authResponse);
     }
 
@@ -157,24 +157,24 @@ public class MysqlServiceHandlerImpl implements MysqlServiceHandler {
      * mysql协议响应前切面
      *
      * @param ctx
-     * @param mysqlSession
+     * @param protofuseSession
      * @param invoke
      */
     @Override
-    public void beforeChannelReadDoResponse(ChannelHandlerContext ctx, MysqlSession mysqlSession, List<MysqlResponse> invoke) {
-        mysqlProtofuseHandler.beforeChannelReadDoResponse(ctx, mysqlSession, invoke);
+    public void beforeChannelReadDoResponse(ChannelHandlerContext ctx, ProtofuseSession protofuseSession, List<MysqlResponse> invoke) {
+        mysqlProtofuseHandler.beforeChannelReadDoResponse(ctx, protofuseSession, invoke);
     }
 
     /**
      * mysql协议响应后切面
      *
      * @param ctx
-     * @param mysqlSession
+     * @param protofuseSession
      * @param invoke
      */
     @Override
-    public void afterChannelReadDoResponse(ChannelHandlerContext ctx, MysqlSession mysqlSession, List<MysqlResponse> invoke) {
-        mysqlProtofuseHandler.afterChannelReadDoResponse(ctx, mysqlSession, invoke);
+    public void afterChannelReadDoResponse(ChannelHandlerContext ctx, ProtofuseSession protofuseSession, List<MysqlResponse> invoke) {
+        mysqlProtofuseHandler.afterChannelReadDoResponse(ctx, protofuseSession, invoke);
     }
 
     /**

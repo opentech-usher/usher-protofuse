@@ -13,7 +13,7 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2025年01月21日 09时16分
  */
-public class MProcsPriv extends AbstractSysTable {
+public class MProcsPriv extends AbstractSysModule {
 
 
     public MProcsPriv(PlanHandler handler, Map<String, Object> params) {

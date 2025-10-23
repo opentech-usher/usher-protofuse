@@ -107,7 +107,7 @@ public final class UsherSqlPlanUtil {
             String name = ((SQLPropertyExpr) arg).getName();
             Optional<FieldInfo> first = parentInvokeResult.getFieldInfos().stream().filter(t -> {
                 if (owner != null) {
-                    boolean equals = Objects.equals(t.getTableName(), owner);
+                    boolean equals = Objects.equals(t.getModule(), owner);
                     if (!equals) {
                         return false;
                     }

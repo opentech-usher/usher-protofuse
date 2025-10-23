@@ -17,7 +17,7 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2023年08月02日 10时39分
  */
-public class IProfiling extends AbstractSysTable {
+public class IProfiling extends AbstractSysModule {
 
 
     public IProfiling(PlanHandler handler, Map<String, Object> params) {

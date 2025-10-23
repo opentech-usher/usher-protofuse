@@ -8,7 +8,7 @@ import java.io.Serializable;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2022年09月01日 09时19分
  */
-public class DatabaseInfo implements Serializable {
+public class NamespaceInfo implements Serializable {
 
     /**
      * SCHEMA所属目录的名称。该值始终为def

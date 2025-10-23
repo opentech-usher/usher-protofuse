@@ -13,7 +13,7 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2023年08月11日 16时15分
  */
-public class MDual extends AbstractSysTable {
+public class MDual extends AbstractSysModule {
 
 
     public MDual(PlanHandler handler, Map<String, Object> params) {

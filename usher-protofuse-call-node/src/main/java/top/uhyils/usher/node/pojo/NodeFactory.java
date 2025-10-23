@@ -17,7 +17,7 @@ public class NodeFactory {
 
     private static final Logger logger = LoggerFactory.getLogger(NodeFactory.class);
 
-    private static Map<String, BiFunction<SqlInvokeCommand, NodeTableInfo, CallNode>> NODE_BUILD_MAP = new HashMap<>();
+    private static Map<String, BiFunction<SqlInvokeCommand, NodeModuleInfo, CallNode>> NODE_BUILD_MAP = new HashMap<>();
 
     static {
         NODE_BUILD_MAP.put("HTTP", HttpLeafCallNode::new);
@@ -27,26 +27,26 @@ public class NodeFactory {
      * 根据提前设置好的方式进行一个构的建
      *
      * @param invokeCommand
-     * @param nodeTableInfo
+     * @param nodeModuleInfo
      *
      * @return
      */
-    public static CallNode makeNode(SqlInvokeCommand invokeCommand, NodeTableInfo nodeTableInfo) {
-        if (!NODE_BUILD_MAP.containsKey(nodeTableInfo.getType())) {
-            throw new RuntimeException("不支持的节点类型:" + nodeTableInfo.getType());
+    public static CallNode makeNode(SqlInvokeCommand invokeCommand, NodeModuleInfo nodeModuleInfo) {
+        if (!NODE_BUILD_MAP.containsKey(nodeModuleInfo.getType())) {
+            throw new RuntimeException("不支持的节点类型:" + nodeModuleInfo.getType());
         }
-        return NODE_BUILD_MAP.get(nodeTableInfo.getType()).apply(invokeCommand, nodeTableInfo);
+        return NODE_BUILD_MAP.get(nodeModuleInfo.getType()).apply(invokeCommand, nodeModuleInfo);
     }
 
     /**
      * 根据提前设置好的方式进行一个构的建
      *
-     * @param nodeTableInfo
+     * @param nodeModuleInfo
      *
      * @return
      */
-    public static CallNode makeNode(NodeTableInfo nodeTableInfo) {
-        return makeNode(null, nodeTableInfo);
+    public static CallNode makeNode(NodeModuleInfo nodeModuleInfo) {
+        return makeNode(null, nodeModuleInfo);
     }
 
     /**
@@ -55,7 +55,7 @@ public class NodeFactory {
      * @param type  支持根类型
      * @param build 构建方式
      */
-    public static void addSupportType(String type, BiFunction<SqlInvokeCommand, NodeTableInfo, CallNode> build) {
+    public static void addSupportType(String type, BiFunction<SqlInvokeCommand, NodeModuleInfo, CallNode> build) {
         if (NODE_BUILD_MAP.containsKey(type)) {
             logger.warn("类型:{} 节点已支持,正在覆盖节点构建方式!", type);
         }

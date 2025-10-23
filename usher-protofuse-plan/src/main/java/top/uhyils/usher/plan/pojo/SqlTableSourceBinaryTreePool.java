@@ -8,7 +8,7 @@ import com.alibaba.druid.sql.ast.statement.SQLExprTableSource;
 import com.alibaba.druid.sql.ast.statement.SQLJoinTableSource.JoinType;
 import java.util.List;
 import top.uhyils.usher.common.content.ProtofuseContent;
-import top.uhyils.usher.common.user.MysqlSession;
+import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.pool.AbstractObjectPool;
 
 /**
@@ -34,15 +34,15 @@ public class SqlTableSourceBinaryTreePool extends AbstractObjectPool<SqlTableSou
 
     public SqlTableSourceBinaryTreeInfo getOrCreateObject(SQLExprTableSource tableSource, List<SQLBinaryOpExpr> where) {
         SqlTableSourceBinaryTreeInfo orCreateObject = super.getOrCreateObject();
-        MysqlSession mysqlSession = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
         SQLName name = tableSource.getName();
 
         String owner = null;
         if (name instanceof SQLPropertyExpr) {
             SQLPropertyExpr sqlPropertyExpr = (SQLPropertyExpr) name;
-            owner = sqlPropertyExpr.getOwner() != null ? sqlPropertyExpr.getOwnernName() : mysqlSession.getDatabaseName();
+            owner = sqlPropertyExpr.getOwner() != null ? sqlPropertyExpr.getOwnernName() : protofuseSession.getNamespace();
         } else if (name instanceof SQLIdentifierExpr) {
-            owner = mysqlSession.getDatabaseName();
+            owner = protofuseSession.getNamespace();
         }
 
         orCreateObject.setTableSource(new SQLExprTableSource(new SQLPropertyExpr(owner, name.getSimpleName()), tableSource.getAlias()));

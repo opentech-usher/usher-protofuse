@@ -139,47 +139,47 @@ public enum SysTableEnum {
     /**
      * 库名称
      */
-    private final String database;
+    private final String namespace;
 
     /**
      * 表名
      */
-    private final String table;
+    private final String module;
 
     /**
      * 创建新SysTable的方法
      */
     private final BiFunction<PlanHandler, Map<String, Object>, SysTable> newSysTable;
 
-    SysTableEnum(String database, String table, BiFunction<PlanHandler, Map<String, Object>, SysTable> newSysTable) {
-        this.database = database;
-        this.table = table;
+    SysTableEnum(String namespace, String module, BiFunction<PlanHandler, Map<String, Object>, SysTable> newSysTable) {
+        this.namespace = namespace;
+        this.module = module;
         this.newSysTable = newSysTable;
     }
 
     /**
-     * @param database
-     * @param table
+     * @param namespace
+     * @param module
      *
      * @return
      */
-    public static SysTableEnum parse(String database, String table) {
+    public static SysTableEnum parse(String namespace, String module) {
         for (SysTableEnum value : values()) {
-            if (StringUtil.equalsIgnoreCase(value.database, database)) {
-                if (StringUtil.equalsIgnoreCase(value.table, table) || StringUtil.equalsIgnoreCaseAndQuotes(value.table, table)) {
+            if (StringUtil.equalsIgnoreCase(value.namespace, namespace)) {
+                if (StringUtil.equalsIgnoreCase(value.module, module) || StringUtil.equalsIgnoreCaseAndQuotes(value.module, module)) {
                     return value;
                 }
             }
         }
-        throw new SqlParseException("未定义此系统表:" + database + "," + table);
+        throw new SqlParseException("未定义此系统表:" + namespace + "," + module);
     }
 
-    public String getDatabase() {
-        return database;
+    public String getNamespace() {
+        return namespace;
     }
 
-    public String getTable() {
-        return table;
+    public String getModule() {
+        return module;
     }
 
     /**

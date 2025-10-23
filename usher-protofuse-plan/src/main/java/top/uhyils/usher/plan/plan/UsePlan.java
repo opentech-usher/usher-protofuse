@@ -10,11 +10,11 @@ import java.util.Map;
  */
 public abstract class UsePlan extends AbstractSqlSqlPlan {
 
-    protected String database;
+    protected String namespace;
 
-    protected UsePlan(String database, Map<String, String> headers, Map<String, Object> params) {
-        super("use " + database, headers, params);
-        this.database = database;
+    protected UsePlan(String namespace, Map<String, String> headers, Map<String, Object> params) {
+        super("use " + namespace, headers, params);
+        this.namespace = namespace;
     }
 
 }

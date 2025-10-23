@@ -10,18 +10,18 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import top.uhyils.usher.common.content.ProtofuseContent;
-import top.uhyils.usher.common.enums.QuerySqlTypeEnum;
-import top.uhyils.usher.common.pojo.DatabaseInfo;
-import top.uhyils.usher.common.pojo.TableDTO;
+import top.uhyils.usher.common.enums.InvokeTypeEnum;
+import top.uhyils.usher.common.pojo.NamespaceInfo;
+import top.uhyils.usher.common.pojo.ModuleDTO;
 import top.uhyils.usher.common.user.LoginUserDTO;
-import top.uhyils.usher.common.user.MysqlSession;
+import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.mysql.pojo.DTO.UserInfo;
 import top.uhyils.usher.mysql.pojo.cqe.TableQuery;
 import top.uhyils.usher.mysql.pojo.cqe.UserQuery;
 import top.uhyils.usher.mysql.pojo.cqe.impl.MysqlAuthCommand;
 import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
 import top.uhyils.usher.node.pojo.CallInfo;
-import top.uhyils.usher.node.pojo.NodeTableInfo;
+import top.uhyils.usher.node.pojo.NodeModuleInfo;
 
 /**
  * @author uhyils <247452312@qq.com>
@@ -31,7 +31,7 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
 
     private UserInfo userInfo;
 
-    private List<TableDTO> tableDTOS;
+    private List<ModuleDTO> moduleDTOS;
 
     {
         userInfo = new UserInfo();
@@ -42,27 +42,27 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
         userInfo.setAk("root");
         userInfo.setSk("admin");
 
-        tableDTOS = new ArrayList<>();
-        TableDTO e = new TableDTO();
-        e.setCompanyId(1L);
+        moduleDTOS = new ArrayList<>();
+        ModuleDTO e = new ModuleDTO();
+        e.setUserId(1L);
         e.setNodeId(1L);
-        e.setDatabase("db1");
-        e.setTable("tb1");
-        tableDTOS.add(e);
+        e.setNamespace("db1");
+        e.setModule("tb1");
+        moduleDTOS.add(e);
 
-        e = new TableDTO();
-        e.setCompanyId(1L);
+        e = new ModuleDTO();
+        e.setUserId(1L);
         e.setNodeId(1L);
-        e.setDatabase("db1");
-        e.setTable("tb2");
-        tableDTOS.add(e);
+        e.setNamespace("db1");
+        e.setModule("tb2");
+        moduleDTOS.add(e);
 
-        e = new TableDTO();
-        e.setCompanyId(1L);
+        e = new ModuleDTO();
+        e.setUserId(1L);
         e.setNodeId(1L);
-        e.setDatabase("db2");
-        e.setTable("tb21");
-        tableDTOS.add(e);
+        e.setNamespace("db2");
+        e.setModule("tb21");
+        moduleDTOS.add(e);
     }
 
     /**
@@ -71,11 +71,11 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
      * @return
      */
     @Override
-    public List<DatabaseInfo> getAllDatabaseInfo() {
-        List<DatabaseInfo> databaseInfos = new ArrayList<>();
-        databaseInfos.add(toDatabaseInfo("db1"));
-        databaseInfos.add(toDatabaseInfo("db2"));
-        return databaseInfos;
+    public List<NamespaceInfo> getAllDatabaseInfo() {
+        List<NamespaceInfo> namespaceInfos = new ArrayList<>();
+        namespaceInfos.add(toDatabaseInfo("db1"));
+        namespaceInfos.add(toDatabaseInfo("db2"));
+        return namespaceInfos;
     }
 
     /**
@@ -100,8 +100,8 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
      * @return
      */
     @Override
-    public List<TableDTO> queryTable(TableQuery tableQuery) {
-        return tableDTOS;
+    public List<ModuleDTO> queryTable(TableQuery tableQuery) {
+        return moduleDTOS;
     }
 
     /**
@@ -113,8 +113,8 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
      * @return
      */
     @Override
-    public List<TableDTO> findTableByUserIdAndDatabase(Long userId, List<String> databases) {
-        return tableDTOS.stream().filter(e -> databases.contains(e.getDatabase())).collect(Collectors.toList());
+    public List<ModuleDTO> findTableByUserIdAndDatabase(Long userId, List<String> databases) {
+        return moduleDTOS.stream().filter(e -> databases.contains(e.getNamespace())).collect(Collectors.toList());
     }
 
     /**
@@ -133,12 +133,12 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
      * mysql协议响应前切面
      *
      * @param ctx
-     * @param mysqlSession
+     * @param protofuseSession
      * @param invoke
      */
     @Override
-    public void beforeChannelReadDoResponse(ChannelHandlerContext ctx, MysqlSession mysqlSession, List<MysqlResponse> invoke) {
-        super.beforeChannelReadDoResponse(ctx, mysqlSession, invoke);
+    public void beforeChannelReadDoResponse(ChannelHandlerContext ctx, ProtofuseSession protofuseSession, List<MysqlResponse> invoke) {
+        super.beforeChannelReadDoResponse(ctx, protofuseSession, invoke);
         // 将当前登录用户转移到当前系统的登录用户中
     }
 
@@ -146,12 +146,12 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
      * mysql协议响应后切面
      *
      * @param ctx
-     * @param mysqlSession
+     * @param protofuseSession
      * @param invoke
      */
     @Override
-    public void afterChannelReadDoResponse(ChannelHandlerContext ctx, MysqlSession mysqlSession, List<MysqlResponse> invoke) {
-        super.afterChannelReadDoResponse(ctx, mysqlSession, invoke);
+    public void afterChannelReadDoResponse(ChannelHandlerContext ctx, ProtofuseSession protofuseSession, List<MysqlResponse> invoke) {
+        super.afterChannelReadDoResponse(ctx, protofuseSession, invoke);
     }
 
     /**
@@ -197,20 +197,20 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
      * @return
      */
     @Override
-    protected NodeTableInfo findByDatabaseAndTable(String database, String table) {
-        NodeTableInfo tableInfo = new NodeTableInfo();
+    protected NodeModuleInfo findByDatabaseAndTable(String database, String table) {
+        NodeModuleInfo tableInfo = new NodeModuleInfo();
         tableInfo.setNodeId(1L);
-        tableInfo.setDatabaseName(database);
-        tableInfo.setTableName(table);
+        tableInfo.setNamespace(database);
+        tableInfo.setModule(table);
         CallInfo callInfo = new CallInfo();
-        Map<QuerySqlTypeEnum, JSONObject> params = new HashMap<>();
+        Map<InvokeTypeEnum, JSONObject> params = new HashMap<>();
         JSONObject value = new JSONObject();
         value.put("url", "http://www.baidu.com");
         value.put("method", "GET");
 
-        params.put(QuerySqlTypeEnum.QUERY, value);
+        params.put(InvokeTypeEnum.QUERY, value);
         callInfo.setParams(params);
-        callInfo.setSupportSqlTypes(Collections.singletonList(QuerySqlTypeEnum.QUERY));
+        callInfo.setSupportSqlTypes(Collections.singletonList(InvokeTypeEnum.QUERY));
         tableInfo.setCallInfo(callInfo);
         tableInfo.setType("HTTP");
         return tableInfo;
@@ -267,14 +267,14 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
         };
     }
 
-    private DatabaseInfo toDatabaseInfo(String database) {
-        DatabaseInfo databaseInfo = new DatabaseInfo();
-        databaseInfo.setCatalogName(ProtofuseContent.CATALOG_NAME);
-        databaseInfo.setSchemaName(database);
-        databaseInfo.setDefaultCharacterSetName(ProtofuseContent.DEFAULT_CHARACTER_SET_NAME);
-        databaseInfo.setDefaultCollationName(ProtofuseContent.DEFAULT_COLLATION_NAME);
-        databaseInfo.setSqlPath(null);
-        databaseInfo.setDefaultEncryption("NO");
-        return databaseInfo;
+    private NamespaceInfo toDatabaseInfo(String database) {
+        NamespaceInfo namespaceInfo = new NamespaceInfo();
+        namespaceInfo.setCatalogName(ProtofuseContent.CATALOG_NAME);
+        namespaceInfo.setSchemaName(database);
+        namespaceInfo.setDefaultCharacterSetName(ProtofuseContent.DEFAULT_CHARACTER_SET_NAME);
+        namespaceInfo.setDefaultCollationName(ProtofuseContent.DEFAULT_COLLATION_NAME);
+        namespaceInfo.setSqlPath(null);
+        namespaceInfo.setDefaultEncryption("NO");
+        return namespaceInfo;
     }
 }

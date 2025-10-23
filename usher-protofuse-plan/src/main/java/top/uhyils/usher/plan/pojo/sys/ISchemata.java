@@ -3,13 +3,12 @@ package top.uhyils.usher.plan.pojo.sys;
 import cn.hutool.core.collection.CollectionUtil;
 import com.alibaba.fastjson2.JSONObject;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.stream.Collectors;
 import top.uhyils.usher.common.enums.FieldTypeEnum;
-import top.uhyils.usher.common.pojo.DatabaseInfo;
+import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.FieldInfo;
 import top.uhyils.usher.common.util.StringUtil;
 import top.uhyils.usher.plan.PlanHandler;
@@ -23,7 +22,7 @@ import top.uhyils.usher.ustream.UStream;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2022年09月01日 14时22分
  */
-public class ISchemata extends AbstractSysTable {
+public class ISchemata extends AbstractSysModule {
 
 
     public ISchemata(PlanHandler handler, Map<String, Object> params) {
@@ -34,11 +33,11 @@ public class ISchemata extends AbstractSysTable {
     @Override
     public NodeInvokeResult doGetResultNoParams() {
         List<String> schemaNames = (List<String>) params.get("table_schema");
-        List<DatabaseInfo> callNodeDTOS = handler.getAllDatabaseInfo();
+        List<NamespaceInfo> callNodeDTOS = handler.getAllNamespaceInfo();
 
         List<JSONObject> newResults = new ArrayList<>();
 
-        UStream<DatabaseInfo> distinct = UStream.of(callNodeDTOS).distinct(DatabaseInfo::getSchemaName);
+        UStream<NamespaceInfo> distinct = UStream.of(callNodeDTOS).distinct(NamespaceInfo::getSchemaName);
         if (CollectionUtil.isNotEmpty(schemaNames)) {
             distinct = distinct.filter(t -> schemaNames.contains(t.getSchemaName()));
         }

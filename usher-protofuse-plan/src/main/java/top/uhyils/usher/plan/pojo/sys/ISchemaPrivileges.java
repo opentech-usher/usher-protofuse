@@ -9,7 +9,7 @@ import java.util.Map;
 import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.enums.FieldTypeEnum;
 import top.uhyils.usher.common.pojo.FieldInfo;
-import top.uhyils.usher.common.pojo.TableDTO;
+import top.uhyils.usher.common.pojo.ModuleDTO;
 import top.uhyils.usher.plan.PlanHandler;
 import top.uhyils.usher.plan.pojo.ISchemaPrivilegesInfo;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
@@ -18,19 +18,19 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2023年08月23日 13时51分
  */
-public class ISchemaPrivileges extends AbstractSysTable {
+public class ISchemaPrivileges extends AbstractSysModule {
 
     public ISchemaPrivileges(PlanHandler handler, Map<String, Object> params) {
         super(handler, params);
     }
 
-    public ISchemaPrivilegesInfo toISchemaPrivilegesInfo(TableDTO callNodeDTO) {
+    public ISchemaPrivilegesInfo toISchemaPrivilegesInfo(ModuleDTO callNodeDTO) {
         ISchemaPrivilegesInfo iSchemaPrivilegesInfo = new ISchemaPrivilegesInfo();
-        iSchemaPrivilegesInfo.setGrantee(callNodeDTO.getDatabase() + "@%");
+        iSchemaPrivilegesInfo.setGrantee(callNodeDTO.getNamespace() + "@%");
         iSchemaPrivilegesInfo.setTableCatalog(ProtofuseContent.CATALOG_NAME);
         iSchemaPrivilegesInfo.setPrivilegeType("SELECT");
         iSchemaPrivilegesInfo.setIsGrantable(ProtofuseContent.SQL_NO);
-        iSchemaPrivilegesInfo.setTableSchema(callNodeDTO.getDatabase());
+        iSchemaPrivilegesInfo.setTableSchema(callNodeDTO.getNamespace());
         return iSchemaPrivilegesInfo;
     }
 
@@ -38,10 +38,10 @@ public class ISchemaPrivileges extends AbstractSysTable {
     protected NodeInvokeResult doGetResultNoParams() {
         List<FieldInfo> fieldInfos = new ArrayList<>();
         /*数据从company里取,*/
-        List<TableDTO> callNodeDTOS = handler.queryTable();
+        List<ModuleDTO> callNodeDTOS = handler.queryModule();
 
         List<ISchemaPrivilegesInfo> userInfos = new ArrayList<>();
-        for (TableDTO user : callNodeDTOS) {
+        for (ModuleDTO user : callNodeDTOS) {
             ISchemaPrivilegesInfo mUserInfo = toISchemaPrivilegesInfo(user);
             userInfos.add(mUserInfo);
         }

@@ -3,7 +3,7 @@ package top.uhyils.usher.mysql.pojo.cqe.impl;
 import java.util.Collections;
 import java.util.List;
 import top.uhyils.usher.common.content.ProtofuseContent;
-import top.uhyils.usher.common.user.MysqlSession;
+import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.common.util.StringUtil;
 import top.uhyils.usher.mysql.MysqlServiceHandler;
 import top.uhyils.usher.mysql.enums.ClientPowerEnum;
@@ -183,8 +183,8 @@ public class MysqlAuthCommand extends AbstractMysqlCommand {
         if (MysqlUtil.hasAbility(this.abilityFlags, ClientPowerEnum.CLIENT_CONNECT_WITH_DB.getCode())) {
             this.dbName = proto.get_null_str();
             if (StringUtil.isNotEmpty(dbName)) {
-                MysqlSession value = ProtofuseContent.CALLER_INFO.get();
-                value.setDatabaseName(dbName);
+                ProtofuseSession value = ProtofuseContent.CALLER_INFO.get();
+                value.setNamespace(dbName);
             }
         }
 

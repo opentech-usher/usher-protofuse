@@ -2,7 +2,7 @@ package top.uhyils.usher.plan.plan.use;
 
 import java.util.Map;
 import top.uhyils.usher.common.content.ProtofuseContent;
-import top.uhyils.usher.common.user.MysqlSession;
+import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.plan.plan.UsePlan;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
 
@@ -12,15 +12,15 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
  */
 public class UseSqlPlanImpl extends UsePlan {
 
-    public UseSqlPlanImpl(String database, Map<String, String> headers, Map<String, Object> params) {
-        super(database, headers, params);
+    public UseSqlPlanImpl(String namespace, Map<String, String> headers, Map<String, Object> params) {
+        super(namespace, headers, params);
     }
 
 
     @Override
     public NodeInvokeResult invoke(Map<String, String> headers) {
-        MysqlSession mysqlSession = ProtofuseContent.CALLER_INFO.get();
-        mysqlSession.setDatabaseName(database);
+        ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
+        protofuseSession.setNamespace(namespace);
         return new NodeInvokeResult(this);
     }
 }

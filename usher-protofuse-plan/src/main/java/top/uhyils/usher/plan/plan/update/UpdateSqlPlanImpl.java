@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import top.uhyils.usher.common.content.ProtofuseContent;
-import top.uhyils.usher.common.enums.QuerySqlTypeEnum;
+import top.uhyils.usher.common.enums.InvokeTypeEnum;
 import top.uhyils.usher.common.pojo.SqlInvokeCommand;
 import top.uhyils.usher.common.pojo.SqlInvokeCommandBuilder;
 import top.uhyils.usher.plan.exception.SqlParseException;
@@ -41,7 +41,7 @@ public class UpdateSqlPlanImpl extends AbstractSqlSqlPlan {
     @Override
     public NodeInvokeResult invoke(Map<String, String> headers) {
         SqlInvokeCommandBuilder sqlInvokeCommandBuilder = new SqlInvokeCommandBuilder();
-        sqlInvokeCommandBuilder.type(QuerySqlTypeEnum.UPDATE);
+        sqlInvokeCommandBuilder.type(InvokeTypeEnum.UPDATE);
         sqlInvokeCommandBuilder.updateItem(itemMap);
         sqlInvokeCommandBuilder.addArgs(params);
         sqlInvokeCommandBuilder.addHeader(headers);
@@ -84,15 +84,15 @@ public class UpdateSqlPlanImpl extends AbstractSqlSqlPlan {
             }
         }
         sqlInvokeCommandBuilder.addArgs(whereParams);
-        String database = ProtofuseContent.CALLER_INFO.get().getDatabaseName();
+        String namespace = ProtofuseContent.CALLER_INFO.get().getNamespace();
         if (owner != null) {
-            sqlInvokeCommandBuilder.fillDatabase(owner);
-        } else if (database != null && !database.isEmpty()) {
-            sqlInvokeCommandBuilder.fillDatabase(database);
+            sqlInvokeCommandBuilder.fillNamespace(owner);
+        } else if (namespace != null && !namespace.isEmpty()) {
+            sqlInvokeCommandBuilder.fillNamespace(namespace);
         } else {
             throw new SqlParseException("No database selected");
         }
-        sqlInvokeCommandBuilder.fillTable(tableName);
+        sqlInvokeCommandBuilder.fillModule(tableName);
         SqlInvokeCommand build = sqlInvokeCommandBuilder.build();
         NodeInvokeResult nodeInvokeResult = handler.apply(build);
         nodeInvokeResult.setSourcePlan(this);

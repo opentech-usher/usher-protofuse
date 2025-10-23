@@ -3,7 +3,7 @@ package top.uhyils.usher.common.pojo;
 import com.alibaba.fastjson2.JSONObject;
 import java.io.Serializable;
 import java.util.Map;
-import top.uhyils.usher.common.enums.QuerySqlTypeEnum;
+import top.uhyils.usher.common.enums.InvokeTypeEnum;
 
 /**
  * 对接中心执行方法command
@@ -28,17 +28,17 @@ public class SqlInvokeCommand implements Serializable {
     /**
      * 库名称
      */
-    private String database;
+    private String namespace;
 
     /**
      * 表名称
      */
-    private String table;
+    private String module;
 
     /**
      * 类型
      */
-    private QuerySqlTypeEnum type;
+    private InvokeTypeEnum type;
 
 
     /**
@@ -67,27 +67,27 @@ public class SqlInvokeCommand implements Serializable {
         this.header = header;
     }
 
-    public String getDatabase() {
-        return database;
+    public String getNamespace() {
+        return namespace;
     }
 
-    public void setDatabase(String database) {
-        this.database = database;
+    public void setNamespace(String namespace) {
+        this.namespace = namespace;
     }
 
-    public String getTable() {
-        return table;
+    public String getModule() {
+        return module;
     }
 
-    public void setTable(String table) {
-        this.table = table;
+    public void setModule(String module) {
+        this.module = module;
     }
 
-    public QuerySqlTypeEnum getType() {
+    public InvokeTypeEnum getType() {
         return type;
     }
 
-    public void setType(QuerySqlTypeEnum type) {
+    public void setType(InvokeTypeEnum type) {
         this.type = type;
     }
 

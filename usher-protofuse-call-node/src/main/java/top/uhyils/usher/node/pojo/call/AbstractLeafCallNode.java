@@ -5,13 +5,12 @@ import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.pojo.FieldInfo;
 import top.uhyils.usher.common.pojo.SqlInvokeCommand;
 import top.uhyils.usher.common.util.FieldUtil;
 import top.uhyils.usher.common.util.StringUtil;
-import top.uhyils.usher.node.pojo.NodeTableInfo;
+import top.uhyils.usher.node.pojo.NodeModuleInfo;
 
 /**
  * 叶子节点,承担着对实际业务发布的正常业务进行调用的功能,可以分别对不同种类的服务进行调用, 包括但不限于 http,mysql,mq,rpc
@@ -22,8 +21,8 @@ import top.uhyils.usher.node.pojo.NodeTableInfo;
 public abstract class AbstractLeafCallNode extends AbstractCallNode {
 
 
-    public AbstractLeafCallNode(SqlInvokeCommand myInvokeCommand, NodeTableInfo nodeTableInfo) {
-        super(myInvokeCommand, nodeTableInfo);
+    public AbstractLeafCallNode(SqlInvokeCommand myInvokeCommand, NodeModuleInfo nodeModuleInfo) {
+        super(myInvokeCommand, nodeModuleInfo);
     }
 
     protected Pair<List<FieldInfo>, List<JSONObject>> dealStrResult(String send) {
@@ -47,7 +46,7 @@ public abstract class AbstractLeafCallNode extends AbstractCallNode {
             resultItem.put(ProtofuseContent.DEFAULT_RESULT_NAME, send);
             result.add(resultItem);
         }
-        List<FieldInfo> fieldInfos = FieldUtil.makeFieldInfo(nodeTableInfo.getDatabaseName(), StringUtil.isNotEmpty(myInvokeCommand.getAlias()) ? myInvokeCommand.getAlias() : nodeTableInfo.getTableName(), nodeTableInfo.getTableName(), 0, result);
+        List<FieldInfo> fieldInfos = FieldUtil.makeFieldInfo(nodeModuleInfo.getNamespace(), StringUtil.isNotEmpty(myInvokeCommand.getAlias()) ? myInvokeCommand.getAlias() : nodeModuleInfo.getModule(), nodeModuleInfo.getModule(), 0, result);
 
         return new Pair<>(fieldInfos, result);
     }

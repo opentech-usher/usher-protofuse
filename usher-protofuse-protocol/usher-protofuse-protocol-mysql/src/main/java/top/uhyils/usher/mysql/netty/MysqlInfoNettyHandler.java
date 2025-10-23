@@ -17,7 +17,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.exception.ProtofuseException;
-import top.uhyils.usher.common.user.MysqlSession;
+import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.mysql.MysqlServiceHandler;
 import top.uhyils.usher.mysql.content.MySqlLoginInfoHelper;
 import top.uhyils.usher.mysql.content.MysqlContent;
@@ -109,8 +109,8 @@ public class MysqlInfoNettyHandler extends ChannelInboundHandlerAdapter implemen
 
         MysqlTcpLink value = MysqlTcpLink.build(mysqlChannel.id(), inetSocketAddress);
         value.addToLocalCache();
-        MysqlSession userInfo = new MysqlSession();
-        userInfo.setDatabaseName(ProtofuseContent.DEFAULT_RESULT_NAME);
+        ProtofuseSession userInfo = new ProtofuseSession();
+        userInfo.setNamespace(ProtofuseContent.DEFAULT_RESULT_NAME);
         ProtofuseContent.CALLER_INFO.set(userInfo);
         logger.info("mysql 连接! ip:{}", inetSocketAddress.toString());
         AuthResponse authResponse = AuthResponse.build();
@@ -220,7 +220,7 @@ public class MysqlInfoNettyHandler extends ChannelInboundHandlerAdapter implemen
     }
 
     private MysqlCommand findCommandByStatus(MysqlTcpLink mysqlTcpLink, byte[] mysqlBytes) {
-        MysqlSession mysqlSession = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
         MysqlHandlerStatusEnum status = mysqlTcpLink.status();
         MysqlCommand mysqlCommand = null;
         switch (status) {
@@ -230,7 +230,7 @@ public class MysqlInfoNettyHandler extends ChannelInboundHandlerAdapter implemen
                 break;
             case PASSED:
                 // 其他状态,正确接收请求
-                MySqlLoginInfoHelper.setUser(mysqlSession.getUserDTO());
+                MySqlLoginInfoHelper.setUser(protofuseSession.getUserDTO());
                 MySqlLoginInfoHelper.setIp(mysqlTcpLink.findLocalAddress().getAddress().getHostAddress());
                 mysqlCommand = parseForCommand(mysqlBytes);
                 break;

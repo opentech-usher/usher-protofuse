@@ -2,7 +2,7 @@ package top.uhyils.usher.common.pojo;
 
 import java.io.Serializable;
 import java.util.Date;
-import top.uhyils.usher.common.enums.TableTypeEnum;
+import top.uhyils.usher.common.enums.ModuleTypeEnum;
 
 /**
  * 表信息
@@ -40,7 +40,7 @@ public class DBTableInfo implements Serializable {
     /**
      * 表类型
      */
-    private TableTypeEnum tableType;
+    private ModuleTypeEnum tableType;
 
     /**
      * 引擎类型 恒为 InnoDB
@@ -145,11 +145,11 @@ public class DBTableInfo implements Serializable {
         this.tableName = tableName;
     }
 
-    public TableTypeEnum getTableType() {
+    public ModuleTypeEnum getTableType() {
         return tableType;
     }
 
-    public void setTableType(TableTypeEnum tableType) {
+    public void setTableType(ModuleTypeEnum tableType) {
         this.tableType = tableType;
     }
 

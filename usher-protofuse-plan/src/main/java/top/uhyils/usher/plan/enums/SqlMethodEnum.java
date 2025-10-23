@@ -13,7 +13,7 @@ import top.uhyils.usher.common.exception.ProtofuseException;
 import top.uhyils.usher.common.pojo.FieldInfo;
 import top.uhyils.usher.common.pojo.SqlInvokeCommand;
 import top.uhyils.usher.common.user.LoginUserDTO;
-import top.uhyils.usher.common.user.MysqlSession;
+import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.plan.plan.SqlPlan;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
 import top.uhyils.usher.plan.sql.ExprParseResultInfo;
@@ -166,15 +166,15 @@ public enum SqlMethodEnum {
         List<SqlPlan> sqlPlans = PlanUtil.showTable(null, null, fieldName);
         return PlanUtil.execute(sqlPlans, headers, new JSONObject(), handler).getResult();
     }), SCHEMA("schema", 0, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
-        MysqlSession value = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession value = ProtofuseContent.CALLER_INFO.get();
 
         List<JSONObject> maps = new ArrayList<>();
         JSONObject item = new JSONObject();
-        item.put(fieldName, value.getDatabaseName());
+        item.put(fieldName, value.getNamespace());
         maps.add(item);
         return maps;
     }), USER("user", 0, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
-        MysqlSession value = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession value = ProtofuseContent.CALLER_INFO.get();
         LoginUserDTO userDTO = value.getUserDTO();
 
         List<JSONObject> maps = new ArrayList<>();

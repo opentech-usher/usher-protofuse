@@ -5,11 +5,11 @@ import io.netty.channel.ChannelHandlerContext;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import top.uhyils.usher.common.pojo.DatabaseInfo;
-import top.uhyils.usher.common.pojo.TableDTO;
+import top.uhyils.usher.common.pojo.NamespaceInfo;
+import top.uhyils.usher.common.pojo.ModuleDTO;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
 import top.uhyils.usher.common.user.LoginUserDTO;
-import top.uhyils.usher.common.user.MysqlSession;
+import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.mysql.pojo.DTO.UserInfo;
 import top.uhyils.usher.mysql.pojo.cqe.TableQuery;
 import top.uhyils.usher.mysql.pojo.cqe.UserQuery;
@@ -40,7 +40,7 @@ public interface MysqlProtofuseHandler {
      *
      * @return
      */
-    List<DatabaseInfo> getAllDatabaseInfo();
+    List<NamespaceInfo> getAllDatabaseInfo();
 
     /**
      * 查询user
@@ -58,7 +58,7 @@ public interface MysqlProtofuseHandler {
      *
      * @return
      */
-    List<TableDTO> queryTable(TableQuery tableQuery);
+    List<ModuleDTO> queryTable(TableQuery tableQuery);
 
     /**
      * 系统变量
@@ -75,7 +75,7 @@ public interface MysqlProtofuseHandler {
      *
      * @return
      */
-    List<TableDTO> findTableByUserIdAndDatabase(Long userId, List<String> databases);
+    List<ModuleDTO> findTableByUserIdAndDatabase(Long userId, List<String> databases);
 
     /**
      * 执行sql
@@ -100,7 +100,7 @@ public interface MysqlProtofuseHandler {
      *
      * @return
      */
-    List<TableDTO> queryTable();
+    List<ModuleDTO> queryTable();
 
     /*--------------------------------------------------切面---------------------------------------------------------------------------*/
 
@@ -110,7 +110,7 @@ public interface MysqlProtofuseHandler {
      * @param userInfo
      * @param authResponse
      */
-    default void onChannelActive(MysqlSession userInfo, AuthResponse authResponse) {
+    default void onChannelActive(ProtofuseSession userInfo, AuthResponse authResponse) {
 
     }
 
@@ -147,10 +147,10 @@ public interface MysqlProtofuseHandler {
      * mysql协议响应前切面
      *
      * @param ctx
-     * @param mysqlSession
+     * @param protofuseSession
      * @param invoke
      */
-    default void beforeChannelReadDoResponse(ChannelHandlerContext ctx, MysqlSession mysqlSession, List<MysqlResponse> invoke) {
+    default void beforeChannelReadDoResponse(ChannelHandlerContext ctx, ProtofuseSession protofuseSession, List<MysqlResponse> invoke) {
 
     }
 
@@ -158,10 +158,10 @@ public interface MysqlProtofuseHandler {
      * mysql协议响应后切面
      *
      * @param ctx
-     * @param mysqlSession
+     * @param protofuseSession
      * @param invoke
      */
-    default void afterChannelReadDoResponse(ChannelHandlerContext ctx, MysqlSession mysqlSession, List<MysqlResponse> invoke) {
+    default void afterChannelReadDoResponse(ChannelHandlerContext ctx, ProtofuseSession protofuseSession, List<MysqlResponse> invoke) {
 
     }
 

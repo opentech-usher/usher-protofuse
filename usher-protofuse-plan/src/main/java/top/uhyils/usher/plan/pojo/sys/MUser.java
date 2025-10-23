@@ -20,7 +20,7 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2023年08月23日 10时54分
  */
-public class MUser extends AbstractSysTable {
+public class MUser extends AbstractSysModule {
 
 
     public MUser(PlanHandler handler, Map<String, Object> params) {

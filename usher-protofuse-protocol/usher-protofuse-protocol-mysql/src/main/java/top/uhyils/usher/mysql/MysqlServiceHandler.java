@@ -1,8 +1,8 @@
 package top.uhyils.usher.mysql;
 
 import java.util.List;
-import top.uhyils.usher.common.pojo.DatabaseInfo;
-import top.uhyils.usher.common.pojo.TableDTO;
+import top.uhyils.usher.common.pojo.NamespaceInfo;
+import top.uhyils.usher.common.pojo.ModuleDTO;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
 import top.uhyils.usher.mysql.pojo.DTO.UserInfo;
 import top.uhyils.usher.mysql.pojo.cqe.TableQuery;
@@ -32,7 +32,7 @@ public interface MysqlServiceHandler extends MysqlServiceAspect {
      *
      * @return
      */
-    List<DatabaseInfo> getAllDatabaseInfo();
+    List<NamespaceInfo> getAllDatabaseInfo();
 
 
     /**
@@ -51,7 +51,7 @@ public interface MysqlServiceHandler extends MysqlServiceAspect {
      *
      * @return
      */
-    List<TableDTO> queryTable(TableQuery tableQuery);
+    List<ModuleDTO> queryTable(TableQuery tableQuery);
 
     /**
      * 系统变量
@@ -68,7 +68,7 @@ public interface MysqlServiceHandler extends MysqlServiceAspect {
      *
      * @return
      */
-    List<TableDTO> findTableByUserAndDatabase(Long companyId, List<String> databases);
+    List<ModuleDTO> findTableByUserAndDatabase(Long companyId, List<String> databases);
 
     /**
      * 执行sql

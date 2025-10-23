@@ -11,9 +11,9 @@ import java.util.List;
 import java.util.Objects;
 import org.apache.commons.codec.binary.Base64;
 import top.uhyils.usher.common.content.ProtofuseContent;
-import top.uhyils.usher.common.pojo.DatabaseInfo;
+import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.FieldInfo;
-import top.uhyils.usher.common.pojo.TableDTO;
+import top.uhyils.usher.common.pojo.ModuleDTO;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
 import top.uhyils.usher.common.user.LoginUserDTO;
 import top.uhyils.usher.mysql.content.MysqlContent;
@@ -27,7 +27,7 @@ import top.uhyils.usher.mysql.pojo.response.impl.OkResponse;
 import top.uhyils.usher.mysql.pojo.response.impl.ResultSetResponse;
 import top.uhyils.usher.mysql.util.MysqlUtil;
 import top.uhyils.usher.node.handler.impl.AbstractNodeHandler;
-import top.uhyils.usher.node.pojo.NodeTableInfo;
+import top.uhyils.usher.node.pojo.NodeModuleInfo;
 import top.uhyils.usher.node.pojo.call.CallNode;
 import top.uhyils.usher.plan.PlanHandler;
 import top.uhyils.usher.plan.exception.SqlParseException;
@@ -94,7 +94,7 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
         NodeInvokeResult execute;
         try {
             execute = PlanUtil.execute(sql, command -> {
-                boolean isSysTable = MysqlContent.SYS_DATABASE.contains(command.getDatabase());
+                boolean isSysTable = MysqlContent.SYS_DATABASE.contains(command.getNamespace());
                 CallNode callNode = isSysTable ? new SysProviderInterface(command, planHandler()) : nodeHandler().makeNode(command);
 
                 Pair<List<FieldInfo>, List<JSONObject>> call = callNode.call(command.getHeader(), command.getParams());
@@ -120,8 +120,8 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
         return new PlanHandler() {
 
             @Override
-            public List<TableDTO> findTableByUserIdAndDatabase(Long userId, List<String> databases) {
-                return AbstractMysqlProtofuseHandler.this.findTableByUserIdAndDatabase(userId, databases);
+            public List<ModuleDTO> findModuleByUserIdAndNamespace(Long userId, List<String> namespaces) {
+                return AbstractMysqlProtofuseHandler.this.findTableByUserIdAndDatabase(userId, namespaces);
             }
 
             @Override
@@ -130,12 +130,12 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
             }
 
             @Override
-            public List<DatabaseInfo> getAllDatabaseInfo() {
+            public List<NamespaceInfo> getAllNamespaceInfo() {
                 return AbstractMysqlProtofuseHandler.this.getAllDatabaseInfo();
             }
 
             @Override
-            public List<TableDTO> queryTable() {
+            public List<ModuleDTO> queryModule() {
                 return AbstractMysqlProtofuseHandler.this.queryTable();
             }
         };
@@ -158,7 +158,7 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
      * @return
      */
     @Override
-    public List<TableDTO> queryTable() {
+    public List<ModuleDTO> queryTable() {
         return queryTable(new TableQuery());
     }
 
@@ -168,14 +168,14 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
             /**
              * 根据数据库和表名获取表信息
              *
-             * @param database
-             * @param table
+             * @param namespace
+             * @param module
              *
              * @return
              */
             @Override
-            protected NodeTableInfo findByDatabaseAndTable(String database, String table) {
-                return AbstractMysqlProtofuseHandler.this.findByDatabaseAndTable(database, table);
+            protected NodeModuleInfo findByNamespaceAndModule(String namespace, String module) {
+                return AbstractMysqlProtofuseHandler.this.findByDatabaseAndTable(namespace, module);
             }
         };
     }
@@ -188,7 +188,7 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
      *
      * @return
      */
-    protected abstract NodeTableInfo findByDatabaseAndTable(String database, String table);
+    protected abstract NodeModuleInfo findByDatabaseAndTable(String database, String table);
 
 
     /**

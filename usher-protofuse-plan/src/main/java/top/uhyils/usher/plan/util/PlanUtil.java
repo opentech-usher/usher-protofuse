@@ -17,7 +17,7 @@ import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.enums.FieldTypeEnum;
 import top.uhyils.usher.common.pojo.FieldInfo;
 import top.uhyils.usher.common.pojo.SqlInvokeCommand;
-import top.uhyils.usher.common.user.MysqlSession;
+import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.plan.content.ParserContent;
 import top.uhyils.usher.plan.enums.ParseEnum;
 import top.uhyils.usher.plan.exception.SqlParseException;
@@ -185,18 +185,18 @@ public final class PlanUtil {
         LinkedList<FieldInfo> fieldInfos = new LinkedList<>();
         List<String> fields = params.stream().flatMap(t -> t.keySet().stream()).distinct().collect(Collectors.toList());
         JSONObject firstParam = params.get(0);
-        MysqlSession mysqlSession = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
         first:
         for (int i = 0; i < fields.size(); i++) {
             String field = fields.get(i);
             if (firstParam.containsKey(field)) {
-                FieldInfo fieldInfo = FieldTypeEnum.makeFieldInfo(mysqlSession.getDatabaseName(), ProtofuseContent.DEFAULT_PARAM_TABLE, ProtofuseContent.DEFAULT_PARAM_TABLE, firstParam.get(field), i, field);
+                FieldInfo fieldInfo = FieldTypeEnum.makeFieldInfo(protofuseSession.getNamespace(), ProtofuseContent.DEFAULT_PARAM_TABLE, ProtofuseContent.DEFAULT_PARAM_TABLE, firstParam.get(field), i, field);
                 fieldInfos.add(fieldInfo);
             } else {
                 for (Object param : params) {
                     JSONObject paramJson = (JSONObject) param;
                     if (paramJson.containsKey(field)) {
-                        FieldInfo fieldInfo = FieldTypeEnum.makeFieldInfo(mysqlSession.getDatabaseName(), ProtofuseContent.DEFAULT_PARAM_TABLE, ProtofuseContent.DEFAULT_PARAM_TABLE, firstParam.get(field), i, field);
+                        FieldInfo fieldInfo = FieldTypeEnum.makeFieldInfo(protofuseSession.getNamespace(), ProtofuseContent.DEFAULT_PARAM_TABLE, ProtofuseContent.DEFAULT_PARAM_TABLE, firstParam.get(field), i, field);
                         fieldInfos.add(fieldInfo);
                         continue first;
                     }

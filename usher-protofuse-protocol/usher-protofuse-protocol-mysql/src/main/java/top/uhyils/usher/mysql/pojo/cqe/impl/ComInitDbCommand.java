@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import top.uhyils.usher.common.content.ProtofuseContent;
-import top.uhyils.usher.common.pojo.DatabaseInfo;
-import top.uhyils.usher.common.user.MysqlSession;
+import top.uhyils.usher.common.pojo.NamespaceInfo;
+import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.common.util.StringUtil;
 import top.uhyils.usher.mysql.MysqlServiceHandler;
 import top.uhyils.usher.mysql.content.MysqlContent;
@@ -42,19 +42,19 @@ public class ComInitDbCommand extends AbstractMysqlCommand {
 
     @Override
     public List<MysqlResponse> invoke() {
-        MysqlSession mysqlSession = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
 
         // 数据库名称和标准名称一致
         if (MysqlContent.SYS_DATABASE.contains(sql)) {
-            mysqlSession.setDatabaseName(sql);
+            protofuseSession.setNamespace(sql);
             return Collections.singletonList(new OkResponse(SqlTypeEnum.USE));
         }
         // 获取这个人有权限的数据库列表
-        List<DatabaseInfo> databaseInfos = mysqlSdkService.getAllDatabaseInfo();
-        Optional<DatabaseInfo> first = databaseInfos.stream().filter(t -> StringUtil.equalsIgnoreCase(t.getSchemaName(), sql)).findFirst();
+        List<NamespaceInfo> namespaceInfos = mysqlSdkService.getAllDatabaseInfo();
+        Optional<NamespaceInfo> first = namespaceInfos.stream().filter(t -> StringUtil.equalsIgnoreCase(t.getSchemaName(), sql)).findFirst();
         if (first.isPresent()) {
-            DatabaseInfo databaseInfo = first.get();
-            mysqlSession.setDatabaseName(databaseInfo.getSchemaName());
+            NamespaceInfo namespaceInfo = first.get();
+            protofuseSession.setNamespace(namespaceInfo.getSchemaName());
             return Collections.singletonList(new OkResponse(SqlTypeEnum.USE));
         }
         // 不一致就报错
