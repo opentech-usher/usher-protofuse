@@ -97,6 +97,11 @@
                 <version>${usher.version}</version>
             </dependency>
             <dependency>
+                <groupId>top.uhyils.usher</groupId>
+                <artifactId>usher-protofuse-protocol-http</artifactId>
+                <version>${usher.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>org.slf4j</groupId>
                 <artifactId>slf4j-api</artifactId>
                 <version>${log4j.version}</version>
@@ -330,6 +335,7 @@
         <module>usher-protofuse-plan</module>
         <module>usher-protofuse-protocol</module>
         <module>usher-protofuse-spring</module>
+        <module>usher-protofuse-spring/usher-protofuse-http-spring-boot-starter</module>
     </modules>
     <profiles>
         <!--增加一个配置，解决 JDK1.8 环境下发布出现的问题-->

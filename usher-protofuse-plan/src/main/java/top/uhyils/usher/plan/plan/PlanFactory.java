@@ -4,6 +4,8 @@ import com.alibaba.druid.sql.ast.SQLExpr;
 import com.alibaba.druid.sql.ast.SQLObject;
 import com.alibaba.druid.sql.ast.expr.SQLBinaryOperator;
 import com.alibaba.druid.sql.ast.expr.SQLMethodInvokeExpr;
+import com.alibaba.druid.sql.ast.expr.SQLPropertyExpr;
+import com.alibaba.druid.sql.ast.statement.SQLExprTableSource;
 import com.alibaba.druid.sql.ast.statement.SQLSelectItem;
 import java.util.List;
 import java.util.Map;
@@ -32,6 +34,11 @@ import top.uhyils.usher.plan.sql.UsherSQLSelectItem;
 public class PlanFactory {
 
     public static BlockQuerySelectSqlPlan buildBlockQuerySelectSqlPlan(SqlTableSourceBinaryTreeInfo froms, Map<String, String> headers, Map<String, Object> params) {
+        return new BlockQuerySelectSqlPlanImpl(froms, headers, params);
+    }
+
+    public static BlockQuerySelectSqlPlan buildBlockQuerySelectSqlPlan(String namespace, String module, Map<String, String> headers, Map<String, Object> params) {
+        SqlTableSourceBinaryTreeInfo froms = new SqlTableSourceBinaryTreeInfo(new SQLExprTableSource(new SQLPropertyExpr(namespace, module)), null);
         return new BlockQuerySelectSqlPlanImpl(froms, headers, params);
     }
 

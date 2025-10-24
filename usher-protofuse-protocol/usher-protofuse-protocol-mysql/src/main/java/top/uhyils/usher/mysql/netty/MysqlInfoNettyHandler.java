@@ -112,7 +112,7 @@ public class MysqlInfoNettyHandler extends ChannelInboundHandlerAdapter implemen
         ProtofuseSession userInfo = new ProtofuseSession();
         userInfo.setNamespace(ProtofuseContent.DEFAULT_RESULT_NAME);
         ProtofuseContent.CALLER_INFO.set(userInfo);
-        logger.info("mysql 连接! ip:{}", inetSocketAddress.toString());
+        logger.info("[protofuse] mysql 连接! ip:{}", inetSocketAddress.toString());
         AuthResponse authResponse = AuthResponse.build();
         // 初始化链接切面
         mysqlServiceHandler.onChannelActive(userInfo, authResponse);
@@ -122,7 +122,7 @@ public class MysqlInfoNettyHandler extends ChannelInboundHandlerAdapter implemen
 
         for (byte[] msg : msgs) {
             if (logger.isDebugEnabled()) {
-                logger.debug("mysql服务端初始发送握手信息:\n" + MysqlUtil.dump(msg));
+                logger.debug("[protofuse] mysql服务端初始发送握手信息:\n" + MysqlUtil.dump(msg));
 
             }
             send(msg);
@@ -136,10 +136,10 @@ public class MysqlInfoNettyHandler extends ChannelInboundHandlerAdapter implemen
         // 屏蔽特定的连接重置异常
         if (cause instanceof IOException && cause.getMessage().contains("你的主机中的软件中止了一个已建立的连接")) {
             // 只记录debug级别日志，不记录error
-            logger.debug("Connection reset by client: " + ctx.channel().remoteAddress());
+            logger.debug("[protofuse] Connection reset by client: " + ctx.channel().remoteAddress());
         } else {
             // 记录其他异常
-            logger.error("Exception in channel handler", cause);
+            logger.error("[protofuse] Exception in channel handler", cause);
         }
         ctx.close();
 
@@ -269,7 +269,7 @@ public class MysqlInfoNettyHandler extends ChannelInboundHandlerAdapter implemen
             }
             byte[] bytes = MysqlUtil.mergeListBytes(finalResponse);
             if (logger.isDebugEnabled()) {
-                logger.debug("mysql回应:\n" + MysqlUtil.dump(bytes));
+                logger.debug("[protofuse] mysql回应:\n" + MysqlUtil.dump(bytes));
             }
             send(bytes);
         } catch (ProtofuseException ae) {

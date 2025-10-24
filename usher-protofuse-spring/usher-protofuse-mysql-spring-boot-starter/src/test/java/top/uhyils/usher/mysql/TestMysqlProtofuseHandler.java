@@ -72,7 +72,7 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
      * @return
      */
     @Override
-    public List<NamespaceInfo> getAllDatabaseInfo() {
+    public List<NamespaceInfo> getAllNamespaceInfo() {
         List<NamespaceInfo> namespaceInfos = new ArrayList<>();
         namespaceInfos.add(toDatabaseInfo("db1"));
         namespaceInfos.add(toDatabaseInfo("db2"));
@@ -101,7 +101,7 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
      * @return
      */
     @Override
-    public List<ModuleDTO> queryTable(TableQuery tableQuery) {
+    public List<ModuleDTO> queryModule(TableQuery tableQuery) {
         return moduleDTOS;
     }
 
@@ -114,7 +114,7 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
      * @return
      */
     @Override
-    public List<ModuleDTO> findTableByUserIdAndDatabase(Long userId, List<String> databases) {
+    public List<ModuleDTO> findTableByUserIdAndNamespace(Long userId, List<String> databases) {
         return moduleDTOS.stream().filter(e -> CollectionUtil.isEmpty(databases) || databases.contains(e.getNamespace())).collect(Collectors.toList());
     }
 
@@ -198,7 +198,7 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
      * @return
      */
     @Override
-    protected NodeModuleInfo findByDatabaseAndTable(String database, String table) {
+    protected NodeModuleInfo findByNamespaceAndModule(String database, String table) {
         NodeModuleInfo tableInfo = new NodeModuleInfo();
         tableInfo.setNodeId(1L);
         tableInfo.setNamespace(database);

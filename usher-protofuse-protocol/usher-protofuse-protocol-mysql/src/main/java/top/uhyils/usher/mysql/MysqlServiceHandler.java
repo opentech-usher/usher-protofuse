@@ -1,8 +1,8 @@
 package top.uhyils.usher.mysql;
 
 import java.util.List;
-import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.ModuleDTO;
+import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
 import top.uhyils.usher.mysql.pojo.DTO.UserInfo;
 import top.uhyils.usher.mysql.pojo.cqe.TableQuery;
@@ -63,12 +63,12 @@ public interface MysqlServiceHandler extends MysqlServiceAspect {
     /**
      * 根据公司id和数据库名查询对应表
      *
-     * @param companyId
+     * @param userId
      * @param databases
      *
      * @return
      */
-    List<ModuleDTO> findTableByUserAndDatabase(Long companyId, List<String> databases);
+    List<ModuleDTO> findTableByUserAndDatabase(Long userId, List<String> databases);
 
     /**
      * 执行sql

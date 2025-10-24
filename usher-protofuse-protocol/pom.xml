@@ -34,5 +34,6 @@
 
     <modules>
         <module>usher-protofuse-protocol-mysql</module>
+        <module>usher-protofuse-protocol-http</module>
     </modules>
 </project>

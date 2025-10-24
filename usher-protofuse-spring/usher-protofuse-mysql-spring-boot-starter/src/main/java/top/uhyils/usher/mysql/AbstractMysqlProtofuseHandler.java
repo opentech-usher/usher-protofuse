@@ -105,7 +105,7 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
                 return nodeInvokeResult;
             });
         } catch (SqlParseException e) {
-            logger.error("sql:" + sql + "\n", e);
+            logger.error("[protofuse] sql:" + sql + "\n", e);
             throw e;
         }
         // 如果没有结果, 说明不是一个常规的查询语句,返回ok即可,如果报错,则在外部已经进行了try,catch
@@ -122,7 +122,7 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
 
             @Override
             public List<ModuleDTO> findModuleByUserIdAndNamespace(Long userId, List<String> namespaces) {
-                return AbstractMysqlProtofuseHandler.this.findTableByUserIdAndDatabase(userId, namespaces);
+                return AbstractMysqlProtofuseHandler.this.findTableByUserIdAndNamespace(userId, namespaces);
             }
 
             @Override
@@ -132,12 +132,12 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
 
             @Override
             public List<NamespaceInfo> getAllNamespaceInfo() {
-                return AbstractMysqlProtofuseHandler.this.getAllDatabaseInfo();
+                return AbstractMysqlProtofuseHandler.this.getAllNamespaceInfo();
             }
 
             @Override
             public List<ModuleDTO> queryModule() {
-                return AbstractMysqlProtofuseHandler.this.queryTable();
+                return AbstractMysqlProtofuseHandler.this.queryModule();
             }
         };
     }
@@ -159,8 +159,8 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
      * @return
      */
     @Override
-    public List<ModuleDTO> queryTable() {
-        return queryTable(new TableQuery());
+    public List<ModuleDTO> queryModule() {
+        return queryModule(new TableQuery());
     }
 
     public AbstractNodeHandler nodeHandler() {
@@ -176,7 +176,7 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
              */
             @Override
             protected NodeModuleInfo findByNamespaceAndModule(String namespace, String module) {
-                return AbstractMysqlProtofuseHandler.this.findByDatabaseAndTable(namespace, module);
+                return AbstractMysqlProtofuseHandler.this.findByNamespaceAndModule(namespace, module);
             }
         };
     }
@@ -189,7 +189,7 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
      *
      * @return
      */
-    protected abstract NodeModuleInfo findByDatabaseAndTable(String database, String table);
+    protected abstract NodeModuleInfo findByNamespaceAndModule(String database, String table);
 
 
     /**

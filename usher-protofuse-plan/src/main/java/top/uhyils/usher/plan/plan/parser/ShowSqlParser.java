@@ -78,7 +78,7 @@ public class ShowSqlParser implements SqlParser {
     @Override
     public List<SqlPlan> parse(SQLStatement sql, Map<String, String> headers) {
         // todo show命令解析
-        logger.debug("show:{}", sql.toLowerCaseString());
+        logger.debug("[protofuse] show:{}", sql.toLowerCaseString());
         List<SqlPlan> result = null;
         try {
             Method doParse = this.getClass().getDeclaredMethod("doParse", sql.getClass(), Map.class);

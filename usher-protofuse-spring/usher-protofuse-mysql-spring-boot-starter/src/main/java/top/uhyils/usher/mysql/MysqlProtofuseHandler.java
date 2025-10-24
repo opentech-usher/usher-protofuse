@@ -40,7 +40,7 @@ public interface MysqlProtofuseHandler {
      *
      * @return
      */
-    List<NamespaceInfo> getAllDatabaseInfo();
+    List<NamespaceInfo> getAllNamespaceInfo();
 
     /**
      * 查询user
@@ -58,7 +58,7 @@ public interface MysqlProtofuseHandler {
      *
      * @return
      */
-    List<ModuleDTO> queryTable(TableQuery tableQuery);
+    List<ModuleDTO> queryModule(TableQuery tableQuery);
 
     /**
      * 系统变量
@@ -75,7 +75,7 @@ public interface MysqlProtofuseHandler {
      *
      * @return
      */
-    List<ModuleDTO> findTableByUserIdAndDatabase(Long userId, List<String> databases);
+    List<ModuleDTO> findTableByUserIdAndNamespace(Long userId, List<String> databases);
 
     /**
      * 执行sql
@@ -100,7 +100,7 @@ public interface MysqlProtofuseHandler {
      *
      * @return
      */
-    List<ModuleDTO> queryTable();
+    List<ModuleDTO> queryModule();
 
     /*--------------------------------------------------切面---------------------------------------------------------------------------*/
 

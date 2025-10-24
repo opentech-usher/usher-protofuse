@@ -44,7 +44,7 @@ public class ComQueryCommand extends MysqlSqlCommand {
             return Collections.singletonList(ErrResponse.build("sql语句不能为空"));
         }
         if (mysqlServiceHandler.showSqlLog()) {
-            logger.info("mysql协议sql执行了:{}", completeSql);
+            logger.info("[protofuse] mysql协议sql执行了:{}", completeSql);
         }
         String[] split = completeSql.split(";");
         split = mysqlServiceHandler.beforeSqlInvoke(split);
@@ -56,7 +56,7 @@ public class ComQueryCommand extends MysqlSqlCommand {
         }
         mysqlServiceHandler.afterAllSqlInvoke(split, result);
         if (mysqlServiceHandler.showResponseLog()) {
-            logger.info("mysql协议sql回应:{}", result.stream().map(MysqlResponse::toResponseStr).collect(Collectors.joining()));
+            logger.info("[protofuse] mysql协议sql回应:{}", result.stream().map(MysqlResponse::toResponseStr).collect(Collectors.joining()));
         }
         return result;
     }

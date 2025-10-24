@@ -48,7 +48,7 @@ public class MysqlServiceHandlerImpl implements MysqlServiceHandler {
      */
     @Override
     public List<NamespaceInfo> getAllDatabaseInfo() {
-        return mysqlProtofuseHandler.getAllDatabaseInfo();
+        return mysqlProtofuseHandler.getAllNamespaceInfo();
     }
 
     /**
@@ -72,7 +72,7 @@ public class MysqlServiceHandlerImpl implements MysqlServiceHandler {
      */
     @Override
     public List<ModuleDTO> queryTable(TableQuery tableQuery) {
-        return mysqlProtofuseHandler.queryTable(tableQuery);
+        return mysqlProtofuseHandler.queryModule(tableQuery);
     }
 
     /**
@@ -95,7 +95,7 @@ public class MysqlServiceHandlerImpl implements MysqlServiceHandler {
      */
     @Override
     public List<ModuleDTO> findTableByUserAndDatabase(Long userId, List<String> databases) {
-        return mysqlProtofuseHandler.findTableByUserIdAndDatabase(userId, databases);
+        return mysqlProtofuseHandler.findTableByUserIdAndNamespace(userId, databases);
     }
 
     /**
