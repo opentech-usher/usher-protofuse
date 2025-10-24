@@ -25,7 +25,6 @@ public class ProtofuseContent {
      */
     public static final String DEFAULT_COLLATION_NAME = "utf8mb4_general_ci";
 
-
     /**
      * sql版本
      */
@@ -37,8 +36,14 @@ public class ProtofuseContent {
      */
     public static final String CATALOG_NAME = "def";
 
+    /**
+     * sql的true值
+     */
     public static final String SQL_YES = "Y";
 
+    /**
+     * sql的false值
+     */
     public static final String SQL_NO = "N";
 
     /**

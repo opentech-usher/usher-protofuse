@@ -27,7 +27,7 @@ public abstract class AbstractNodeHandler implements NodeHandler {
     }
 
     /**
-     * 根据数据库和表名获取表信息
+     * 根据数据库和表名获取节点构建信息
      *
      * @param namespace
      * @param module

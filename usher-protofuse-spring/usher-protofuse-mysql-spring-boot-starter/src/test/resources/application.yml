@@ -13,10 +13,3 @@ spring:
         cache: false    #页面不加载缓存，修改即时生效
 server:
   port: 8888
-
-logging:
-  level:
-    top.uhyils.usher: debug
-    org.springframework: debug
-    # 可选：自动配置相关的 DEBUG 日志
-    org.springframework.boot.autoconfigure: debug

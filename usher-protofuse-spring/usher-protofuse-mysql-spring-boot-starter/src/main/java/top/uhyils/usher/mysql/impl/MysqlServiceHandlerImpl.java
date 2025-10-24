@@ -60,7 +60,7 @@ public class MysqlServiceHandlerImpl implements MysqlServiceHandler {
      */
     @Override
     public List<UserInfo> queryUser(UserQuery userQuery) {
-        return mysqlProtofuseHandler.queryUser(userQuery);
+        return mysqlProtofuseHandler.queryLoginUser(userQuery);
     }
 
     /**
@@ -209,5 +209,25 @@ public class MysqlServiceHandlerImpl implements MysqlServiceHandler {
     @Override
     public void afterAllSqlInvoke(String[] sqls, List<MysqlResponse> result) {
         mysqlProtofuseHandler.afterAllSqlInvoke(sqls, result);
+    }
+
+    /**
+     * 每次请求是否打印sql
+     *
+     * @return
+     */
+    @Override
+    public boolean showSqlLog() {
+        return mysqlProtofuseHandler.showSqlLog();
+    }
+
+    /**
+     * 每次请求是否打印返回值
+     *
+     * @return
+     */
+    @Override
+    public boolean showResponseLog() {
+        return mysqlProtofuseHandler.showResponseLog();
     }
 }

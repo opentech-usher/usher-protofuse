@@ -11,9 +11,9 @@ import java.util.List;
 import java.util.Objects;
 import org.apache.commons.codec.binary.Base64;
 import top.uhyils.usher.common.content.ProtofuseContent;
-import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.FieldInfo;
 import top.uhyils.usher.common.pojo.ModuleDTO;
+import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
 import top.uhyils.usher.common.user.LoginUserDTO;
 import top.uhyils.usher.mysql.content.MysqlContent;
@@ -127,7 +127,7 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
 
             @Override
             public List<LoginUserDTO> queryUser() {
-                return AbstractMysqlProtofuseHandler.this.queryUser();
+                return AbstractMysqlProtofuseHandler.this.queryLoginUser();
             }
 
             @Override
@@ -149,7 +149,7 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
      * @return
      */
     @Override
-    public List<LoginUserDTO> queryUser() {
+    public List<LoginUserDTO> queryLoginUser() {
         return Collections.singletonList(ProtofuseContent.CALLER_INFO.get().getUserDTO());
     }
 
@@ -167,7 +167,7 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
         return new AbstractNodeHandler() {
 
             /**
-             * 根据数据库和表名获取表信息
+             * 根据数据库和表名获取节点构建信息
              *
              * @param namespace
              * @param module
@@ -182,7 +182,7 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
     }
 
     /**
-     * 根据数据库和表名获取表信息
+     * 根据数据库和表名获取节点构建信息
      *
      * @param database
      * @param table
@@ -197,7 +197,7 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
      *
      * @param command     登录请求
      * @param ip          登录ip
-     * @param userContext 登录用户信息
+     * @param userContext findByUsername时userContext方法返回的值
      *
      * @return
      */

@@ -5,8 +5,8 @@ import io.netty.channel.ChannelHandlerContext;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.ModuleDTO;
+import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
 import top.uhyils.usher.common.user.LoginUserDTO;
 import top.uhyils.usher.common.user.ProtofuseSession;
@@ -49,7 +49,7 @@ public interface MysqlProtofuseHandler {
      *
      * @return
      */
-    List<UserInfo> queryUser(UserQuery userQuery);
+    List<UserInfo> queryLoginUser(UserQuery userQuery);
 
     /**
      * 查询调用的表的信息
@@ -92,7 +92,7 @@ public interface MysqlProtofuseHandler {
      *
      * @return
      */
-    List<LoginUserDTO> queryUser();
+    List<LoginUserDTO> queryLoginUser();
 
 
     /**
@@ -196,4 +196,21 @@ public interface MysqlProtofuseHandler {
 
     }
 
+    /**
+     * 每次请求是否打印sql
+     *
+     * @return
+     */
+    default boolean showSqlLog() {
+        return false;
+    }
+
+    /**
+     * 每次请求是否打印返回值
+     *
+     * @return
+     */
+    default boolean showResponseLog() {
+        return false;
+    }
 }

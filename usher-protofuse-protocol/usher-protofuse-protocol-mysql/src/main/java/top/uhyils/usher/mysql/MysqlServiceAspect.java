@@ -87,4 +87,22 @@ public interface MysqlServiceAspect {
      * @param result
      */
     void afterAllSqlInvoke(String[] sqls, List<MysqlResponse> result);
+
+    /**
+     * 每次请求是否打印sql
+     *
+     * @return
+     */
+    default boolean showSqlLog() {
+        return false;
+    }
+
+    /**
+     * 每次请求是否打印返回值
+     *
+     * @return
+     */
+    default boolean showResponseLog() {
+        return false;
+    }
 }

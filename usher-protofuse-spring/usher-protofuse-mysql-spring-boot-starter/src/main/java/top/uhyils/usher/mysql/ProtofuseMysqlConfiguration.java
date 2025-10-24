@@ -14,7 +14,7 @@ import top.uhyils.usher.mysql.netty.MysqlNettyServer;
 @AutoConfigureAfter(MysqlProtofuseHandler.class)
 public class ProtofuseMysqlConfiguration {
 
-    @Value("${mysql-netty:3307}")
+    @Value("${usher.protofuse.mysql-port:3307}")
     private Integer port;
 
 

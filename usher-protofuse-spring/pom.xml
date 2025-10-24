@@ -27,7 +27,7 @@
 
     <packaging>pom</packaging>
     <modules>
-        <module>usher-protofuse-mysql-spring</module>
+        <module>usher-protofuse-mysql-spring-boot-starter</module>
     </modules>
 
     <parent>

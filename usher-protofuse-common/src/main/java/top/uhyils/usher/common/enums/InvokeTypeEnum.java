@@ -3,6 +3,8 @@ package top.uhyils.usher.common.enums;
 import java.util.Objects;
 
 /**
+ * 执行请求类型
+ *
  * @author uhyils <247452312@qq.com>
  * @version 1.0
  * @date 文件创建日期 2021年11月04日 08时24分

@@ -34,21 +34,17 @@ public class ITables extends AbstractSysModule {
 
     @Override
     public NodeInvokeResult doGetResultNoParams() {
-        String schemaNames = (String) params.get("table_schema");
+        String namespace = (String) params.get("table_schema");
 
         Long userId = (Long) params.get("user_id");
-        List<ModuleDTO> callNodeDTOS = handler.findModuleByUserIdAndNamespace(userId, Collections.singletonList(schemaNames));
+        List<String> namespaces = new ArrayList<>();
+        if (StringUtil.isNotEmpty(namespace)) {
+            namespaces.add(namespace);
+        }
+        List<ModuleDTO> callNodeDTOS = handler.findModuleByUserIdAndNamespace(userId, namespaces);
 
         List<JSONObject> newResults = new ArrayList<>();
-        Set<String> dbSet = new HashSet<>();
-        callNodeDTOS.stream().filter(t -> {
-            if (dbSet.contains(t.getNamespace())) {
-                return false;
-            } else {
-                dbSet.add(t.getNamespace());
-                return true;
-            }
-        }).forEach(t -> {
+        callNodeDTOS.forEach(t -> {
             DBTableInfo DBTableInfo = new DBTableInfo();
             DBTableInfo.setTableSchema(t.getNamespace());
             DBTableInfo.setTableName(t.getModule());

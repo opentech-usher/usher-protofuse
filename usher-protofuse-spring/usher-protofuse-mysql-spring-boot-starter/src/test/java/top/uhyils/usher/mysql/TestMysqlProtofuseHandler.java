@@ -1,6 +1,7 @@
 package top.uhyils.usher.mysql;
 
 
+import cn.hutool.core.collection.CollectionUtil;
 import com.alibaba.fastjson2.JSONObject;
 import io.netty.channel.ChannelHandlerContext;
 import java.util.ArrayList;
@@ -11,8 +12,8 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.enums.InvokeTypeEnum;
-import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.ModuleDTO;
+import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.user.LoginUserDTO;
 import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.mysql.pojo.DTO.UserInfo;
@@ -86,7 +87,7 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
      * @return
      */
     @Override
-    public List<UserInfo> queryUser(UserQuery userQuery) {
+    public List<UserInfo> queryLoginUser(UserQuery userQuery) {
         List<UserInfo> userInfos = new ArrayList<>();
         userInfos.add(userInfo);
         return userInfos;
@@ -114,7 +115,7 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
      */
     @Override
     public List<ModuleDTO> findTableByUserIdAndDatabase(Long userId, List<String> databases) {
-        return moduleDTOS.stream().filter(e -> databases.contains(e.getNamespace())).collect(Collectors.toList());
+        return moduleDTOS.stream().filter(e -> CollectionUtil.isEmpty(databases) || databases.contains(e.getNamespace())).collect(Collectors.toList());
     }
 
     /**
@@ -189,7 +190,7 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
     }
 
     /**
-     * 根据数据库和表名获取表信息
+     * 根据数据库和表名获取节点构建信息
      *
      * @param database
      * @param table
@@ -276,5 +277,25 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
         namespaceInfo.setSqlPath(null);
         namespaceInfo.setDefaultEncryption("NO");
         return namespaceInfo;
+    }
+
+    /**
+     * 每次请求是否打印sql
+     *
+     * @return
+     */
+    @Override
+    public boolean showSqlLog() {
+        return true;
+    }
+
+    /**
+     * 每次请求是否打印返回值
+     *
+     * @return
+     */
+    @Override
+    public boolean showResponseLog() {
+        return true;
     }
 }
