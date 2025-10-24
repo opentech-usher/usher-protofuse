@@ -1,5 +1,7 @@
 package top.uhyils.usher.common.enums;
 
+import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.JSONObject;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -84,6 +86,10 @@ public enum FieldTypeEnum {
         if (Number.class.isAssignableFrom(clazz)) {
             return new FieldInfo(dbName, tableName, tableRealName, fieldName, fieldName, 0, index, FIELD_TYPE_FLOAT, (short) 0, (byte) 0);
         } else if (String.class.isAssignableFrom(clazz)) {
+            return new FieldInfo(dbName, tableName, tableRealName, fieldName, fieldName, 0, index, FIELD_TYPE_VARCHAR, (short) 0, (byte) 0);
+        } else if (JSONObject.class.isAssignableFrom(clazz)) {
+            return new FieldInfo(dbName, tableName, tableRealName, fieldName, fieldName, 0, index, FIELD_TYPE_VARCHAR, (short) 0, (byte) 0);
+        } else if (JSONArray.class.isAssignableFrom(clazz)) {
             return new FieldInfo(dbName, tableName, tableRealName, fieldName, fieldName, 0, index, FIELD_TYPE_VARCHAR, (short) 0, (byte) 0);
         } else {
             throw new ProtofuseException("未知的字段类型:" + clazz.getName());

@@ -52,4 +52,18 @@ public class HttpServiceHandlerImpl implements HttpServiceHandler {
     public FullHttpResponse handle(String namespace, String module, HttpMethod method, HttpHeaders headers, JSONObject param, ChannelHandlerContext ctx, FullHttpRequest msg) {
         return httpServiceHandler.handle(namespace, module, method, headers, param, ctx, msg);
     }
+
+    /**
+     * 处理异常
+     *
+     * @param e
+     * @param ctx
+     * @param msg
+     *
+     * @return
+     */
+    @Override
+    public FullHttpResponse handleExceptionResponse(Exception e, ChannelHandlerContext ctx, FullHttpRequest msg) {
+        return httpServiceHandler.handleExceptionResponse(e, ctx, msg);
+    }
 }

@@ -21,6 +21,7 @@ import java.util.Map.Entry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import top.uhyils.usher.common.content.ProtofuseContent;
+import top.uhyils.usher.common.exception.ProtofuseException;
 import top.uhyils.usher.common.pojo.FieldInfo;
 import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.node.handler.impl.AbstractNodeHandler;
@@ -121,6 +122,44 @@ public abstract class AbstractHttpProtofuseHandler implements HttpProtofuseHandl
                 return AbstractHttpProtofuseHandler.this.findByNamespaceAndModule(namespace, module);
             }
         };
+    }
+
+    /**
+     * 处理异常
+     *
+     * @param e
+     * @param ctx
+     * @param msg
+     *
+     * @return
+     */
+    @Override
+    public FullHttpResponse handleExceptionResponse(Exception e, ChannelHandlerContext ctx, FullHttpRequest msg) {
+        if (e instanceof ProtofuseException) {
+            // todo 内部错误
+        }
+        // 创建错误信息JSON
+        JSONObject errorResponse = new JSONObject();
+        errorResponse.put("code", 500);
+        errorResponse.put("message", e.getMessage());
+        errorResponse.put("timestamp", System.currentTimeMillis());
+
+        // 转换为字节
+        byte[] contentBytes = errorResponse.toJSONString().getBytes(StandardCharsets.UTF_8);
+
+        // 构建HTTP响应
+        FullHttpResponse response = new DefaultFullHttpResponse(
+            msg.protocolVersion(),
+            HttpResponseStatus.INTERNAL_SERVER_ERROR,
+            Unpooled.copiedBuffer(contentBytes)
+        );
+
+        // 设置响应头
+        response.headers().set(HttpHeaderNames.CONTENT_TYPE, "application/json; charset=UTF-8");
+        response.headers().set(HttpHeaderNames.CONTENT_LENGTH, contentBytes.length);
+
+        return response;
+
     }
 
     /**

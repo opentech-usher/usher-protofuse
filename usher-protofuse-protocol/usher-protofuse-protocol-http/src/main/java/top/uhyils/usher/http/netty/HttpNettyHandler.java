@@ -14,6 +14,9 @@ import io.netty.handler.codec.http.QueryStringDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * http相关处理
@@ -26,6 +29,8 @@ public class HttpNettyHandler extends SimpleChannelInboundHandler<FullHttpReques
     private static final String separator = "/";
 
     private final HttpServiceHandler httpServiceHandler;
+
+    private final Logger logger = LoggerFactory.getLogger(HttpNettyHandler.class);
 
     public HttpNettyHandler(HttpServiceHandler httpServiceHandler) {
         this.httpServiceHandler = httpServiceHandler;
@@ -84,7 +89,7 @@ public class HttpNettyHandler extends SimpleChannelInboundHandler<FullHttpReques
             Map<String, List<String>> parameters = queryStringDecoder.parameters();
             // 将查询参数转换为JSONObject
             param = new JSONObject();
-            for (Map.Entry<String, List<String>> entry : parameters.entrySet()) {
+            for (Entry<String, List<String>> entry : parameters.entrySet()) {
                 String key = entry.getKey();
                 List<String> values = entry.getValue();
                 if (values.size() == 1) {
@@ -94,13 +99,19 @@ public class HttpNettyHandler extends SimpleChannelInboundHandler<FullHttpReques
                 }
             }
         }
-
-        // 调用httpServiceHandler处理请求
-        FullHttpResponse response = httpServiceHandler.handle(namespace, module, method, headers, param, ctx, msg);
-        // 响应版本和请求版本一致
-        response.setProtocolVersion(msg.protocolVersion());
-        // 发送响应并关闭连接
-        ctx.writeAndFlush(response).addListener(ChannelFutureListener.CLOSE);
+        FullHttpResponse response = null;
+        try {
+            // 调用httpServiceHandler处理请求
+            response = httpServiceHandler.handle(namespace, module, method, headers, param, ctx, msg);
+            // 响应版本和请求版本一致
+            response.setProtocolVersion(msg.protocolVersion());
+        } catch (Exception e) {
+            logger.error("", e);
+            response = httpServiceHandler.handleExceptionResponse(e, ctx, msg);
+        } finally {
+            // 发送响应并关闭连接
+            ctx.writeAndFlush(response).addListener(ChannelFutureListener.CLOSE);
+        }
     }
 
     private void returnFailPrefixResponse(ChannelHandlerContext ctx, FullHttpRequest msg) {

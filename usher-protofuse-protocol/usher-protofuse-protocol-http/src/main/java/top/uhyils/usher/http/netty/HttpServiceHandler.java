@@ -44,4 +44,15 @@ public interface HttpServiceHandler {
      * @param msg       请求
      */
     FullHttpResponse handle(String namespace, String module, HttpMethod method, HttpHeaders headers, JSONObject param, ChannelHandlerContext ctx, FullHttpRequest msg);
+
+    /**
+     * 处理异常
+     *
+     * @param e
+     * @param ctx
+     * @param msg
+     *
+     * @return
+     */
+    FullHttpResponse handleExceptionResponse(Exception e, ChannelHandlerContext ctx, FullHttpRequest msg);
 }
