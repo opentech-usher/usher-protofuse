@@ -1,4 +1,4 @@
-package top.uhyils.usher.mysql;
+package top.uhyils.usher.mysql.netty;
 
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.channel.ChannelFuture;
@@ -10,8 +10,8 @@ import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import top.uhyils.usher.mysql.MysqlServiceHandler;
 import top.uhyils.usher.mysql.decode.MysqlDecoder;
-import top.uhyils.usher.mysql.netty.MysqlInfoNettyHandler;
 
 /**
  * @author uhyils <247452312@qq.com>

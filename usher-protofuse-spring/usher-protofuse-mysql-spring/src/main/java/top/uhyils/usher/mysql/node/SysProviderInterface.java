@@ -1,4 +1,4 @@
-package top.uhyils.usher.mysql;
+package top.uhyils.usher.mysql.node;
 
 import cn.hutool.core.lang.Pair;
 import com.alibaba.fastjson2.JSONObject;
