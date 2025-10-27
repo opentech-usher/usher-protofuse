@@ -19,11 +19,11 @@ import top.uhyils.usher.common.user.LoginUserDTO;
 import top.uhyils.usher.mysql.content.MysqlContent;
 import top.uhyils.usher.mysql.enums.SqlTypeEnum;
 import top.uhyils.usher.mysql.node.SysProviderInterface;
+import top.uhyils.usher.mysql.pojo.DTO.LoginResInfo;
 import top.uhyils.usher.mysql.pojo.cqe.TableQuery;
 import top.uhyils.usher.mysql.pojo.cqe.impl.MysqlAuthCommand;
 import top.uhyils.usher.mysql.pojo.entity.MysqlTcpLink;
 import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
-import top.uhyils.usher.mysql.pojo.response.impl.ErrResponse;
 import top.uhyils.usher.mysql.pojo.response.impl.OkResponse;
 import top.uhyils.usher.mysql.pojo.response.impl.ResultSetResponse;
 import top.uhyils.usher.mysql.util.MysqlUtil;
@@ -49,10 +49,9 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
      * @return
      */
     @Override
-    public MysqlResponse mysqlLogin(MysqlAuthCommand command) {
+    public LoginResInfo mysqlLogin(MysqlAuthCommand command, MysqlTcpLink mysqlTcpLink) {
         LoginUserHandler userHandler = findByUsername(command.getUsername());
 
-        MysqlTcpLink mysqlTcpLink = MysqlContent.MYSQL_TCP_INFO.get();
         // 1.2 密码再次加密为mysql
         byte[] bytes = MysqlUtil.encodePassword(userHandler.password().getBytes(StandardCharsets.UTF_8), mysqlTcpLink.randomByte());
         String userPassword = Base64.encodeBase64String(bytes);
@@ -61,13 +60,12 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
         // 1.判断密码是否正确
         if (equals) {
             // 2.登录成功  注意: 登录成功后,需要将用户信息存入tcp连接的缓存中,不需要token,和redis
-            String ip = mysqlTcpLink.findLocalAddress().getAddress().getHostName();
+
             // 登录成功回调
-            LoginUserDTO sqlUserDTO = buildLoginUserAfterLoginSuccess(command, ip, userHandler.userContext());
-            ProtofuseContent.CALLER_INFO.get().setUserDTO(sqlUserDTO);
-            return new OkResponse(SqlTypeEnum.NULL);
+            LoginUserDTO sqlUserDTO = buildLoginUserAfterLoginSuccess(command, mysqlTcpLink, userHandler.userContext());
+            return LoginResInfo.buildSuccess(sqlUserDTO);
         }
-        return ErrResponse.build("密码错误,密码请使用secretKey");
+        return LoginResInfo.buildError("密码错误,密码请使用secretKey");
     }
 
     /**
@@ -196,12 +194,12 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
      * 登录成功回调
      *
      * @param command     登录请求
-     * @param ip          登录ip
+     * @param mysqlTcpLink          登录ip
      * @param userContext findByUsername时userContext方法返回的值
      *
      * @return
      */
-    protected abstract LoginUserDTO buildLoginUserAfterLoginSuccess(MysqlAuthCommand command, String ip, Object userContext);
+    protected abstract LoginUserDTO buildLoginUserAfterLoginSuccess(MysqlAuthCommand command, MysqlTcpLink mysqlTcpLink, Object userContext);
 
     /**
      * 根据用户名获取用户信息,需要返回明文密码

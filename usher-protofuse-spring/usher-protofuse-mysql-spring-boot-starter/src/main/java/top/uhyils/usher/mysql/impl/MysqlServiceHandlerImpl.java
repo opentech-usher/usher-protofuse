@@ -3,12 +3,13 @@ package top.uhyils.usher.mysql.impl;
 
 import io.netty.channel.ChannelHandlerContext;
 import java.util.List;
-import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.ModuleDTO;
+import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
 import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.mysql.MysqlProtofuseHandler;
 import top.uhyils.usher.mysql.MysqlServiceHandler;
+import top.uhyils.usher.mysql.pojo.DTO.LoginResInfo;
 import top.uhyils.usher.mysql.pojo.DTO.UserInfo;
 import top.uhyils.usher.mysql.pojo.cqe.TableQuery;
 import top.uhyils.usher.mysql.pojo.cqe.UserQuery;
@@ -37,8 +38,8 @@ public class MysqlServiceHandlerImpl implements MysqlServiceHandler {
      * @return
      */
     @Override
-    public MysqlResponse mysqlLogin(MysqlAuthCommand mysqlCommand) {
-        return mysqlProtofuseHandler.mysqlLogin(mysqlCommand);
+    public LoginResInfo mysqlLogin(MysqlAuthCommand mysqlCommand, MysqlTcpLink mysqlTcpLink) {
+        return mysqlProtofuseHandler.mysqlLogin(mysqlCommand, mysqlTcpLink);
     }
 
     /**

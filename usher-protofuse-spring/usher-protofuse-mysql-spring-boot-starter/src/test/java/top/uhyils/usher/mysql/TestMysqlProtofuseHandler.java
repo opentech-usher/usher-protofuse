@@ -20,6 +20,7 @@ import top.uhyils.usher.mysql.pojo.DTO.UserInfo;
 import top.uhyils.usher.mysql.pojo.cqe.TableQuery;
 import top.uhyils.usher.mysql.pojo.cqe.UserQuery;
 import top.uhyils.usher.mysql.pojo.cqe.impl.MysqlAuthCommand;
+import top.uhyils.usher.mysql.pojo.entity.MysqlTcpLink;
 import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
 import top.uhyils.usher.node.pojo.CallInfo;
 import top.uhyils.usher.node.pojo.NodeModuleInfo;
@@ -190,6 +191,26 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
     }
 
     /**
+     * 每次请求是否打印sql
+     *
+     * @return
+     */
+    @Override
+    public boolean showSqlLog() {
+        return true;
+    }
+
+    /**
+     * 每次请求是否打印返回值
+     *
+     * @return
+     */
+    @Override
+    public boolean showResponseLog() {
+        return true;
+    }
+
+    /**
      * 根据数据库和表名获取节点构建信息
      *
      * @param database
@@ -220,14 +241,14 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
     /**
      * 登录成功回调
      *
-     * @param command     登录请求
-     * @param ip          登录ip
-     * @param userContext 登录用户信息
+     * @param command      登录请求
+     * @param mysqlTcpLink 登录ip
+     * @param userContext  登录用户信息
      *
      * @return
      */
     @Override
-    protected LoginUserDTO buildLoginUserAfterLoginSuccess(MysqlAuthCommand command, String ip, Object userContext) {
+    protected LoginUserDTO buildLoginUserAfterLoginSuccess(MysqlAuthCommand command, MysqlTcpLink mysqlTcpLink, Object userContext) {
         UserInfo userInfo = (UserInfo) userContext;
         LoginUserDTO loginUserDTO = new LoginUserDTO();
         loginUserDTO.setId(userInfo.getId());
@@ -240,6 +261,7 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
         loginUserDTO.setStatus(1);
         loginUserDTO.setToken("aaa");
         loginUserDTO.setUserType("a");
+        String ip = mysqlTcpLink.findLocalAddress().getAddress().getHostName();
         loginUserDTO.setIp(ip);
         return loginUserDTO;
 
@@ -277,25 +299,5 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
         namespaceInfo.setSqlPath(null);
         namespaceInfo.setDefaultEncryption("NO");
         return namespaceInfo;
-    }
-
-    /**
-     * 每次请求是否打印sql
-     *
-     * @return
-     */
-    @Override
-    public boolean showSqlLog() {
-        return true;
-    }
-
-    /**
-     * 每次请求是否打印返回值
-     *
-     * @return
-     */
-    @Override
-    public boolean showResponseLog() {
-        return true;
     }
 }

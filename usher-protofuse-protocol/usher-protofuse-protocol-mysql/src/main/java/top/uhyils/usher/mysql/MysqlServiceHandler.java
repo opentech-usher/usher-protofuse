@@ -4,10 +4,12 @@ import java.util.List;
 import top.uhyils.usher.common.pojo.ModuleDTO;
 import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
+import top.uhyils.usher.mysql.pojo.DTO.LoginResInfo;
 import top.uhyils.usher.mysql.pojo.DTO.UserInfo;
 import top.uhyils.usher.mysql.pojo.cqe.TableQuery;
 import top.uhyils.usher.mysql.pojo.cqe.UserQuery;
 import top.uhyils.usher.mysql.pojo.cqe.impl.MysqlAuthCommand;
+import top.uhyils.usher.mysql.pojo.entity.MysqlTcpLink;
 import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
 
 /**
@@ -25,7 +27,7 @@ public interface MysqlServiceHandler extends MysqlServiceAspect {
      *
      * @return
      */
-    MysqlResponse mysqlLogin(MysqlAuthCommand mysqlCommand);
+    LoginResInfo mysqlLogin(MysqlAuthCommand mysqlCommand, MysqlTcpLink mysqlTcpLink);
 
     /**
      * 获取有权限的数据库列表

@@ -10,6 +10,7 @@ import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
 import top.uhyils.usher.common.user.LoginUserDTO;
 import top.uhyils.usher.common.user.ProtofuseSession;
+import top.uhyils.usher.mysql.pojo.DTO.LoginResInfo;
 import top.uhyils.usher.mysql.pojo.DTO.UserInfo;
 import top.uhyils.usher.mysql.pojo.cqe.TableQuery;
 import top.uhyils.usher.mysql.pojo.cqe.UserQuery;
@@ -33,7 +34,7 @@ public interface MysqlProtofuseHandler {
      *
      * @return
      */
-    MysqlResponse mysqlLogin(MysqlAuthCommand mysqlCommand);
+    LoginResInfo mysqlLogin(MysqlAuthCommand mysqlCommand, MysqlTcpLink mysqlTcpLink);
 
     /**
      * 获取有权限的数据库列表

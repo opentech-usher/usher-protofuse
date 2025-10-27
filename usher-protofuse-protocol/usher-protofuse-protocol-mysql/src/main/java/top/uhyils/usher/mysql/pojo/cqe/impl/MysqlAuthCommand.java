@@ -6,10 +6,15 @@ import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.common.util.StringUtil;
 import top.uhyils.usher.mysql.MysqlServiceHandler;
+import top.uhyils.usher.mysql.content.MysqlContent;
 import top.uhyils.usher.mysql.enums.ClientPowerEnum;
 import top.uhyils.usher.mysql.enums.MysqlCommandTypeEnum;
+import top.uhyils.usher.mysql.enums.SqlTypeEnum;
+import top.uhyils.usher.mysql.pojo.DTO.LoginResInfo;
 import top.uhyils.usher.mysql.pojo.cqe.AbstractMysqlCommand;
 import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
+import top.uhyils.usher.mysql.pojo.response.impl.ErrResponse;
+import top.uhyils.usher.mysql.pojo.response.impl.OkResponse;
 import top.uhyils.usher.mysql.util.MysqlUtil;
 import top.uhyils.usher.mysql.util.Proto;
 
@@ -83,7 +88,13 @@ public class MysqlAuthCommand extends AbstractMysqlCommand {
 
     @Override
     public List<MysqlResponse> invoke() {
-        return Collections.singletonList(service.mysqlLogin(this));
+        LoginResInfo response = service.mysqlLogin(this, MysqlContent.MYSQL_TCP_INFO.get());
+        if (Boolean.TRUE.equals(response.getSuccess())) {
+            ProtofuseContent.CALLER_INFO.get().setUserDTO(response.getLoginUserDTO());
+            return Collections.singletonList(new OkResponse(SqlTypeEnum.NULL));
+        } else {
+            return Collections.singletonList(ErrResponse.build(response.getErrorMsg()));
+        }
     }
 
     @Override
