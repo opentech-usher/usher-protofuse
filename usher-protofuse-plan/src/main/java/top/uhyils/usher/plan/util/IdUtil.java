@@ -7,9 +7,15 @@ import org.slf4j.LoggerFactory;
 import top.uhyils.usher.common.exception.ProtofuseException;
 
 /**
- * 本项目id生产规则
+ * 分布式ID生成工具类
  * <p>
- * long类型共计8字节64位,最高位恒为0代表正数,第1位到第43位存储时间戳,44-54位为10位序列数(防重),第44位到底48位(5位)代表分布式节点index,59-64位预留,等待其他业务需要
+ * ID结构: long类型共64位，其中：
+ * - 最高位(第1位)：符号位，恒为0表示正数
+ * - 时间位(第2-44位)：43位时间戳
+ * - 序列位(第45-54位)：10位序列号，用于防止同一毫秒内ID重复
+ * - 分布式位(第55-59位)：5位分布式节点标识
+ * - 预留位(第60-64位)：5位预留位，供其他业务使用
+ * </p>
  *
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2020年12月06日 19时27分
@@ -49,13 +55,14 @@ public class IdUtil {
     private static final Long SEQUENCE_DISPLACEMENT = TIME_DISPLACEMENT - SEQUENCE_BIT;
 
     /**
-     * 分布式编码位数
-     */
-    private static final Long DISTRIBUTED_BIT = 5L;
-    /**
      * 分布式编码位移
      */
     private static final Long DISTRIBUTED_DISPLACEMENT = SEQUENCE_DISPLACEMENT - DISTRIBUTED_BIT;
+
+    /**
+     * 分布式编码位数
+     */
+    private static final Long DISTRIBUTED_BIT = 5L;
 
 
 
@@ -90,7 +97,9 @@ public class IdUtil {
     /*预留5位其他业务,请自行添加*/
 
     /**
-     * 序列号
+     * 分布式节点标识码
+     * 用于区分不同应用或同一应用的不同节点，确保分布式环境下的ID唯一性
+     * 取值范围: 0-31 (5位二进制)
      */
     private final AtomicLong sequence = new AtomicLong(0L);
 
@@ -100,7 +109,9 @@ public class IdUtil {
     private final Long code;
 
     /**
-     * 存储上一次生成的时间,保证系统时间不正确时不产生错误的id
+     * 分布式节点标识码
+     * 用于区分不同应用或同一应用的不同节点，确保分布式环境下的ID唯一性
+     * 取值范围: 0-31 (5位二进制)
      */
     private volatile Long lastTime = 0L;
 
@@ -109,6 +120,14 @@ public class IdUtil {
         this.code = code;
     }
 
+    /**
+     * 获取IdUtil单例实例
+     * <p>
+     * 分布式节点标识码通过系统属性"ENTITY_ID_CODE"获取，如果未设置则随机生成
+     * </p>
+     *
+     * @return IdUtil单例实例
+     */
     public static IdUtil getInstance() {
         if (instance != null) {
             return instance;
@@ -135,11 +154,12 @@ public class IdUtil {
     }
 
     /**
-     * 产生下一个分布式唯一编码
+     * 生成下一个分布式唯一ID
+     * <p>
+     * 使用当前实例的节点标识码生成ID，确保在分布式环境下的唯一性
+     * </p>
      *
-     * @param code 分布式节点code
-     *
-     * @return
+     * @return 分布式唯一ID
      */
     public synchronized long nextId(Long code) {
         if (code == null) {

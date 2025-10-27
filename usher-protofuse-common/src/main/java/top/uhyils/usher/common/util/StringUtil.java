@@ -23,9 +23,9 @@ public final class StringUtil {
     private static final String QUOTES_PREFIX = "`";
 
     /**
-     * 匹配大写字符
+     * 匹配大写字符的正则表达式模式
      */
-    private static Pattern humpPattern = Pattern.compile("[A-Z]");
+    private static Pattern HUMP_PATTERN = Pattern.compile("[A-Z]");
 
     private StringUtil() {
         throw new IllegalStateException("Utility class");
@@ -146,7 +146,7 @@ public final class StringUtil {
      */
     public static String toUnderline(String fieldName) {
         /** 驼峰转下划线,效率比上面高 */
-        Matcher matcher = humpPattern.matcher(fieldName);
+        Matcher matcher = HUMP_PATTERN.matcher(fieldName);
         StringBuffer sb = new StringBuffer();
         while (matcher.find()) {
             matcher.appendReplacement(sb, "_" + matcher.group(0).toLowerCase());

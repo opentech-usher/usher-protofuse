@@ -18,7 +18,7 @@ public class MysqlContent {
     /**
      * 协议结尾
      */
-    public static final String END_OF_PROTO = "mysql_native_password";
+    public static final String AUTH_PLUGIN_NAME = "mysql_native_password";
 
     /**
      * 当前连接的mysql信息
@@ -57,7 +57,7 @@ public class MysqlContent {
      *
      * @return
      */
-    public static MysqlTcpLink putMysqlTcpInfo(ChannelId channelId) {
+    public static synchronized MysqlTcpLink putMysqlTcpInfo(ChannelId channelId) {
         return mysqlTcpInfoWeakHashMap.put(channelId, MYSQL_TCP_INFO.get());
     }
 
@@ -68,7 +68,7 @@ public class MysqlContent {
      *
      * @return
      */
-    public static MysqlTcpLink findMysqlTcpInfo(ChannelId channelId) {
-        return mysqlTcpInfoWeakHashMap.put(channelId, MYSQL_TCP_INFO.get());
+    public static synchronized MysqlTcpLink findMysqlTcpInfo(ChannelId channelId) {
+        return mysqlTcpInfoWeakHashMap.get(channelId);
     }
 }

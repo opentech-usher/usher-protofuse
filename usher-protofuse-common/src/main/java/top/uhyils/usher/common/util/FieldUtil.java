@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.enums.FieldTypeEnum;
+import top.uhyils.usher.common.exception.ProtofuseException;
 import top.uhyils.usher.common.pojo.FieldInfo;
 
 /**
@@ -43,7 +44,7 @@ public class FieldUtil {
             } else if (value == null) {
                 type = FieldTypeEnum.FIELD_TYPE_NULL;
             } else {
-                throw new RuntimeException("未找到的字段类型:{}" + value.getClass().getName());
+                throw new ProtofuseException("未找到的字段类型:" + value.getClass().getName());
             }
             fieldInfos.add(new FieldInfo(dbName, tableName, tableRealName, entry.getKey(), entry.getKey(), 0, startIndex++, type, (short) 0, (byte) 0));
         }

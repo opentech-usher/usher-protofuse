@@ -3,6 +3,12 @@ package top.uhyils.usher.common.user;
 import java.io.Serializable;
 
 /**
+ * 协议融合会话信息
+ * <p>
+ * 用于存储当前请求的会话上下文信息，包括当前数据库和用户信息
+ * 通过ThreadLocal在请求处理链中传递
+ * </p>
+ *
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2025年01月08日 16时51分
  */

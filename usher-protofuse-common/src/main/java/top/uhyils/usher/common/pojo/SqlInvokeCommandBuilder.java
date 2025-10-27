@@ -176,7 +176,8 @@ public class SqlInvokeCommandBuilder {
     }
 
     /**
-     * 删除入参中的alias
+     * 删除参数中的别名前缀
+     * 当参数键以别名开头时，移除别名前缀以获取真实参数名
      */
     private void delParamAlias() {
         if (this.alias == null || this.alias.isEmpty()) {

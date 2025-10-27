@@ -4,6 +4,12 @@ import java.util.Objects;
 import top.uhyils.usher.common.enums.FieldTypeEnum;
 
 /**
+ * 数据库字段信息封装类
+ * <p>
+ * 用于描述数据库表字段的元信息，包括字段名、类型、长度等属性
+ * 主要用于SQL执行结果的字段描述和元数据传递
+ * </p>
+ *
  * @author uhyils <247452312@qq.com>
  * @version 1.0
  * @date 文件创建日期 2021年11月04日 14时11分

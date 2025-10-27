@@ -84,7 +84,7 @@ public class AuthResponse extends AbstractMysqlResponse {
         byte[] randomLow = new byte[e.length - 8];
         System.arraycopy(e, 8, randomLow, 0, e.length - 8);
         results.add(randomLow);
-        results.add(MysqlContent.END_OF_PROTO.getBytes(StandardCharsets.UTF_8));
+        results.add(MysqlContent.AUTH_PLUGIN_NAME.getBytes(StandardCharsets.UTF_8));
         results.add(new byte[1]);
         return Collections.singletonList(MysqlUtil.mergeListBytes(results));
     }

@@ -3,6 +3,12 @@ package top.uhyils.usher.common.user;
 import java.io.Serializable;
 
 /**
+ * 登录用户数据传输对象
+ * <p>
+ * 包含用户的基本信息、权限信息和会话信息
+ * 用于在系统各层之间传递用户相关信息
+ * </p>
+ *
  * @author uhyils <247452312@qq.com>
  * @version 1.0
  * @date 文件创建日期 2021年08月25日 20时32分

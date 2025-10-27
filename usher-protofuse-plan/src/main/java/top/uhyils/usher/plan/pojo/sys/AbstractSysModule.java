@@ -12,6 +12,12 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
 import top.uhyils.usher.plan.util.SqlStringUtil;
 
 /**
+ * 系统模块抽象基类
+ * <p>
+ * 用于实现MySQL系统表(如information_schema库下的表)的查询处理
+ * 所有系统模块都应继承此类并实现具体的查询逻辑
+ * </p>
+ *
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2023年08月01日 10时14分
  */

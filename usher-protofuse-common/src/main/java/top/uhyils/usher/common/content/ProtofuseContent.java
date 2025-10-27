@@ -12,16 +12,19 @@ public class ProtofuseContent {
 
     /**
      * 当前发起请求的用户的用户信息
+     * 使用TransmittableThreadLocal确保在父子线程间正确传递用户会话信息
      */
     public static final ThreadLocal<ProtofuseSession> CALLER_INFO = new TransmittableThreadLocal<>();
 
     /**
      * 默认字符集
+     * 用于数据库连接和数据传输的默认字符编码
      */
     public static final String DEFAULT_CHARACTER_SET_NAME = "utf8mb4";
 
     /**
      * 数据库排序规则
+     * 用于字符串比较和排序的默认规则
      */
     public static final String DEFAULT_COLLATION_NAME = "utf8mb4_general_ci";
 

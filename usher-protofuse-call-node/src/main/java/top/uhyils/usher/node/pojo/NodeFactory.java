@@ -17,6 +17,12 @@ public class NodeFactory {
 
     private static final Logger logger = LoggerFactory.getLogger(NodeFactory.class);
 
+    /**
+     * 节点构建器映射表
+     * 用于根据节点类型动态构建对应的CallNode实例
+     * Key: 节点类型字符串(如"HTTP")
+     * Value: 节点构建函数，接收SqlInvokeCommand和NodeModuleInfo参数，返回CallNode实例
+     */
     private static Map<String, BiFunction<SqlInvokeCommand, NodeModuleInfo, CallNode>> NODE_BUILD_MAP = new HashMap<>();
 
     static {
