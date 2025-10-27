@@ -7,6 +7,7 @@ import io.netty.handler.codec.http.FullHttpRequest;
 import io.netty.handler.codec.http.FullHttpResponse;
 import io.netty.handler.codec.http.HttpHeaders;
 import io.netty.handler.codec.http.HttpMethod;
+import top.uhyils.usher.common.user.LoginUserDTO;
 
 /**
  * @author uhyils <247452312@qq.com>
@@ -56,4 +57,37 @@ public interface HttpProtofuseHandler {
      */
     FullHttpResponse handleExceptionResponse(Exception e, ChannelHandlerContext ctx, FullHttpRequest msg);
 
+    /**
+     * 构建需要登录的响应
+     *
+     * @param msg
+     *
+     * @return
+     */
+    FullHttpResponse buildNeedLoginResponse(FullHttpRequest msg);
+
+    /**
+     * 检查是否已经登录
+     *
+     * @param namespace 请求命名空间
+     * @param module    请求模块
+     * @param method    请求方法
+     * @param headers   请求头
+     * @param ctx
+     * @param msg       请求
+     *
+     * @return
+     */
+    LoginUserDTO checkLogin(String namespace, String module, HttpMethod method, HttpHeaders headers, ChannelHandlerContext ctx, FullHttpRequest msg);
+
+    /**
+     * 检查是否在白名单中
+     *
+     * @param namespace 请求命名空间
+     * @param module    请求模块
+     * @param method    请求方法
+     *
+     * @return
+     */
+    boolean isWhitelistPath(String namespace, String module, HttpMethod method);
 }

@@ -23,6 +23,7 @@ import org.slf4j.LoggerFactory;
 import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.exception.ProtofuseException;
 import top.uhyils.usher.common.pojo.FieldInfo;
+import top.uhyils.usher.common.user.LoginUserDTO;
 import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.node.handler.impl.AbstractNodeHandler;
 import top.uhyils.usher.node.pojo.NodeModuleInfo;
@@ -39,6 +40,21 @@ import top.uhyils.usher.ustream.UStream;
  * @date 文件创建日期 2025年10月18日 11时13分
  */
 public abstract class AbstractHttpProtofuseHandler implements HttpProtofuseHandler {
+
+    /**
+     * 请求中header中的token字段
+     */
+    private static final String TOKEN = "token";
+
+    /**
+     * 登录请求中header中的username字段
+     */
+    private static final String USERNAME = "username";
+
+    /**
+     * 登录请求中header中的password字段
+     */
+    private static final String PASSWORD = "password";
 
     private Logger logger = LoggerFactory.getLogger(AbstractHttpProtofuseHandler.class.getName());
 
@@ -161,6 +177,84 @@ public abstract class AbstractHttpProtofuseHandler implements HttpProtofuseHandl
         return response;
 
     }
+
+    /**
+     * 检查是否已经登录
+     *
+     * @param namespace 请求命名空间
+     * @param module    请求模块
+     * @param method    请求方法
+     * @param headers   请求头
+     * @param ctx
+     * @param msg       请求
+     *
+     * @return
+     */
+    @Override
+    public LoginUserDTO checkLogin(String namespace, String module, HttpMethod method, HttpHeaders headers, ChannelHandlerContext ctx, FullHttpRequest msg) {
+
+        // 1. 检查headers中是否存在token,如果存在且可以正常解析,则已经登录
+        String token = headers.get(TOKEN);
+        if (token != null && !token.isEmpty()) {
+            LoginUserDTO loginUserDTO = validateToken(token);
+            ProtofuseContent.CALLER_INFO.get().setUserDTO(loginUserDTO);
+            return loginUserDTO;
+        }
+
+        // 2. 检查headers中是否存在username和password, 如果存在,则去登录,如果登录成功,则返回成功
+        String username = headers.get(USERNAME);
+        String password = headers.get(PASSWORD);
+        if (username != null && !username.isEmpty() && password != null && !password.isEmpty()) {
+            LoginUserDTO loginUserDTO = authenticateUser(username, password);
+            ProtofuseContent.CALLER_INFO.get().setUserDTO(loginUserDTO);
+            return loginUserDTO;
+        }
+
+        return null;
+    }
+
+    /**
+     * 构建需要登录的响应
+     *
+     * @param msg
+     *
+     * @return
+     */
+    @Override
+    public FullHttpResponse buildNeedLoginResponse(FullHttpRequest msg) {
+        // 创建错误信息JSON
+        JSONObject errorResponse = new JSONObject();
+        errorResponse.put("code", 401);
+        errorResponse.put("message", "需要登录");
+        errorResponse.put("timestamp", System.currentTimeMillis());
+
+        // 转换为字节
+        byte[] contentBytes = errorResponse.toJSONString().getBytes(StandardCharsets.UTF_8);
+
+        // 构建HTTP响应
+        FullHttpResponse response = new DefaultFullHttpResponse(
+            msg.protocolVersion(),
+            HttpResponseStatus.UNAUTHORIZED,
+            Unpooled.copiedBuffer(contentBytes)
+        );
+
+        // 设置响应头
+        response.headers().set(HttpHeaderNames.CONTENT_TYPE, "application/json; charset=UTF-8");
+        response.headers().set(HttpHeaderNames.CONTENT_LENGTH, contentBytes.length);
+
+        return response;
+    }
+
+    protected abstract LoginUserDTO authenticateUser(String username, String password);
+
+    /**
+     * 验证token是否正确
+     *
+     * @param token
+     *
+     * @return
+     */
+    protected abstract LoginUserDTO validateToken(String token);
 
     /**
      * 构建成功返回

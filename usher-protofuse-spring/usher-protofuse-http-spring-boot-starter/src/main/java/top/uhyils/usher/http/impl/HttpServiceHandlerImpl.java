@@ -7,6 +7,7 @@ import io.netty.handler.codec.http.FullHttpRequest;
 import io.netty.handler.codec.http.FullHttpResponse;
 import io.netty.handler.codec.http.HttpHeaders;
 import io.netty.handler.codec.http.HttpMethod;
+import top.uhyils.usher.common.user.LoginUserDTO;
 import top.uhyils.usher.http.HttpProtofuseHandler;
 import top.uhyils.usher.http.netty.HttpServiceHandler;
 
@@ -65,5 +66,48 @@ public class HttpServiceHandlerImpl implements HttpServiceHandler {
     @Override
     public FullHttpResponse handleExceptionResponse(Exception e, ChannelHandlerContext ctx, FullHttpRequest msg) {
         return httpServiceHandler.handleExceptionResponse(e, ctx, msg);
+    }
+
+    /**
+     * 检查是否已经登录
+     *
+     * @param namespace 请求命名空间
+     * @param module    请求模块
+     * @param method    请求方法
+     * @param headers   请求头
+     * @param ctx
+     * @param msg       请求
+     *
+     * @return
+     */
+    @Override
+    public LoginUserDTO checkLogin(String namespace, String module, HttpMethod method, HttpHeaders headers, ChannelHandlerContext ctx, FullHttpRequest msg) {
+        return httpServiceHandler.checkLogin(namespace, module, method, headers, ctx, msg);
+    }
+
+    /**
+     * 构建需要登录的响应
+     *
+     * @param msg
+     *
+     * @return
+     */
+    @Override
+    public FullHttpResponse buildNeedLoginResponse(FullHttpRequest msg) {
+        return httpServiceHandler.buildNeedLoginResponse(msg);
+    }
+
+    /**
+     * 检查是否在白名单中
+     *
+     * @param namespace 请求命名空间
+     * @param module    请求模块
+     * @param method    请求方法
+     *
+     * @return
+     */
+    @Override
+    public boolean isWhitelistPath(String namespace, String module, HttpMethod method) {
+        return httpServiceHandler.isWhitelistPath(namespace, module, method);
     }
 }

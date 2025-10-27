@@ -17,6 +17,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import top.uhyils.usher.common.user.LoginUserDTO;
 
 /**
  * http相关处理
@@ -73,6 +74,19 @@ public class HttpNettyHandler extends SimpleChannelInboundHandler<FullHttpReques
         String[] split = servicePath.split("/");
         String namespace = split[0];
         String module = split[1];
+
+        // 检查是否在白名单中
+        if (!httpServiceHandler.isWhitelistPath(namespace, module, method)) {
+            // 检查是否已经登录
+            LoginUserDTO loginUserDTO = httpServiceHandler.checkLogin(namespace, module, method, headers, ctx, msg);
+            if (loginUserDTO == null) {
+                FullHttpResponse response = httpServiceHandler.buildNeedLoginResponse(msg);
+                // 发送响应并关闭连接
+                ctx.writeAndFlush(response).addListener(ChannelFutureListener.CLOSE);
+                return;
+            }
+        }
+
 
         JSONObject param = null;
 
