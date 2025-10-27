@@ -24,7 +24,7 @@ public class MethodInvokePlanImpl extends MethodInvokePlan {
 
     @Override
     public NodeInvokeResult invoke(Map<String, String> headers) {
-        ProtofuseSession mysqlTcpLink = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession mysqlTcpLink = ProtofuseContent.getCallerInfo();
         NodeInvokeResult nodeInvokeResult = new NodeInvokeResult(this);
         String fieldName = toFieldName();
 

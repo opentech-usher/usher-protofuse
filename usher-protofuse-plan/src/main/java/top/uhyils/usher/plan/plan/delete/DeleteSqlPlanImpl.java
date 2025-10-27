@@ -81,7 +81,7 @@ public class DeleteSqlPlanImpl extends AbstractSqlSqlPlan {
             }
         }
         sqlInvokeCommandBuilder.addArgs(whereParams);
-        String namespace = ProtofuseContent.CALLER_INFO.get().getNamespace();
+        String namespace = ProtofuseContent.getCallerInfo().getNamespace();
         if (owner != null) {
             sqlInvokeCommandBuilder.fillNamespace(owner);
         } else if (SqlStringUtil.isNotEmpty(namespace)) {

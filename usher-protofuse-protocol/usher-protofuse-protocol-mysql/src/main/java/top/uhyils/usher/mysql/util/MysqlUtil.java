@@ -64,7 +64,7 @@ public final class MysqlUtil {
     }
 
     public static byte[] toFieldBytes(FieldInfo fieldInfo) {
-        ProtofuseSession userInfo = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession userInfo = ProtofuseContent.getCallerInfo();
         List<byte[]> results = new ArrayList<>();
         int count = 0;
         // 目录名称

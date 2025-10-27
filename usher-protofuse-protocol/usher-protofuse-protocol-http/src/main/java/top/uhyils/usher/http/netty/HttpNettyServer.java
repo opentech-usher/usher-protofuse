@@ -24,11 +24,11 @@ public class HttpNettyServer extends ChannelInitializer<SocketChannel> {
 
     private final Integer port;
 
-    private final HttpServiceHandler httpServiceHandler;
+    private final HttpProtocolHandler httpProtocolHandler;
 
-    public HttpNettyServer(HttpServiceHandler httpServiceHandler, Integer port) {
+    public HttpNettyServer(HttpProtocolHandler httpProtocolHandler, Integer port) {
         this.port = port;
-        this.httpServiceHandler = httpServiceHandler;
+        this.httpProtocolHandler = httpProtocolHandler;
     }
 
 
@@ -49,7 +49,7 @@ public class HttpNettyServer extends ChannelInitializer<SocketChannel> {
     @Override
     protected void initChannel(SocketChannel ch) {
         // 由decoder解析 再交由handler处理
-        ch.pipeline().addLast(new HttpServerCodec(), new HttpObjectAggregator(1024 * 1024), new HttpNettyHandler(httpServiceHandler));
+        ch.pipeline().addLast(new HttpServerCodec(), new HttpObjectAggregator(1024 * 1024), new HttpNettyHandler(httpProtocolHandler));
     }
 
 }

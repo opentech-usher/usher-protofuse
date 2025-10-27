@@ -38,7 +38,7 @@ public class AuthResponse extends AbstractMysqlResponse {
 
     @Override
     public String toResponseStr() {
-        ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession protofuseSession = ProtofuseContent.getCallerInfo();
         return "认证成功," + protofuseSession.getUserDTO().getUsername();
     }
 

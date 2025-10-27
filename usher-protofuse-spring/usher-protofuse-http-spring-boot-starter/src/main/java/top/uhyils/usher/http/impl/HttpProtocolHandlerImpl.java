@@ -9,17 +9,17 @@ import io.netty.handler.codec.http.HttpHeaders;
 import io.netty.handler.codec.http.HttpMethod;
 import top.uhyils.usher.common.user.LoginUserDTO;
 import top.uhyils.usher.http.HttpProtofuseHandler;
-import top.uhyils.usher.http.netty.HttpServiceHandler;
+import top.uhyils.usher.http.netty.HttpProtocolHandler;
 
 /**
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2025年10月24日 17时05分
  */
-public class HttpServiceHandlerImpl implements HttpServiceHandler {
+public class HttpProtocolHandlerImpl implements HttpProtocolHandler {
 
     private final HttpProtofuseHandler httpServiceHandler;
 
-    public HttpServiceHandlerImpl(HttpProtofuseHandler httpServiceHandler) {
+    public HttpProtocolHandlerImpl(HttpProtofuseHandler httpServiceHandler) {
         this.httpServiceHandler = httpServiceHandler;
     }
 

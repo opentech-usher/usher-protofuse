@@ -19,7 +19,7 @@ public abstract class AbstractMysqlCommand implements MysqlCommand {
     protected byte[] mysqlBytes;
 
     protected AbstractMysqlCommand(byte[] mysqlBytes) {
-        ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession protofuseSession = ProtofuseContent.getCallerInfo();
         LoginUserDTO userInfo = protofuseSession.getUserDTO();
         if (userInfo != null) {
             String token = userInfo.findToken();

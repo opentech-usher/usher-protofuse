@@ -90,7 +90,7 @@ public class MysqlAuthCommand extends AbstractMysqlCommand {
     public List<MysqlResponse> invoke() {
         LoginResInfo response = service.mysqlLogin(this, MysqlContent.MYSQL_TCP_INFO.get());
         if (Boolean.TRUE.equals(response.getSuccess())) {
-            ProtofuseContent.CALLER_INFO.get().setUserDTO(response.getLoginUserDTO());
+            ProtofuseContent.getCallerInfo().setUserDTO(response.getLoginUserDTO());
             return Collections.singletonList(new OkResponse(SqlTypeEnum.NULL));
         } else {
             return Collections.singletonList(ErrResponse.build(response.getErrorMsg()));
@@ -194,7 +194,7 @@ public class MysqlAuthCommand extends AbstractMysqlCommand {
         if (MysqlUtil.hasAbility(this.abilityFlags, ClientPowerEnum.CLIENT_CONNECT_WITH_DB.getCode())) {
             this.dbName = proto.get_null_str();
             if (StringUtil.isNotEmpty(dbName)) {
-                ProtofuseSession value = ProtofuseContent.CALLER_INFO.get();
+                ProtofuseSession value = ProtofuseContent.getCallerInfo();
                 value.setNamespace(dbName);
             }
         }

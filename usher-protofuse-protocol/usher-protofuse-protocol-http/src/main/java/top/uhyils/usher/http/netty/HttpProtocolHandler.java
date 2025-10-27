@@ -15,7 +15,7 @@ import top.uhyils.usher.common.user.LoginUserDTO;
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2025年10月24日 16时52分
  */
-public interface HttpServiceHandler {
+public interface HttpProtocolHandler {
 
     /**
      * 默认前缀,默认前缀为 : /protofuse-invoke

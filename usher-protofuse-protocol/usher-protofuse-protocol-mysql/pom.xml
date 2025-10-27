@@ -31,7 +31,7 @@
     <dependencies>
         <dependency>
             <groupId>top.uhyils.usher</groupId>
-            <artifactId>usher-protofuse-common</artifactId>
+            <artifactId>usher-protofuse-protocol-core</artifactId>
         </dependency>
         <dependency>
             <groupId>io.netty</groupId>

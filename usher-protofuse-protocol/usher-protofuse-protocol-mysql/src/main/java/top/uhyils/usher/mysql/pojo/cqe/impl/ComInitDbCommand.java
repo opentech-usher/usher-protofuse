@@ -42,7 +42,7 @@ public class ComInitDbCommand extends AbstractMysqlCommand {
 
     @Override
     public List<MysqlResponse> invoke() {
-        ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession protofuseSession = ProtofuseContent.getCallerInfo();
 
         // 数据库名称和标准名称一致
         if (MysqlContent.SYS_DATABASE.contains(sql)) {

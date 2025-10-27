@@ -11,12 +11,6 @@ public class ProtofuseContent {
 
 
     /**
-     * 当前发起请求的用户的用户信息
-     * 使用TransmittableThreadLocal确保在父子线程间正确传递用户会话信息
-     */
-    public static final ThreadLocal<ProtofuseSession> CALLER_INFO = new TransmittableThreadLocal<>();
-
-    /**
      * 默认字符集
      * 用于数据库连接和数据传输的默认字符编码
      */
@@ -32,7 +26,6 @@ public class ProtofuseContent {
      * sql版本
      */
     public static final String VERSION = "5.7.36";
-
 
     /**
      * 默认库名称
@@ -73,6 +66,35 @@ public class ProtofuseContent {
      * 通用中间字段名称
      */
     public static final String DEFAULT_RESULT_NAME = "result";
+
+    /**
+     * 当前发起请求的用户的用户信息
+     * 使用TransmittableThreadLocal确保在父子线程间正确传递用户会话信息
+     */
+    private static final ThreadLocal<ProtofuseSession> CALLER_INFO = new TransmittableThreadLocal<>();
+
+    public static ProtofuseSession getCallerInfo() {
+        return CALLER_INFO.get();
+    }
+
+    public static void setCallerInfo(ProtofuseSession callerInfo) {
+        CALLER_INFO.set(callerInfo);
+    }
+
+    public static void clearCallerInfo() {
+        CALLER_INFO.remove();
+    }
+
+    public static ProtofuseSession initCallerInfo() {
+        return initCallerInfo(ProtofuseContent.DUAL_NAMESPACE);
+    }
+
+    public static ProtofuseSession initCallerInfo(String namespace) {
+        ProtofuseSession value = new ProtofuseSession();
+        value.setNamespace(namespace);
+        ProtofuseContent.CALLER_INFO.set(value);
+        return value;
+    }
 
 
 }

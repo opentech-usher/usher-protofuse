@@ -34,7 +34,7 @@ public class SqlTableSourceBinaryTreePool extends AbstractObjectPool<SqlTableSou
 
     public SqlTableSourceBinaryTreeInfo getOrCreateObject(SQLExprTableSource tableSource, List<SQLBinaryOpExpr> where) {
         SqlTableSourceBinaryTreeInfo orCreateObject = super.getOrCreateObject();
-        ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession protofuseSession = ProtofuseContent.getCallerInfo();
         SQLName name = tableSource.getName();
 
         String owner = null;

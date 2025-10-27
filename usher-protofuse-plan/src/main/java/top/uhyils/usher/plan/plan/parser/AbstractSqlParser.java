@@ -187,7 +187,7 @@ public abstract class AbstractSqlParser implements SqlParser {
                 plans.addAll(parse);
                 SqlPlan lastPlan = parse.get(parse.size() - 1);
                 long lastPlanId = lastPlan.getId();
-                ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
+                ProtofuseSession protofuseSession = ProtofuseContent.getCallerInfo();
                 return new SQLExprTableSource(new SQLPropertyExpr(protofuseSession.getNamespace(), "&" + lastPlanId), from.getAlias());
             });
             return pool.getOrCreateObject(sqlExprTableSource, where);

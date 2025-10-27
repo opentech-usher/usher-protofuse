@@ -91,19 +91,35 @@ public class TestHttpProtofuseHandler extends AbstractHttpProtofuseHandler {
         userInfo.setId(1L);
         userInfo.setUsername(username);
 
-        return null;
+        return userInfo;
     }
 
     /**
      * 验证token是否正确
      *
      * @param token
+     * @param clientIp
      *
      * @return
      */
     @Override
-    protected LoginUserDTO validateToken(String token) {
-        return null;
+    protected LoginUserDTO validateToken(String token, String clientIp) {
+
+        LoginUserDTO userInfo = new LoginUserDTO();
+        userInfo.setNickName("admin");
+        userInfo.setMail("");
+        userInfo.setPhone("");
+        userInfo.setHeadPortrait("");
+        userInfo.setRoleId(1L);
+        userInfo.setStatus(1);
+        userInfo.setToken("");
+        userInfo.setUserType("");
+        userInfo.setIp(clientIp);
+
+        userInfo.setId(1L);
+        userInfo.setUsername("admin");
+
+        return userInfo;
     }
 
     /**

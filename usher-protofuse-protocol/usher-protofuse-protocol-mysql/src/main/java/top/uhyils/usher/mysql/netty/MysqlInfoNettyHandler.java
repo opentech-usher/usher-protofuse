@@ -109,13 +109,11 @@ public class MysqlInfoNettyHandler extends ChannelInboundHandlerAdapter implemen
 
         MysqlTcpLink value = MysqlTcpLink.build(mysqlChannel.id(), inetSocketAddress);
         value.addToLocalCache();
-        ProtofuseSession userInfo = new ProtofuseSession();
-        userInfo.setNamespace(ProtofuseContent.DEFAULT_RESULT_NAME);
-        ProtofuseContent.CALLER_INFO.set(userInfo);
+        ProtofuseSession protofuseSession = ProtofuseContent.initCallerInfo();
         logger.info("[protofuse] mysql 连接! ip:{}", inetSocketAddress.toString());
         AuthResponse authResponse = AuthResponse.build();
         // 初始化链接切面
-        mysqlServiceHandler.onChannelActive(userInfo, authResponse);
+        mysqlServiceHandler.onChannelActive(protofuseSession, authResponse);
         List<byte[]> msgs = authResponse.toByte();
         value.getAndIncrementStatus();
         value.addIndex();
@@ -178,11 +176,11 @@ public class MysqlInfoNettyHandler extends ChannelInboundHandlerAdapter implemen
             MysqlCommand mysqlCommand = findCommandByStatus(mysqlTcpLink, mysqlBytes);
             List<MysqlResponse> invoke = mysqlCommand.invoke();
             // mysql协议响应前切面
-            mysqlServiceHandler.beforeChannelReadDoResponse(ctx, ProtofuseContent.CALLER_INFO.get(), invoke);
+            mysqlServiceHandler.beforeChannelReadDoResponse(ctx, ProtofuseContent.getCallerInfo(), invoke);
             sendResponse(invoke);
             mysqlTcpLink.getAndIncrementStatus();
             // mysql协议响应后切面
-            mysqlServiceHandler.afterChannelReadDoResponse(ctx, ProtofuseContent.CALLER_INFO.get(), invoke);
+            mysqlServiceHandler.afterChannelReadDoResponse(ctx, ProtofuseContent.getCallerInfo(), invoke);
 
         } catch (ProtofuseException e) {
             logger.error("", e);
@@ -220,7 +218,7 @@ public class MysqlInfoNettyHandler extends ChannelInboundHandlerAdapter implemen
     }
 
     private MysqlCommand findCommandByStatus(MysqlTcpLink mysqlTcpLink, byte[] mysqlBytes) {
-        ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession protofuseSession = ProtofuseContent.getCallerInfo();
         MysqlHandlerStatusEnum status = mysqlTcpLink.status();
         MysqlCommand mysqlCommand = null;
         switch (status) {

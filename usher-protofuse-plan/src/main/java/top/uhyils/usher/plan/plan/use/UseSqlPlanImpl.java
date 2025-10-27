@@ -19,7 +19,7 @@ public class UseSqlPlanImpl extends UsePlan {
 
     @Override
     public NodeInvokeResult invoke(Map<String, String> headers) {
-        ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession protofuseSession = ProtofuseContent.getCallerInfo();
         protofuseSession.setNamespace(namespace);
         return new NodeInvokeResult(this);
     }

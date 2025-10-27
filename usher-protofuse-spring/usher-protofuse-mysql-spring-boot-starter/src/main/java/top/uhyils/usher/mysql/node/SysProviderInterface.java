@@ -4,8 +4,8 @@ import cn.hutool.core.lang.Pair;
 import com.alibaba.fastjson2.JSONObject;
 import java.util.List;
 import java.util.Map;
-import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.FieldInfo;
+import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.SqlInvokeCommand;
 import top.uhyils.usher.common.util.StringUtil;
 import top.uhyils.usher.node.pojo.NodeModuleInfo;
@@ -23,29 +23,32 @@ public class SysProviderInterface implements CallNode {
 
 
     /**
-     * 请求信息
-     */
-    private final SqlInvokeCommand mysqlInvokeCommand;
-
-    /**
      * 节点处理
      */
     private final PlanHandler handler;
 
-    public SysProviderInterface(SqlInvokeCommand mysqlInvokeCommand, PlanHandler handler) {
-        this.mysqlInvokeCommand = mysqlInvokeCommand;
+    private String namespace;
+
+    private String module;
+
+    private String alias;
+
+    public SysProviderInterface(String namespace, String module, String alias, PlanHandler handler) {
+        this.namespace = namespace;
+        this.module = module;
+        this.alias = alias;
         this.handler = handler;
     }
 
 
     @Override
     public Pair<List<FieldInfo>, List<JSONObject>> call(Map<String, String> header, JSONObject params) {
-        if (!(StringUtil.isNotEmpty(mysqlInvokeCommand.getNamespace()) && StringUtil.isNotEmpty(mysqlInvokeCommand.getModule()))) {
+        if (!(StringUtil.isNotEmpty(namespace) && StringUtil.isNotEmpty(module))) {
             throw new RuntimeException("数据库不存在或表不存在");
         }
-        SysTableEnum parse = SysTableEnum.parse(mysqlInvokeCommand.getNamespace(), mysqlInvokeCommand.getModule());
+        SysTableEnum parse = SysTableEnum.parse(namespace, module);
         SysTable sysTable = parse.getSysTable(handler, params);
-        NodeInvokeResult result = sysTable.getResult(mysqlInvokeCommand.getAlias());
+        NodeInvokeResult result = sysTable.getResult(alias);
         return new Pair<>(result.getFieldInfos(), result.getResult());
     }
 

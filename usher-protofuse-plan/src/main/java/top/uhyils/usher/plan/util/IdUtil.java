@@ -55,16 +55,14 @@ public class IdUtil {
     private static final Long SEQUENCE_DISPLACEMENT = TIME_DISPLACEMENT - SEQUENCE_BIT;
 
     /**
-     * 分布式编码位移
-     */
-    private static final Long DISTRIBUTED_DISPLACEMENT = SEQUENCE_DISPLACEMENT - DISTRIBUTED_BIT;
-
-    /**
      * 分布式编码位数
      */
     private static final Long DISTRIBUTED_BIT = 5L;
 
-
+    /**
+     * 分布式编码位移
+     */
+    private static final Long DISTRIBUTED_DISPLACEMENT = SEQUENCE_DISPLACEMENT - DISTRIBUTED_BIT;
 
     /*时间end*/
 
@@ -74,7 +72,6 @@ public class IdUtil {
      * 时间掩码
      */
     private static final Long TIME_MASK = (1L << TIME_BIT) - 1L;
-
 
     /**
      * 序列位掩码

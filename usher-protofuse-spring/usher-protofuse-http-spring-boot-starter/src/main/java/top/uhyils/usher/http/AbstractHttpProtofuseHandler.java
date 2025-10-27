@@ -2,7 +2,6 @@ package top.uhyils.usher.http;
 
 
 import cn.hutool.core.collection.CollectionUtil;
-import cn.hutool.core.lang.Pair;
 import com.alibaba.fastjson2.JSONObject;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.ChannelHandlerContext;
@@ -15,7 +14,6 @@ import io.netty.handler.codec.http.HttpMethod;
 import io.netty.handler.codec.http.HttpResponseStatus;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -28,19 +26,17 @@ import top.uhyils.usher.common.user.LoginUserDTO;
 import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.node.handler.impl.AbstractNodeHandler;
 import top.uhyils.usher.node.pojo.NodeModuleInfo;
-import top.uhyils.usher.node.pojo.call.CallNode;
 import top.uhyils.usher.plan.exception.SqlParseException;
-import top.uhyils.usher.plan.plan.PlanFactory;
-import top.uhyils.usher.plan.plan.SqlPlan;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
-import top.uhyils.usher.plan.util.PlanUtil;
+import top.uhyils.usher.protocol.AbstractProtocolCoreHandler;
+import top.uhyils.usher.protocol.ProtocolContext;
 import top.uhyils.usher.ustream.UStream;
 
 /**
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2025年10月18日 11时13分
  */
-public abstract class AbstractHttpProtofuseHandler implements HttpProtofuseHandler {
+public abstract class AbstractHttpProtofuseHandler extends AbstractProtocolCoreHandler implements HttpProtofuseHandler {
 
     /**
      * 请求中header中的token字段
@@ -57,7 +53,9 @@ public abstract class AbstractHttpProtofuseHandler implements HttpProtofuseHandl
      */
     private static final String PASSWORD = "password";
 
+
     private Logger logger = LoggerFactory.getLogger(AbstractHttpProtofuseHandler.class.getName());
+
 
     /**
      * 默认前缀,默认前缀为 : /protofuse-invoke
@@ -93,24 +91,11 @@ public abstract class AbstractHttpProtofuseHandler implements HttpProtofuseHandl
      */
     @Override
     public FullHttpResponse handle(String namespace, String module, HttpMethod method, HttpHeaders headers, JSONObject param, ChannelHandlerContext ctx, FullHttpRequest msg) {
-        ProtofuseSession value = new ProtofuseSession();
-        value.setNamespace(namespace);
-        ProtofuseContent.CALLER_INFO.set(value);
 
         Map<String, String> headersMap = UStream.of(headers.entries()).toMap(Entry::getKey, Entry::getValue);
         NodeInvokeResult execute;
         try {
-            SqlPlan sqlPlan = PlanFactory.buildBlockQuerySelectSqlPlan(namespace, module, headersMap, param);
-            execute = PlanUtil.execute(Collections.singletonList(sqlPlan), headersMap, param, command -> {
-
-                CallNode callNode = nodeHandler().makeNode(command);
-
-                Pair<List<FieldInfo>, List<JSONObject>> call = callNode.call(command.getHeader(), command.getParams());
-                NodeInvokeResult nodeInvokeResult = new NodeInvokeResult(null);
-                nodeInvokeResult.setFieldInfos(call.getKey());
-                nodeInvokeResult.setResult(call.getValue());
-                return nodeInvokeResult;
-            });
+            execute = invoke(namespace, module, param, headersMap, new ProtocolContext(), command -> nodeHandler().makeNode(command));
         } catch (SqlParseException e) {
             logger.error("[protofuse] http协议,namespace:" + namespace + ", module:" + module + "\n", e);
             throw e;
@@ -194,11 +179,18 @@ public abstract class AbstractHttpProtofuseHandler implements HttpProtofuseHandl
     @Override
     public LoginUserDTO checkLogin(String namespace, String module, HttpMethod method, HttpHeaders headers, ChannelHandlerContext ctx, FullHttpRequest msg) {
 
+        InetSocketAddress remoteAddress = (InetSocketAddress) ctx.channel().remoteAddress();
+        String clientIp = remoteAddress.getAddress().getHostAddress();
+
         // 1. 检查headers中是否存在token,如果存在且可以正常解析,则已经登录
         String token = headers.get(TOKEN);
         if (token != null && !token.isEmpty()) {
-            LoginUserDTO loginUserDTO = validateToken(token);
-            ProtofuseContent.CALLER_INFO.get().setUserDTO(loginUserDTO);
+            LoginUserDTO loginUserDTO = validateToken(token, clientIp);
+
+            ProtofuseSession userInfo = new ProtofuseSession();
+            userInfo.setNamespace(namespace);
+            userInfo.setUserDTO(loginUserDTO);
+            ProtofuseContent.setCallerInfo(userInfo);
             return loginUserDTO;
         }
 
@@ -206,11 +198,11 @@ public abstract class AbstractHttpProtofuseHandler implements HttpProtofuseHandl
         String username = headers.get(USERNAME);
         String password = headers.get(PASSWORD);
         if (username != null && !username.isEmpty() && password != null && !password.isEmpty()) {
-            InetSocketAddress remoteAddress = (InetSocketAddress) ctx.channel().remoteAddress();
-            String clientIp = remoteAddress.getAddress().getHostAddress();
-
             LoginUserDTO loginUserDTO = authenticateUser(username, password, clientIp);
-            ProtofuseContent.CALLER_INFO.get().setUserDTO(loginUserDTO);
+            ProtofuseSession userInfo = new ProtofuseSession();
+            userInfo.setNamespace(namespace);
+            userInfo.setUserDTO(loginUserDTO);
+            ProtofuseContent.setCallerInfo(userInfo);
             return loginUserDTO;
         }
 
@@ -255,10 +247,11 @@ public abstract class AbstractHttpProtofuseHandler implements HttpProtofuseHandl
      * 验证token是否正确
      *
      * @param token
+     * @param clientIp
      *
      * @return
      */
-    protected abstract LoginUserDTO validateToken(String token);
+    protected abstract LoginUserDTO validateToken(String token, String clientIp);
 
     /**
      * 构建成功返回

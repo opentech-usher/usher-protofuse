@@ -199,7 +199,7 @@ public class ShowSqlParser implements SqlParser {
     }
 
     private List<SqlPlan> doParse(MySqlShowTableStatusStatement sql, Map<String, String> headers) {
-        ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession protofuseSession = ProtofuseContent.getCallerInfo();
         if (protofuseSession == null) {
             throw new SqlParseException("No database selected");
         }
@@ -241,7 +241,7 @@ public class ShowSqlParser implements SqlParser {
     private List<SqlPlan> doParse(SQLShowTablesStatement sql, Map<String, String> headers) {
         String simpleName = StringUtil.removeQuotes(sql.getDatabase().getSimpleName());
         if (StringUtil.isEmpty(simpleName)) {
-            ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
+            ProtofuseSession protofuseSession = ProtofuseContent.getCallerInfo();
             if (protofuseSession == null) {
                 throw new SqlParseException("No database selected");
             }

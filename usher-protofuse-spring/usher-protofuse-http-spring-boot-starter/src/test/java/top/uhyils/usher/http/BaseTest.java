@@ -12,7 +12,7 @@ import org.springframework.boot.test.context.SpringBootTest;
  * @date 文件创建日期 2021年09月05日 18时20分
  */
 
-@SpringBootTest(classes = Application.class)
+@SpringBootTest(classes = HttpProtocolTestApplication.class)
 public class BaseTest {
 
     private Long start;

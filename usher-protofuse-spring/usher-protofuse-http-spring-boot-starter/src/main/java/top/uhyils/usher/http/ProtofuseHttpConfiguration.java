@@ -4,9 +4,9 @@ package top.uhyils.usher.http;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.context.annotation.Bean;
-import top.uhyils.usher.http.impl.HttpServiceHandlerImpl;
+import top.uhyils.usher.http.impl.HttpProtocolHandlerImpl;
 import top.uhyils.usher.http.netty.HttpNettyServer;
-import top.uhyils.usher.http.netty.HttpServiceHandler;
+import top.uhyils.usher.http.netty.HttpProtocolHandler;
 
 /**
  * @author uhyils <247452312@qq.com>
@@ -20,12 +20,12 @@ public class ProtofuseHttpConfiguration {
 
 
     @Bean
-    public HttpServiceHandler httpServiceHandler(HttpProtofuseHandler httpServiceHandler) {
-        return new HttpServiceHandlerImpl(httpServiceHandler);
+    public HttpProtocolHandler httpServiceHandler(HttpProtofuseHandler httpServiceHandler) {
+        return new HttpProtocolHandlerImpl(httpServiceHandler);
     }
 
     @Bean
-    public HttpNettyServer mysqlNettyServer(HttpServiceHandler mysqlServiceHandler) throws InterruptedException {
+    public HttpNettyServer mysqlNettyServer(HttpProtocolHandler mysqlServiceHandler) throws InterruptedException {
         HttpNettyServer mysqlNettyServer = new HttpNettyServer(mysqlServiceHandler, port);
         mysqlNettyServer.init();
         return mysqlNettyServer;

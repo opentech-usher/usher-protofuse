@@ -2,16 +2,15 @@ package top.uhyils.usher.mysql;
 
 
 import cn.hutool.core.collection.CollectionUtil;
-import cn.hutool.core.lang.Pair;
-import com.alibaba.fastjson2.JSONObject;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import org.apache.commons.codec.binary.Base64;
 import top.uhyils.usher.common.content.ProtofuseContent;
-import top.uhyils.usher.common.pojo.FieldInfo;
 import top.uhyils.usher.common.pojo.ModuleDTO;
 import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
@@ -29,17 +28,17 @@ import top.uhyils.usher.mysql.pojo.response.impl.ResultSetResponse;
 import top.uhyils.usher.mysql.util.MysqlUtil;
 import top.uhyils.usher.node.handler.impl.AbstractNodeHandler;
 import top.uhyils.usher.node.pojo.NodeModuleInfo;
-import top.uhyils.usher.node.pojo.call.CallNode;
 import top.uhyils.usher.plan.PlanHandler;
 import top.uhyils.usher.plan.exception.SqlParseException;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
-import top.uhyils.usher.plan.util.PlanUtil;
+import top.uhyils.usher.protocol.AbstractProtocolCoreHandler;
+import top.uhyils.usher.protocol.ProtocolContext;
 
 /**
  * @author uhyils <247452312@qq.com>
  * @date 文件创建日期 2025年10月18日 15时42分
  */
-public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHandler {
+public abstract class AbstractMysqlProtofuseHandler extends AbstractProtocolCoreHandler implements MysqlProtofuseHandler {
 
     /**
      * mysql登录
@@ -92,15 +91,10 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
 
         NodeInvokeResult execute;
         try {
-            execute = PlanUtil.execute(sql, command -> {
+            Map<String, String> headers = new HashMap<>();
+            execute = invoke(sql, headers, new ProtocolContext(), command -> {
                 boolean isSysTable = MysqlContent.SYS_DATABASE.contains(command.getNamespace());
-                CallNode callNode = isSysTable ? new SysProviderInterface(command, planHandler()) : nodeHandler().makeNode(command);
-
-                Pair<List<FieldInfo>, List<JSONObject>> call = callNode.call(command.getHeader(), command.getParams());
-                NodeInvokeResult nodeInvokeResult = new NodeInvokeResult(null);
-                nodeInvokeResult.setFieldInfos(call.getKey());
-                nodeInvokeResult.setResult(call.getValue());
-                return nodeInvokeResult;
+                return isSysTable ? new SysProviderInterface(command.getNamespace(), command.getModule(), command.getAlias(), planHandler()) : nodeHandler().makeNode(command);
             });
         } catch (SqlParseException e) {
             logger.error("[protofuse] sql:" + sql + "\n", e);
@@ -148,7 +142,7 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
      */
     @Override
     public List<LoginUserDTO> queryLoginUser() {
-        return Collections.singletonList(ProtofuseContent.CALLER_INFO.get().getUserDTO());
+        return Collections.singletonList(ProtofuseContent.getCallerInfo().getUserDTO());
     }
 
     /**
@@ -193,9 +187,9 @@ public abstract class AbstractMysqlProtofuseHandler implements MysqlProtofuseHan
     /**
      * 登录成功回调
      *
-     * @param command     登录请求
-     * @param mysqlTcpLink          登录ip
-     * @param userContext findByUsername时userContext方法返回的值
+     * @param command      登录请求
+     * @param mysqlTcpLink 登录ip
+     * @param userContext  findByUsername时userContext方法返回的值
      *
      * @return
      */

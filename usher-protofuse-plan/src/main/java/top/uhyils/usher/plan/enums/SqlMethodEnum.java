@@ -166,7 +166,7 @@ public enum SqlMethodEnum {
         List<SqlPlan> sqlPlans = PlanUtil.showTable(null, null, fieldName);
         return PlanUtil.execute(sqlPlans, headers, new JSONObject(), handler).getResult();
     }), SCHEMA("schema", 0, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
-        ProtofuseSession value = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession value = ProtofuseContent.getCallerInfo();
 
         List<JSONObject> maps = new ArrayList<>();
         JSONObject item = new JSONObject();
@@ -174,7 +174,7 @@ public enum SqlMethodEnum {
         maps.add(item);
         return maps;
     }), USER("user", 0, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
-        ProtofuseSession value = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession value = ProtofuseContent.getCallerInfo();
         LoginUserDTO userDTO = value.getUserDTO();
 
         List<JSONObject> maps = new ArrayList<>();

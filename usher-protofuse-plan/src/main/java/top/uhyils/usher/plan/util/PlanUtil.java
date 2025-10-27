@@ -185,7 +185,7 @@ public final class PlanUtil {
         LinkedList<FieldInfo> fieldInfos = new LinkedList<>();
         List<String> fields = params.stream().flatMap(t -> t.keySet().stream()).distinct().collect(Collectors.toList());
         JSONObject firstParam = params.get(0);
-        ProtofuseSession protofuseSession = ProtofuseContent.CALLER_INFO.get();
+        ProtofuseSession protofuseSession = ProtofuseContent.getCallerInfo();
         first:
         for (int i = 0; i < fields.size(); i++) {
             String field = fields.get(i);
