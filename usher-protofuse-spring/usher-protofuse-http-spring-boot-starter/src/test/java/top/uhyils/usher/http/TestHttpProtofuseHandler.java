@@ -8,6 +8,7 @@ import io.netty.buffer.Unpooled;
 import io.netty.handler.codec.http.DefaultFullHttpResponse;
 import io.netty.handler.codec.http.FullHttpResponse;
 import io.netty.handler.codec.http.HttpHeaderNames;
+import io.netty.handler.codec.http.HttpMethod;
 import io.netty.handler.codec.http.HttpResponseStatus;
 import io.netty.handler.codec.http.HttpVersion;
 import java.nio.charset.StandardCharsets;
@@ -19,7 +20,7 @@ import java.util.Map;
 import top.uhyils.usher.common.enums.InvokeTypeEnum;
 import top.uhyils.usher.common.pojo.FieldInfo;
 import top.uhyils.usher.common.pojo.ModuleDTO;
-import top.uhyils.usher.http.AbstractHttpProtofuseHandler;
+import top.uhyils.usher.common.user.LoginUserDTO;
 import top.uhyils.usher.node.pojo.CallInfo;
 import top.uhyils.usher.node.pojo.NodeModuleInfo;
 
@@ -31,6 +32,7 @@ public class TestHttpProtofuseHandler extends AbstractHttpProtofuseHandler {
 
 
     private List<ModuleDTO> moduleDTOS;
+
 
     {
 
@@ -57,6 +59,52 @@ public class TestHttpProtofuseHandler extends AbstractHttpProtofuseHandler {
         moduleDTOS.add(e);
     }
 
+    /**
+     * 检查是否在白名单中
+     *
+     * @param namespace 请求命名空间
+     * @param module    请求模块
+     * @param method    请求方法
+     *
+     * @return
+     */
+    @Override
+    public boolean isWhitelistPath(String namespace, String module, HttpMethod method) {
+        return false;
+    }
+
+
+    @Override
+    protected LoginUserDTO authenticateUser(String username, String password, String clientIp) {
+
+        LoginUserDTO userInfo = new LoginUserDTO();
+        userInfo.setNickName(username);
+        userInfo.setMail("");
+        userInfo.setPhone("");
+        userInfo.setHeadPortrait("");
+        userInfo.setRoleId(1L);
+        userInfo.setStatus(1);
+        userInfo.setToken("");
+        userInfo.setUserType("");
+        userInfo.setIp(clientIp);
+
+        userInfo.setId(1L);
+        userInfo.setUsername(username);
+
+        return null;
+    }
+
+    /**
+     * 验证token是否正确
+     *
+     * @param token
+     *
+     * @return
+     */
+    @Override
+    protected LoginUserDTO validateToken(String token) {
+        return null;
+    }
 
     /**
      * 构建成功返回

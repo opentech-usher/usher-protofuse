@@ -13,6 +13,7 @@ import io.netty.handler.codec.http.HttpHeaderNames;
 import io.netty.handler.codec.http.HttpHeaders;
 import io.netty.handler.codec.http.HttpMethod;
 import io.netty.handler.codec.http.HttpResponseStatus;
+import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.List;
@@ -205,7 +206,10 @@ public abstract class AbstractHttpProtofuseHandler implements HttpProtofuseHandl
         String username = headers.get(USERNAME);
         String password = headers.get(PASSWORD);
         if (username != null && !username.isEmpty() && password != null && !password.isEmpty()) {
-            LoginUserDTO loginUserDTO = authenticateUser(username, password);
+            InetSocketAddress remoteAddress = (InetSocketAddress) ctx.channel().remoteAddress();
+            String clientIp = remoteAddress.getAddress().getHostAddress();
+
+            LoginUserDTO loginUserDTO = authenticateUser(username, password, clientIp);
             ProtofuseContent.CALLER_INFO.get().setUserDTO(loginUserDTO);
             return loginUserDTO;
         }
@@ -245,7 +249,7 @@ public abstract class AbstractHttpProtofuseHandler implements HttpProtofuseHandl
         return response;
     }
 
-    protected abstract LoginUserDTO authenticateUser(String username, String password);
+    protected abstract LoginUserDTO authenticateUser(String username, String password, String clientIp);
 
     /**
      * 验证token是否正确
