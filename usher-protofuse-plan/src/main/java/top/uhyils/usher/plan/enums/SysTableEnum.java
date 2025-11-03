@@ -171,7 +171,7 @@ public enum SysTableEnum {
                 }
             }
         }
-        throw new SqlParseException("未定义此系统表:" + namespace + "," + module);
+        throw new SqlParseException("未定义此系统表:{},{}", namespace, module);
     }
 
     public String getNamespace() {

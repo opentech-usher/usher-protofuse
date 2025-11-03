@@ -1,0 +1,40 @@
+name: 功能请求（Feature Request）
+description: 提出项目的新功能或优化建议
+title: "[FEATURE] 简要描述功能（如：添加导出 Excel 功能）"
+labels: ["enhancement", "to-discuss"]
+body:
+  - type: textarea
+    id: feature-background
+    attributes:
+      label: 功能背景（Background）
+      description: 说明为什么需要这个功能（解决什么问题、满足什么需求）
+    validations:
+      required: true
+
+  - type: textarea
+    id: feature-details
+    attributes:
+      label: 功能细节（Feature Details）
+      description: 描述功能的具体表现、交互逻辑（可附草图或示例）
+      placeholder: |
+        1. 在「数据列表」页添加「导出 Excel」按钮
+        2. 点击后选择导出范围：当前页 / 全部数据
+        3. 导出文件命名格式：data_20241030.xlsx
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternative-solutions
+    attributes:
+      label: 替代方案（Alternative Solutions）
+      description: 是否有其他实现思路（可选）
+
+  - type: checkboxes
+    id: pre-check
+    attributes:
+      label: 前置检查（Pre-Check）
+      options:
+        - label: 我已确认该功能与项目目标一致（参考 README 中的项目定位）
+          required: true
+        - label: 我已阅读 [CONTRIBUTING.md](链接到你的CONTRIBUTING.md) 中的功能提交规范
+          required: true

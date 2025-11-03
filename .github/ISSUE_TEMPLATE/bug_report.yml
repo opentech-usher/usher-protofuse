@@ -1,0 +1,55 @@
+name: Bug 报告（Bug Report）
+description: 提交项目中存在的问题（请先搜索是否已有同类 Issue）
+title: "[BUG] 简要描述问题（如：登录超时）"
+labels: ["bug", "to-triage"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述（Detailed Description）
+      description: 清晰说明 Bug 现象、影响范围（如：仅 Chrome 浏览器、所有用户）
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce-steps
+    attributes:
+      label: 复现步骤（Steps to Reproduce）
+      description: 按「步骤1→步骤2→结果」格式填写，确保他人可复现
+      placeholder: |
+        1. 打开页面：http://xxx.com/login
+        2. 输入账号密码后点击登录
+        3. 等待 30 秒后，页面提示「token 过期」（预期应正常登录）
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: 预期结果（Expected Behavior）
+      description: 你认为正常的表现应该是什么
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: 环境信息（Environment）
+      description: 提供运行环境，帮助定位问题
+      placeholder: |
+        - 系统：Windows 11 / macOS Ventura
+        - 浏览器：Chrome 118.0.5993.88 / Firefox 119.0
+        - 项目版本：v2.3.0（或分支名：main）
+        - 其他：使用了代理 / 自定义配置
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: pre-check
+    attributes:
+      label: 前置检查（Pre-Check）
+      options:
+        - label: 我已搜索过 Issues，确认没有重复问题
+          required: true
+        - label: 我已阅读 [CONTRIBUTING.md](链接到你的CONTRIBUTING.md) 中的 Bug 提交规范
+          required: true

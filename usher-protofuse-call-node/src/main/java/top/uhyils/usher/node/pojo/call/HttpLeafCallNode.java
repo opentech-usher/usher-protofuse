@@ -79,7 +79,7 @@ public class HttpLeafCallNode extends AbstractLeafCallNode {
         CallInfo callInfo = nodeModuleInfo.getCallInfo();
         InvokeTypeEnum type = myInvokeCommand.getType();
         if (!callInfo.getSupportSqlTypes().contains(type)) {
-            throw new CallNodeException("http根节点未设置指定调用方式:" + type.getCode());
+            throw new CallNodeException("http根节点未设置指定调用方式:{}", type.getCode());
         }
         JSONObject jsonObject = callInfo.getParams().get(type);
         this.defaultParams = (Map<String, Object>) jsonObject.getOrDefault(PARAMS_KEY, new HashMap<>());

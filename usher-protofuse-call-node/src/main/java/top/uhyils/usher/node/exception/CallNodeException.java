@@ -14,12 +14,13 @@ import top.uhyils.usher.common.exception.ProtofuseException;
 public class CallNodeException extends ProtofuseException {
 
     /**
-     * 构造一个带有指定详细消息的新运行时异常
-     * 原因未初始化，后续可以通过调用{@link #initCause}方法进行初始化
+     * 使用指定的详细信息构造一个新的异常实例。
+     * 原因未初始化，后续可通过调用 {@link #initCause} 初始化。
      *
-     * @param message 详细消息，该消息会被保存起来，后续可以通过{@link #getMessage()}方法获取
+     * @param message 异常的详细信息。该信息将被保存，并可通过 {@link #getMessage()} 方法获取。
+     * @param args    消息中的占位符参数，使用 SLF4J 的 {@link MessageFormatter} 进行格式化处理。
      */
-    public CallNodeException(String message) {
-        super(message);
+    public CallNodeException(String message, String... args) {
+        super(message, args);
     }
 }

@@ -45,6 +45,10 @@
         </dependency>
 
         <dependency>
+            <groupId>top.uhyils.usher</groupId>
+            <artifactId>usher-common-framework-base</artifactId>
+        </dependency>
+        <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
         </dependency>

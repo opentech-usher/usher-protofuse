@@ -71,7 +71,7 @@ public abstract class AbstractSqlParser implements SqlParser {
             SQLSelect subQuery = sqlInSubQueryExpr.getSubQuery();
             List<SqlPlan> sqlPlans = reExecute(subQuery.toString(), headers, (Consumer<List<SqlPlan>>) plans::addAll);
             if (sqlPlans == null || sqlPlans.isEmpty()) {
-                throw new SqlParseException("解析plan为空:" + subQuery);
+                throw new SqlParseException("解析plan为空:{}", subQuery.toString());
             }
             plans.addAll(sqlPlans);
             SqlPlan sqlPlan = sqlPlans.get(0);
@@ -93,7 +93,7 @@ public abstract class AbstractSqlParser implements SqlParser {
 
         }
 
-        throw new SqlParseException("sql_where解析错误,没有找到解析类型:" + where);
+        throw new SqlParseException("sql_where解析错误,没有找到解析类型:{}", where.toString());
     }
 
     /**
@@ -145,7 +145,7 @@ public abstract class AbstractSqlParser implements SqlParser {
                 return parse;
             }
         }
-        throw new SqlParseException("错误,未找到对应的解析类,语句为:" + fromSql);
+        throw new SqlParseException("错误,未找到对应的解析类,语句为:{}", fromSql);
     }
 
     /**
