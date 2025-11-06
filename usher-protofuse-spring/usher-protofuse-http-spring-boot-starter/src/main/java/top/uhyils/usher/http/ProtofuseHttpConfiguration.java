@@ -15,7 +15,7 @@ import top.uhyils.usher.http.netty.HttpProtocolHandler;
 @AutoConfigureAfter(HttpProtofuseHandler.class)
 public class ProtofuseHttpConfiguration {
 
-    @Value("${usher.protofuse.http-port:3307}")
+    @Value("${usher.protofuse.http-port:7950}")
     private Integer port;
 
 

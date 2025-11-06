@@ -347,7 +347,6 @@
         <module>usher-protofuse-spring</module>
         <module>usher-protofuse-spring/usher-protofuse-http-spring-boot-starter</module>
         <module>usher-protofuse-plugins</module>
-        <module>usher-protofuse-doc</module>
     </modules>
     <profiles>
         <!--增加一个配置，解决 JDK1.8 环境下发布出现的问题-->
