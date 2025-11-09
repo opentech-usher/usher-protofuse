@@ -136,12 +136,16 @@ graph TD
 
 - `Plan` 模块接收标准化SQL语句
 - 进行SQL语法解析和语义分析
-- 生成 `ExecutionPlan` 执行计划，确定执行路径和需要调用的 [CallNode](file://D:\share\usher-protofuse\usher-protofuse-call-node\src\main\java\top\uhyils\usher\node\pojo\call\CallNode.java#L17-L51)
+- 生成 `ExecutionPlan`
+  执行计划，确定执行路径和需要调用的 [CallNode.java](../usher-protofuse-call-node/src/main/java/top/uhyils/usher/node/pojo/call/CallNode.java)
 
 #### 4. 业务逻辑执行
 
-- 根据执行计划调用相应的 [CallNode](file://D:\share\usher-protofuse\usher-protofuse-call-node\src\main\java\top\uhyils\usher\node\pojo\call\CallNode.java#L17-L51) 实现
-- [CallNode](file://D:\share\usher-protofuse\usher-protofuse-call-node\src\main\java\top\uhyils\usher\node\pojo\call\CallNode.java#L17-L51) 处理具体业务逻辑，访问数据存储
+-
+根据执行计划调用相应的 [CallNode.java](../usher-protofuse-call-node/src/main/java/top/uhyils/usher/node/pojo/call/CallNode.java)
+实现
+- [CallNode.java](../usher-protofuse-call-node/src/main/java/top/uhyils/usher/node/pojo/call/CallNode.java)
+  处理具体业务逻辑，访问数据存储
 - 执行结果按执行计划要求进行处理和组装
 
 #### 5. 响应返回
