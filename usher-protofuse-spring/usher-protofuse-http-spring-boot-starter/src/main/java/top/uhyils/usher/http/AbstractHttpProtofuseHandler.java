@@ -24,6 +24,7 @@ import top.uhyils.usher.common.exception.ProtofuseException;
 import top.uhyils.usher.common.pojo.FieldInfo;
 import top.uhyils.usher.common.user.LoginUserDTO;
 import top.uhyils.usher.common.user.ProtofuseSession;
+import top.uhyils.usher.context.TraceContext;
 import top.uhyils.usher.node.handler.impl.AbstractNodeHandler;
 import top.uhyils.usher.node.pojo.NodeModuleInfo;
 import top.uhyils.usher.plan.exception.SqlParseException;
@@ -31,6 +32,7 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
 import top.uhyils.usher.protocol.AbstractProtocolCoreHandler;
 import top.uhyils.usher.protocol.ProtocolContext;
 import top.uhyils.usher.ustream.UStream;
+import top.uhyils.usher.util.StringUtil;
 
 /**
  * @author uhyils <247452312@qq.com>
@@ -94,8 +96,17 @@ public abstract class AbstractHttpProtofuseHandler extends AbstractProtocolCoreH
 
         Map<String, String> headersMap = UStream.of(headers.entries()).toMap(Entry::getKey, Entry::getValue);
         NodeInvokeResult execute;
+
+        String traceId = headersMap.get(TraceContext.HTTP_HEADER_TRACE_ID);
+        String rpcIdStr = headersMap.get(TraceContext.HTTP_HEADER_RPC);
+        List<String> lastRpcIds = null;
+        if (StringUtil.isNotEmpty(rpcIdStr)) {
+            String[] split = rpcIdStr.split("\\.");
+            lastRpcIds = CollectionUtil.toList(split);
+        }
+
         try {
-            execute = invoke(namespace, module, param, headersMap, new ProtocolContext(), command -> nodeHandler().makeNode(command));
+            execute = invoke(namespace, module, param, headersMap, new ProtocolContext(), command -> nodeHandler().makeNode(command), traceId, lastRpcIds);
         } catch (SqlParseException e) {
             logger.error("[protofuse] http协议,namespace:" + namespace + ", module:" + module + "\n", e);
             throw e;

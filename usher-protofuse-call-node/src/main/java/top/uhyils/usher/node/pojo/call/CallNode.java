@@ -5,8 +5,8 @@ import com.alibaba.fastjson2.JSONObject;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.FieldInfo;
+import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.node.pojo.NodeModuleInfo;
 
 /**
@@ -24,15 +24,15 @@ public interface CallNode {
      * @param header 请求头,按需使用
      * @param params 请求体
      */
-    Pair<List<FieldInfo>, List<JSONObject>> call(Map<String, String> header, JSONObject params);
+    Pair<List<FieldInfo>, List<JSONObject>> call(Map<String, String> header, JSONObject params, String traceId, List<String> rpcIds);
 
     /**
      * 节点执行
      *
      * @param params 请求体
      */
-    default Pair<List<FieldInfo>, List<JSONObject>> call(JSONObject params) {
-        return call(new HashMap<>(16), params);
+    default Pair<List<FieldInfo>, List<JSONObject>> call(JSONObject params, String traceId, List<String> rpcIds) {
+        return call(new HashMap<>(16), params, traceId, rpcIds);
     }
 
 

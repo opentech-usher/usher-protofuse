@@ -26,7 +26,7 @@ public interface ProtocolCoreHandler {
      *
      * @return
      */
-    NodeInvokeResult invoke(String sql, Map<String, String> headers, ProtocolContext context, Function<SqlInvokeCommand, CallNode> handler);
+    NodeInvokeResult invoke(String sql, Map<String, String> headers, ProtocolContext context, Function<SqlInvokeCommand, CallNode> handler, String traceId, List<String> rpcId);
 
     /**
      * 调用核心 执行对应模块
@@ -38,7 +38,7 @@ public interface ProtocolCoreHandler {
      *
      * @return
      */
-    NodeInvokeResult invoke(String namespace, String module, Map<String, Object> params, Map<String, String> headers, ProtocolContext context, Function<SqlInvokeCommand, CallNode> handler);
+    NodeInvokeResult invoke(String namespace, String module, Map<String, Object> params, Map<String, String> headers, ProtocolContext context, Function<SqlInvokeCommand, CallNode> handler, String traceId, List<String> rpcId);
 
 
     /**
@@ -49,7 +49,7 @@ public interface ProtocolCoreHandler {
      *
      * @return
      */
-    NodeInvokeResult invoke(List<SqlPlan> sqlPlans, Map<String, String> headers, ProtocolContext context, Function<SqlInvokeCommand, CallNode> handler);
+    NodeInvokeResult invoke(List<SqlPlan> sqlPlans, Map<String, String> headers, ProtocolContext context, Function<SqlInvokeCommand, CallNode> handler, String traceId, List<String> rpcId);
 
 
 }

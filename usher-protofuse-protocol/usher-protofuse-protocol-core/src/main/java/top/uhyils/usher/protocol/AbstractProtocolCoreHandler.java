@@ -10,6 +10,8 @@ import java.util.Map;
 import java.util.function.Function;
 import top.uhyils.usher.common.pojo.FieldInfo;
 import top.uhyils.usher.common.pojo.SqlInvokeCommand;
+import top.uhyils.usher.node.SqlCallCallNode;
+import top.uhyils.usher.node.pojo.NodeFactory;
 import top.uhyils.usher.node.pojo.call.CallNode;
 import top.uhyils.usher.plan.plan.PlanFactory;
 import top.uhyils.usher.plan.plan.SqlPlan;
@@ -24,6 +26,10 @@ import top.uhyils.usher.plan.util.PlanUtil;
  */
 public abstract class AbstractProtocolCoreHandler implements ProtocolCoreHandler {
 
+    static {
+        NodeFactory.addSupportType("call_node", SqlCallCallNode::new);
+    }
+
     /**
      * 调用核心 执行sql
      *
@@ -34,12 +40,12 @@ public abstract class AbstractProtocolCoreHandler implements ProtocolCoreHandler
      * @return
      */
     @Override
-    public NodeInvokeResult invoke(String sql, Map<String, String> headers, ProtocolContext context, Function<SqlInvokeCommand, CallNode> handler) {
+    public NodeInvokeResult invoke(String sql, Map<String, String> headers, ProtocolContext context, Function<SqlInvokeCommand, CallNode> handler, String traceId, List<String> rpcId) {
         List<SqlPlan> sqlPlans = PlanUtil.analysisSqlToPlan(sql);
         if (CollectionUtil.isEmpty(sqlPlans)) {
             return new NodeInvokeResult(null);
         }
-        return invoke(sqlPlans, headers, context, handler);
+        return invoke(sqlPlans, headers, context, handler, traceId, rpcId);
     }
 
     /**
@@ -55,9 +61,9 @@ public abstract class AbstractProtocolCoreHandler implements ProtocolCoreHandler
      * @return
      */
     @Override
-    public NodeInvokeResult invoke(String namespace, String module, Map<String, Object> params, Map<String, String> headers, ProtocolContext context, Function<SqlInvokeCommand, CallNode> handler) {
+    public NodeInvokeResult invoke(String namespace, String module, Map<String, Object> params, Map<String, String> headers, ProtocolContext context, Function<SqlInvokeCommand, CallNode> handler, String traceId, List<String> rpcId) {
         SqlPlan sqlPlan = PlanFactory.buildBlockQuerySelectSqlPlan(namespace, module, headers, params);
-        return invoke(Collections.singletonList(sqlPlan), headers, context, handler);
+        return invoke(Collections.singletonList(sqlPlan), headers, context, handler, traceId, rpcId);
     }
 
     /**
@@ -71,11 +77,11 @@ public abstract class AbstractProtocolCoreHandler implements ProtocolCoreHandler
      * @return
      */
     @Override
-    public NodeInvokeResult invoke(List<SqlPlan> sqlPlans, Map<String, String> headers, ProtocolContext context, Function<SqlInvokeCommand, CallNode> handler) {
+    public NodeInvokeResult invoke(List<SqlPlan> sqlPlans, Map<String, String> headers, ProtocolContext context, Function<SqlInvokeCommand, CallNode> handler, String traceId, List<String> rpcId) {
 
         return PlanUtil.execute(sqlPlans, headers, new JSONObject(), command -> {
             CallNode callNode = handler.apply(command);
-            Pair<List<FieldInfo>, List<JSONObject>> call = callNode.call(command.getHeader(), command.getParams());
+            Pair<List<FieldInfo>, List<JSONObject>> call = callNode.call(command.getHeader(), command.getParams(), traceId, rpcId);
             NodeInvokeResult nodeInvokeResult = new NodeInvokeResult(null);
             nodeInvokeResult.setFieldInfos(call.getKey());
             nodeInvokeResult.setResult(call.getValue());

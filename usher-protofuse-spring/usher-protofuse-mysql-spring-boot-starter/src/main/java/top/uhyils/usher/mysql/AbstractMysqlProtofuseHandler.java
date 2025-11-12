@@ -31,6 +31,8 @@ import top.uhyils.usher.node.pojo.NodeModuleInfo;
 import top.uhyils.usher.plan.PlanHandler;
 import top.uhyils.usher.plan.exception.SqlParseException;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
+import top.uhyils.usher.plan.pojo.SqlComment;
+import top.uhyils.usher.plan.util.SqlStringUtil;
 import top.uhyils.usher.protocol.AbstractProtocolCoreHandler;
 import top.uhyils.usher.protocol.ProtocolContext;
 
@@ -89,13 +91,14 @@ public abstract class AbstractMysqlProtofuseHandler extends AbstractProtocolCore
     public List<MysqlResponse> execute(String sql) {
         List<MysqlResponse> result = new ArrayList<>();
 
+        SqlComment comment = SqlStringUtil.extractHeaderComment(sql);
         NodeInvokeResult execute;
         try {
             Map<String, String> headers = new HashMap<>();
             execute = invoke(sql, headers, new ProtocolContext(), command -> {
                 boolean isSysTable = MysqlContent.SYS_DATABASE.contains(command.getNamespace());
                 return isSysTable ? new SysProviderInterface(command.getNamespace(), command.getModule(), command.getAlias(), planHandler()) : nodeHandler().makeNode(command);
-            });
+            }, comment.getTrace(), comment.getRpcIds());
         } catch (SqlParseException e) {
             logger.error("[protofuse] sql:" + sql + "\n", e);
             throw e;

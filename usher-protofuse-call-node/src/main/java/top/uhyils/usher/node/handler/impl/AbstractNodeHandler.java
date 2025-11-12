@@ -15,8 +15,7 @@ public abstract class AbstractNodeHandler implements NodeHandler {
 
     @Override
     public CallNode makeNode(SqlInvokeCommand build) {
-        NodeModuleInfo nodeModuleInfo = findInfo(build);
-        return NodeFactory.makeNode(build, nodeModuleInfo);
+        return NodeFactory.makeNode(build, this);
     }
 
     @Override

@@ -43,6 +43,10 @@
             <groupId>top.uhyils.usher</groupId>
             <artifactId>usher-common-ustream</artifactId>
         </dependency>
+        <dependency>
+            <groupId>top.uhyils.usher</groupId>
+            <artifactId>usher-common-util-trace-executor</artifactId>
+        </dependency>
 
         <dependency>
             <groupId>top.uhyils.usher</groupId>

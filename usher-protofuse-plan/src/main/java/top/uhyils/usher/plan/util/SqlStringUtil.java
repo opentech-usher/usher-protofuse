@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import top.uhyils.usher.annotation.Nullable;
+import top.uhyils.usher.plan.pojo.SqlComment;
 
 /**
  * @author uhyils <247452312@qq.com>
@@ -16,6 +20,9 @@ public final class SqlStringUtil {
     public static final String DEFAULT_PLACEHOLDER_SUFFIX = "}";
 
     public static final String DEFAULT_VALUE_SEPARATOR = ":";
+
+    // 使用命名捕获组
+    private static final Pattern HEADER_COMMENT_PATTERN = Pattern.compile("^\\s*/\\*(?<content>[\\s\\S]*?)\\*/");
 
     /**
      * sql引用
@@ -31,6 +38,28 @@ public final class SqlStringUtil {
      * 双引号
      */
     private static final String PREFIX_DUBBO_QUOTATION_MARK = "\"";
+
+    /**
+     * 提取SQL语句开头的注释
+     *
+     * @param sql SQL语句
+     *
+     * @return 开头的注释内容，如果没有则返回空字符串
+     */
+    @Nullable
+    public static SqlComment extractHeaderComment(String sql) {
+        if (sql == null || sql.isEmpty()) {
+            return null;
+        }
+
+        Matcher matcher = HEADER_COMMENT_PATTERN.matcher(sql);
+        if (matcher.find()) {
+            String trim = matcher.group("content").trim();
+            return SqlComment.tryParse(trim);
+        }
+
+        return null;
+    }
 
     /**
      * 匹配like

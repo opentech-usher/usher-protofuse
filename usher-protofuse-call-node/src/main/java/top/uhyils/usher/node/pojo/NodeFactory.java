@@ -6,6 +6,7 @@ import java.util.function.BiFunction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import top.uhyils.usher.common.pojo.SqlInvokeCommand;
+import top.uhyils.usher.node.handler.impl.AbstractNodeHandler;
 import top.uhyils.usher.node.pojo.call.CallNode;
 import top.uhyils.usher.node.pojo.call.HttpLeafCallNode;
 
@@ -23,36 +24,26 @@ public class NodeFactory {
      * Key: 节点类型字符串(如"HTTP")
      * Value: 节点构建函数，接收SqlInvokeCommand和NodeModuleInfo参数，返回CallNode实例
      */
-    private static Map<String, BiFunction<SqlInvokeCommand, NodeModuleInfo, CallNode>> NODE_BUILD_MAP = new HashMap<>();
+    private static Map<String, BiFunction<SqlInvokeCommand, AbstractNodeHandler, CallNode>> NODE_BUILD_MAP = new HashMap<>();
 
     static {
-        NODE_BUILD_MAP.put("HTTP", HttpLeafCallNode::new);
+        addSupportType("HTTP", HttpLeafCallNode::new);
     }
 
     /**
      * 根据提前设置好的方式进行一个构的建
      *
      * @param invokeCommand
-     * @param nodeModuleInfo
+     * @param nodeHandler
      *
      * @return
      */
-    public static CallNode makeNode(SqlInvokeCommand invokeCommand, NodeModuleInfo nodeModuleInfo) {
+    public static CallNode makeNode(SqlInvokeCommand invokeCommand, AbstractNodeHandler nodeHandler) {
+        NodeModuleInfo nodeModuleInfo = nodeHandler.findInfo(invokeCommand);
         if (!NODE_BUILD_MAP.containsKey(nodeModuleInfo.getType())) {
             throw new RuntimeException("不支持的节点类型:" + nodeModuleInfo.getType());
         }
-        return NODE_BUILD_MAP.get(nodeModuleInfo.getType()).apply(invokeCommand, nodeModuleInfo);
-    }
-
-    /**
-     * 根据提前设置好的方式进行一个构的建
-     *
-     * @param nodeModuleInfo
-     *
-     * @return
-     */
-    public static CallNode makeNode(NodeModuleInfo nodeModuleInfo) {
-        return makeNode(null, nodeModuleInfo);
+        return NODE_BUILD_MAP.get(nodeModuleInfo.getType()).apply(invokeCommand, nodeHandler);
     }
 
     /**
@@ -61,7 +52,7 @@ public class NodeFactory {
      * @param type  支持根类型
      * @param build 构建方式
      */
-    public static void addSupportType(String type, BiFunction<SqlInvokeCommand, NodeModuleInfo, CallNode> build) {
+    public static void addSupportType(String type, BiFunction<SqlInvokeCommand, AbstractNodeHandler, CallNode> build) {
         if (NODE_BUILD_MAP.containsKey(type)) {
             logger.warn("类型:{} 节点已支持,正在覆盖节点构建方式!", type);
         }

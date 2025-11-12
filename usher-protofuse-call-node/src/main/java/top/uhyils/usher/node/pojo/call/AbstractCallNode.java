@@ -4,6 +4,7 @@ package top.uhyils.usher.node.pojo.call;
 import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.SqlInvokeCommand;
+import top.uhyils.usher.node.handler.impl.AbstractNodeHandler;
 import top.uhyils.usher.node.pojo.NodeModuleInfo;
 
 /**
@@ -14,11 +15,14 @@ public abstract class AbstractCallNode implements CallNode {
 
     protected NodeModuleInfo nodeModuleInfo;
 
+    protected AbstractNodeHandler nodeHandler;
+
     protected SqlInvokeCommand myInvokeCommand;
 
-    public AbstractCallNode(SqlInvokeCommand myInvokeCommand, NodeModuleInfo nodeModuleInfo) {
-        this.nodeModuleInfo = nodeModuleInfo;
+    public AbstractCallNode(SqlInvokeCommand myInvokeCommand, AbstractNodeHandler nodeHandler) {
+        this.nodeHandler = nodeHandler;
         this.myInvokeCommand = myInvokeCommand;
+        this.nodeModuleInfo = nodeHandler.findInfo(myInvokeCommand);
     }
 
     /**

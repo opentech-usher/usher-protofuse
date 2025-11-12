@@ -10,6 +10,7 @@ import top.uhyils.usher.common.pojo.FieldInfo;
 import top.uhyils.usher.common.pojo.SqlInvokeCommand;
 import top.uhyils.usher.common.util.FieldUtil;
 import top.uhyils.usher.common.util.StringUtil;
+import top.uhyils.usher.node.handler.impl.AbstractNodeHandler;
 import top.uhyils.usher.node.pojo.NodeModuleInfo;
 
 /**
@@ -21,7 +22,7 @@ import top.uhyils.usher.node.pojo.NodeModuleInfo;
 public abstract class AbstractLeafCallNode extends AbstractCallNode {
 
 
-    public AbstractLeafCallNode(SqlInvokeCommand myInvokeCommand, NodeModuleInfo nodeModuleInfo) {
+    public AbstractLeafCallNode(SqlInvokeCommand myInvokeCommand, AbstractNodeHandler nodeModuleInfo) {
         super(myInvokeCommand, nodeModuleInfo);
     }
 

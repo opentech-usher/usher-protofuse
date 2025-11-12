@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 import top.uhyils.usher.common.pojo.FieldInfo;
 import top.uhyils.usher.common.pojo.NamespaceInfo;
-import top.uhyils.usher.common.pojo.SqlInvokeCommand;
 import top.uhyils.usher.common.util.StringUtil;
 import top.uhyils.usher.node.pojo.NodeModuleInfo;
 import top.uhyils.usher.node.pojo.call.CallNode;
@@ -42,7 +41,7 @@ public class SysProviderInterface implements CallNode {
 
 
     @Override
-    public Pair<List<FieldInfo>, List<JSONObject>> call(Map<String, String> header, JSONObject params) {
+    public Pair<List<FieldInfo>, List<JSONObject>> call(Map<String, String> header, JSONObject params, String traceId, List<String> rpcIds) {
         if (!(StringUtil.isNotEmpty(namespace) && StringUtil.isNotEmpty(module))) {
             throw new RuntimeException("数据库不存在或表不存在");
         }

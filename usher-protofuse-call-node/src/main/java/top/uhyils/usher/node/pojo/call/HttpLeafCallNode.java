@@ -12,6 +12,8 @@ import top.uhyils.usher.common.pojo.FieldInfo;
 import top.uhyils.usher.common.pojo.SqlInvokeCommand;
 import top.uhyils.usher.common.util.StringUtil;
 import top.uhyils.usher.node.exception.CallNodeException;
+import top.uhyils.usher.node.handler.NodeHandler;
+import top.uhyils.usher.node.handler.impl.AbstractNodeHandler;
 import top.uhyils.usher.node.pojo.CallInfo;
 import top.uhyils.usher.node.pojo.NodeModuleInfo;
 import top.uhyils.usher.node.util.HttpUtil;
@@ -38,13 +40,13 @@ public class HttpLeafCallNode extends AbstractLeafCallNode {
 
     private Method method;
 
-    public HttpLeafCallNode(SqlInvokeCommand myInvokeCommand, NodeModuleInfo nodeModuleInfo) {
-        super(myInvokeCommand, nodeModuleInfo);
-        init(myInvokeCommand, nodeModuleInfo);
+    public HttpLeafCallNode(SqlInvokeCommand myInvokeCommand, AbstractNodeHandler nodeHandler) {
+        super(myInvokeCommand, nodeHandler);
+        init(myInvokeCommand);
     }
 
     @Override
-    public Pair<List<FieldInfo>, List<JSONObject>> call(Map<String, String> header, JSONObject params) {
+    public Pair<List<FieldInfo>, List<JSONObject>> call(Map<String, String> header, JSONObject params, String traceId, List<String> rpcIds) {
 
         // header来源有三处 1. 默认 2. 请求的header 3. 传入的header
         Map<String, String> sendHeaders = new HashMap<>(defaultHeaders);
@@ -75,7 +77,7 @@ public class HttpLeafCallNode extends AbstractLeafCallNode {
     /**
      * 初始化构建当前类,主要是获取url和method
      */
-    private void init(SqlInvokeCommand myInvokeCommand, NodeModuleInfo nodeModuleInfo) {
+    private void init(SqlInvokeCommand myInvokeCommand) {
         CallInfo callInfo = nodeModuleInfo.getCallInfo();
         InvokeTypeEnum type = myInvokeCommand.getType();
         if (!callInfo.getSupportSqlTypes().contains(type)) {
