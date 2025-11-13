@@ -215,11 +215,12 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
      *
      * @param database
      * @param table
+     * @param typeEnum
      *
      * @return
      */
     @Override
-    protected NodeModuleInfo findByNamespaceAndModule(String database, String table) {
+    protected NodeModuleInfo findInfo(String database, String table, InvokeTypeEnum typeEnum) {
         NodeModuleInfo tableInfo = new NodeModuleInfo();
         tableInfo.setNodeId(1L);
         tableInfo.setNamespace(database);

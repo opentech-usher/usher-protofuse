@@ -10,6 +10,7 @@ import top.uhyils.usher.common.pojo.SqlInvokeCommand;
 import top.uhyils.usher.node.handler.impl.AbstractNodeHandler;
 import top.uhyils.usher.node.pojo.CallInfo;
 import top.uhyils.usher.node.pojo.NodeFactory;
+import top.uhyils.usher.node.pojo.NodeModuleInfo;
 import top.uhyils.usher.node.pojo.call.AbstractCallNode;
 import top.uhyils.usher.node.pojo.call.CallNode;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
@@ -31,8 +32,8 @@ public class SqlCallCallNode extends AbstractCallNode {
 
     private final String sql;
 
-    public SqlCallCallNode(SqlInvokeCommand myInvokeCommand, AbstractNodeHandler nodeHandler) {
-        super(myInvokeCommand, nodeHandler);
+    public SqlCallCallNode(SqlInvokeCommand myInvokeCommand, NodeModuleInfo nodeModuleInfo, AbstractNodeHandler nodeHandler) {
+        super(myInvokeCommand, nodeModuleInfo, nodeHandler);
         CallInfo callInfo = nodeModuleInfo.getCallInfo();
         if (!callInfo.getSupportSqlTypes().contains(myInvokeCommand.getType())) {
             throw new ProtofuseException("库:" + nodeModuleInfo.getNamespace() + ",表:" + nodeModuleInfo.getModule() + ", 不支持" + myInvokeCommand.getType() + "模式");
@@ -43,7 +44,7 @@ public class SqlCallCallNode extends AbstractCallNode {
     }
 
     @Override
-    public Pair<List<FieldInfo>, List<JSONObject>> call(Map<String, String> header, JSONObject params, String traceId, List<String> rpcIds) {
+    public Pair<List<FieldInfo>, List<JSONObject>> call(Map<String, String> header, JSONObject params, Long traceId, List<Integer> rpcIds) {
         NodeInvokeResult execute = PlanUtil.execute(sql, header, params, command -> {
             CallNode callNode = NodeFactory.makeNode(command, nodeHandler);
             Pair<List<FieldInfo>, List<JSONObject>> call = callNode.call(command.getHeader(), command.getParams(), traceId, rpcIds);

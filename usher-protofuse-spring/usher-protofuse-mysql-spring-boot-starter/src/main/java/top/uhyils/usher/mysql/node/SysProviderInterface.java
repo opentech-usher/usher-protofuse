@@ -41,7 +41,7 @@ public class SysProviderInterface implements CallNode {
 
 
     @Override
-    public Pair<List<FieldInfo>, List<JSONObject>> call(Map<String, String> header, JSONObject params, String traceId, List<String> rpcIds) {
+    public Pair<List<FieldInfo>, List<JSONObject>> call(Map<String, String> header, JSONObject params, Long traceId, List<Integer> rpcIds) {
         if (!(StringUtil.isNotEmpty(namespace) && StringUtil.isNotEmpty(module))) {
             throw new RuntimeException("数据库不存在或表不存在");
         }

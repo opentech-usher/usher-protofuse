@@ -164,11 +164,12 @@ public class TestHttpProtofuseHandler extends AbstractHttpProtofuseHandler {
      *
      * @param namespace
      * @param module
+     * @param typeEnum
      *
      * @return
      */
     @Override
-    protected NodeModuleInfo findByNamespaceAndModule(String namespace, String module) {
+    protected NodeModuleInfo findInfo(String namespace, String module, InvokeTypeEnum typeEnum) {
         NodeModuleInfo tableInfo = new NodeModuleInfo();
         tableInfo.setNodeId(1L);
         tableInfo.setNamespace(namespace);

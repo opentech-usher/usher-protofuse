@@ -10,6 +10,7 @@ import com.alibaba.druid.sql.ast.expr.SQLCharExpr;
 import com.alibaba.druid.sql.ast.expr.SQLIdentifierExpr;
 import com.alibaba.druid.sql.ast.expr.SQLMethodInvokeExpr;
 import com.alibaba.druid.sql.ast.expr.SQLNullExpr;
+import com.alibaba.druid.sql.ast.expr.SQLNumericLiteralExpr;
 import com.alibaba.druid.sql.ast.expr.SQLPropertyExpr;
 import com.alibaba.druid.sql.ast.expr.SQLQueryExpr;
 import com.alibaba.druid.sql.ast.expr.SQLVariantRefExpr;
@@ -29,7 +30,6 @@ import top.uhyils.usher.plan.exception.SqlParseException;
 import top.uhyils.usher.plan.plan.BinarySqlPlanImpl;
 import top.uhyils.usher.plan.plan.PlanFactory;
 import top.uhyils.usher.plan.plan.SqlPlan;
-import top.uhyils.usher.plan.plan.query.BlockQuerySelectSqlPlan;
 import top.uhyils.usher.plan.plan.query.MethodInvokePlan;
 import top.uhyils.usher.plan.plan.query.impl.ResultMappingPlanImpl;
 import top.uhyils.usher.plan.pojo.SqlTableSourceBinaryTreeInfo;
@@ -87,7 +87,7 @@ public class BlockQuerySelectSqlParser extends AbstractSelectSqlParser {
         if (expr1 != null) {
             return expr1;
         }
-        throw new SqlParseException("查询报错,暂不支持类型:" + expr.getClass().getName() + ",内容为:" + selectItem);
+        throw new SqlParseException("查询报错,暂不支持查询参数类型:" + expr.getClass().getName() + ",内容为:" + selectItem);
     }
 
 
@@ -137,7 +137,7 @@ public class BlockQuerySelectSqlParser extends AbstractSelectSqlParser {
         /**
          * 这里修改需要对应{@link ResultMappingPlanImpl#makeOther()}中字段映射的逻辑
          */
-        if (expr instanceof SQLCharExpr || expr instanceof SQLNullExpr || expr instanceof SQLBooleanExpr) {
+        if (expr instanceof SQLCharExpr || expr instanceof SQLNullExpr || expr instanceof SQLBooleanExpr || expr instanceof SQLNumericLiteralExpr) {
             return new UsherSQLSelectItem(expr, selectItem.getAlias(), selectItem);
         }
         if (expr instanceof SQLCastExpr) {

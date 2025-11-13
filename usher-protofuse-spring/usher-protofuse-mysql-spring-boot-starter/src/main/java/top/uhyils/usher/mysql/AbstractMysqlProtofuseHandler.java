@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.apache.commons.codec.binary.Base64;
 import top.uhyils.usher.common.content.ProtofuseContent;
+import top.uhyils.usher.common.enums.InvokeTypeEnum;
 import top.uhyils.usher.common.pojo.ModuleDTO;
 import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
@@ -92,13 +93,16 @@ public abstract class AbstractMysqlProtofuseHandler extends AbstractProtocolCore
         List<MysqlResponse> result = new ArrayList<>();
 
         SqlComment comment = SqlStringUtil.extractHeaderComment(sql);
+
         NodeInvokeResult execute;
         try {
             Map<String, String> headers = new HashMap<>();
+            Long trace = comment != null ? comment.getTrace() : null;
+            List<Integer> rpcIds = comment != null ? comment.getRpcIds() : null;
             execute = invoke(sql, headers, new ProtocolContext(), command -> {
                 boolean isSysTable = MysqlContent.SYS_DATABASE.contains(command.getNamespace());
                 return isSysTable ? new SysProviderInterface(command.getNamespace(), command.getModule(), command.getAlias(), planHandler()) : nodeHandler().makeNode(command);
-            }, comment.getTrace(), comment.getRpcIds());
+            }, trace, rpcIds);
         } catch (SqlParseException e) {
             logger.error("[protofuse] sql:" + sql + "\n", e);
             throw e;
@@ -162,7 +166,7 @@ public abstract class AbstractMysqlProtofuseHandler extends AbstractProtocolCore
         return new AbstractNodeHandler() {
 
             /**
-             * 根据数据库和表名获取节点构建信息
+             * 根据命名空间和模块和调用类型获取节点构建信息
              *
              * @param namespace
              * @param module
@@ -170,9 +174,10 @@ public abstract class AbstractMysqlProtofuseHandler extends AbstractProtocolCore
              * @return
              */
             @Override
-            protected NodeModuleInfo findByNamespaceAndModule(String namespace, String module) {
-                return AbstractMysqlProtofuseHandler.this.findByNamespaceAndModule(namespace, module);
+            public NodeModuleInfo findInfo(String namespace, String module, InvokeTypeEnum typeEnum) {
+                return AbstractMysqlProtofuseHandler.this.findInfo(namespace, module, typeEnum);
             }
+
         };
     }
 
@@ -181,10 +186,11 @@ public abstract class AbstractMysqlProtofuseHandler extends AbstractProtocolCore
      *
      * @param database
      * @param table
+     * @param typeEnum
      *
      * @return
      */
-    protected abstract NodeModuleInfo findByNamespaceAndModule(String database, String table);
+    protected abstract NodeModuleInfo findInfo(String database, String table, InvokeTypeEnum typeEnum);
 
 
     /**

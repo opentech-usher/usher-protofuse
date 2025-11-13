@@ -20,6 +20,7 @@ import java.util.Map.Entry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import top.uhyils.usher.common.content.ProtofuseContent;
+import top.uhyils.usher.common.enums.InvokeTypeEnum;
 import top.uhyils.usher.common.exception.ProtofuseException;
 import top.uhyils.usher.common.pojo.FieldInfo;
 import top.uhyils.usher.common.user.LoginUserDTO;
@@ -97,16 +98,25 @@ public abstract class AbstractHttpProtofuseHandler extends AbstractProtocolCoreH
         Map<String, String> headersMap = UStream.of(headers.entries()).toMap(Entry::getKey, Entry::getValue);
         NodeInvokeResult execute;
 
-        String traceId = headersMap.get(TraceContext.HTTP_HEADER_TRACE_ID);
+        // 处理链路追踪
+        String traceIdStr = headersMap.get(TraceContext.HTTP_HEADER_TRACE_ID);
         String rpcIdStr = headersMap.get(TraceContext.HTTP_HEADER_RPC);
         List<String> lastRpcIds = null;
         if (StringUtil.isNotEmpty(rpcIdStr)) {
             String[] split = rpcIdStr.split("\\.");
             lastRpcIds = CollectionUtil.toList(split);
         }
+        Long traceId = null;
+        if (traceIdStr != null && StringUtil.isDigit(traceIdStr)) {
+            traceId = Long.parseLong(traceIdStr);
+        }
+        List<Integer> rpcIds = null;
+        if (CollectionUtil.isNotEmpty(lastRpcIds)) {
+            rpcIds = UStream.of(lastRpcIds).map(t -> Integer.parseInt(t)).toList();
+        }
 
         try {
-            execute = invoke(namespace, module, param, headersMap, new ProtocolContext(), command -> nodeHandler().makeNode(command), traceId, lastRpcIds);
+            execute = invoke(namespace, module, param, headersMap, new ProtocolContext(), command -> nodeHandler().makeNode(command), traceId, rpcIds);
         } catch (SqlParseException e) {
             logger.error("[protofuse] http协议,namespace:" + namespace + ", module:" + module + "\n", e);
             throw e;
@@ -123,7 +133,7 @@ public abstract class AbstractHttpProtofuseHandler extends AbstractProtocolCoreH
         return new AbstractNodeHandler() {
 
             /**
-             * 根据数据库和表名获取节点构建信息
+             * 根据命名空间和模块名称和调用类型获取节点构建信息
              *
              * @param namespace
              * @param module
@@ -131,9 +141,10 @@ public abstract class AbstractHttpProtofuseHandler extends AbstractProtocolCoreH
              * @return
              */
             @Override
-            protected NodeModuleInfo findByNamespaceAndModule(String namespace, String module) {
-                return AbstractHttpProtofuseHandler.this.findByNamespaceAndModule(namespace, module);
+            public NodeModuleInfo findInfo(String namespace, String module, InvokeTypeEnum typeEnum) {
+                return AbstractHttpProtofuseHandler.this.findInfo(namespace, module, typeEnum);
             }
+
         };
     }
 
@@ -279,8 +290,9 @@ public abstract class AbstractHttpProtofuseHandler extends AbstractProtocolCoreH
      *
      * @param namespace
      * @param module
+     * @param typeEnum
      *
      * @return
      */
-    protected abstract NodeModuleInfo findByNamespaceAndModule(String namespace, String module);
+    protected abstract NodeModuleInfo findInfo(String namespace, String module, InvokeTypeEnum typeEnum);
 }

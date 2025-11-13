@@ -22,8 +22,8 @@ import top.uhyils.usher.node.pojo.NodeModuleInfo;
 public abstract class AbstractLeafCallNode extends AbstractCallNode {
 
 
-    public AbstractLeafCallNode(SqlInvokeCommand myInvokeCommand, AbstractNodeHandler nodeModuleInfo) {
-        super(myInvokeCommand, nodeModuleInfo);
+    public AbstractLeafCallNode(SqlInvokeCommand myInvokeCommand, NodeModuleInfo nodeModuleInfo, AbstractNodeHandler nodeHandler) {
+        super(myInvokeCommand, nodeModuleInfo, nodeHandler);
     }
 
     protected Pair<List<FieldInfo>, List<JSONObject>> dealStrResult(String send) {

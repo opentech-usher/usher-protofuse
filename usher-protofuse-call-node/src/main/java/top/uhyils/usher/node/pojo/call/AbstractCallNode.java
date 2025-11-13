@@ -19,10 +19,10 @@ public abstract class AbstractCallNode implements CallNode {
 
     protected SqlInvokeCommand myInvokeCommand;
 
-    public AbstractCallNode(SqlInvokeCommand myInvokeCommand, AbstractNodeHandler nodeHandler) {
+    public AbstractCallNode(SqlInvokeCommand myInvokeCommand, NodeModuleInfo nodeModuleInfo, AbstractNodeHandler nodeHandler) {
         this.nodeHandler = nodeHandler;
         this.myInvokeCommand = myInvokeCommand;
-        this.nodeModuleInfo = nodeHandler.findInfo(myInvokeCommand);
+        this.nodeModuleInfo = nodeModuleInfo;
     }
 
     /**

@@ -1,6 +1,7 @@
 package top.uhyils.usher.node.handler;
 
 
+import top.uhyils.usher.common.enums.InvokeTypeEnum;
 import top.uhyils.usher.common.pojo.SqlInvokeCommand;
 import top.uhyils.usher.node.pojo.NodeModuleInfo;
 import top.uhyils.usher.node.pojo.call.CallNode;
@@ -27,9 +28,11 @@ public interface NodeHandler {
     /**
      * 获取节点信息
      *
-     * @param build
+     * @param namespace 命名空间
+     * @param module    模块
+     * @param typeEnum  调用类型
      *
      * @return
      */
-    NodeModuleInfo findInfo(SqlInvokeCommand build);
+    NodeModuleInfo findInfo(String namespace, String module, InvokeTypeEnum typeEnum);
 }

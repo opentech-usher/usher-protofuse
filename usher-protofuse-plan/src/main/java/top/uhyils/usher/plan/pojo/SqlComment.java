@@ -2,10 +2,10 @@ package top.uhyils.usher.plan.pojo;
 
 
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import top.uhyils.usher.annotation.Nullable;
+import top.uhyils.usher.ustream.UStream;
+import top.uhyils.usher.util.StringUtil;
 
 /**
  * sql注释部分
@@ -18,12 +18,12 @@ public class SqlComment implements Serializable {
     /**
      * 链路追踪id
      */
-    private String trace;
+    private Long trace;
 
     /**
      * rpc链路id
      */
-    private List<String> rpcIds;
+    private List<Integer> rpcIds;
 
     @Nullable
     public static SqlComment tryParse(String comment) {
@@ -32,25 +32,27 @@ public class SqlComment implements Serializable {
         }
         String[] split = comment.split("\\.");
         SqlComment sqlComment = new SqlComment();
-        sqlComment.setTrace(split[0]);
-        sqlComment.setRpcIds(new ArrayList<>(Arrays.asList(split).subList(1, split.length)));
+        if (StringUtil.isDigit(split[0])) {
+            sqlComment.setTrace(Long.valueOf(split[0]));
+        }
+        sqlComment.setRpcIds(UStream.of(split).skip(1).filter(StringUtil::isDigit).map(t -> Integer.parseInt(t)).toList());
         return sqlComment;
     }
 
 
-    public String getTrace() {
+    public Long getTrace() {
         return trace;
     }
 
-    public void setTrace(String trace) {
+    public void setTrace(Long trace) {
         this.trace = trace;
     }
 
-    public List<String> getRpcIds() {
+    public List<Integer> getRpcIds() {
         return rpcIds;
     }
 
-    public void setRpcIds(List<String> rpcIds) {
+    public void setRpcIds(List<Integer> rpcIds) {
         this.rpcIds = rpcIds;
     }
 }

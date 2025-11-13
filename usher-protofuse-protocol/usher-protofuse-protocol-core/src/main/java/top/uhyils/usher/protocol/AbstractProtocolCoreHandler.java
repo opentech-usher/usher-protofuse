@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.function.Function;
 import top.uhyils.usher.common.pojo.FieldInfo;
 import top.uhyils.usher.common.pojo.SqlInvokeCommand;
+import top.uhyils.usher.context.TraceContext;
 import top.uhyils.usher.node.SqlCallCallNode;
 import top.uhyils.usher.node.pojo.NodeFactory;
 import top.uhyils.usher.node.pojo.call.CallNode;
@@ -40,7 +41,7 @@ public abstract class AbstractProtocolCoreHandler implements ProtocolCoreHandler
      * @return
      */
     @Override
-    public NodeInvokeResult invoke(String sql, Map<String, String> headers, ProtocolContext context, Function<SqlInvokeCommand, CallNode> handler, String traceId, List<String> rpcId) {
+    public NodeInvokeResult invoke(String sql, Map<String, String> headers, ProtocolContext context, Function<SqlInvokeCommand, CallNode> handler, Long traceId, List<Integer> rpcId) {
         List<SqlPlan> sqlPlans = PlanUtil.analysisSqlToPlan(sql);
         if (CollectionUtil.isEmpty(sqlPlans)) {
             return new NodeInvokeResult(null);
@@ -61,7 +62,7 @@ public abstract class AbstractProtocolCoreHandler implements ProtocolCoreHandler
      * @return
      */
     @Override
-    public NodeInvokeResult invoke(String namespace, String module, Map<String, Object> params, Map<String, String> headers, ProtocolContext context, Function<SqlInvokeCommand, CallNode> handler, String traceId, List<String> rpcId) {
+    public NodeInvokeResult invoke(String namespace, String module, Map<String, Object> params, Map<String, String> headers, ProtocolContext context, Function<SqlInvokeCommand, CallNode> handler, Long traceId, List<Integer> rpcId) {
         SqlPlan sqlPlan = PlanFactory.buildBlockQuerySelectSqlPlan(namespace, module, headers, params);
         return invoke(Collections.singletonList(sqlPlan), headers, context, handler, traceId, rpcId);
     }
@@ -77,15 +78,48 @@ public abstract class AbstractProtocolCoreHandler implements ProtocolCoreHandler
      * @return
      */
     @Override
-    public NodeInvokeResult invoke(List<SqlPlan> sqlPlans, Map<String, String> headers, ProtocolContext context, Function<SqlInvokeCommand, CallNode> handler, String traceId, List<String> rpcId) {
+    public NodeInvokeResult invoke(List<SqlPlan> sqlPlans, Map<String, String> headers, ProtocolContext context, Function<SqlInvokeCommand, CallNode> handler, Long traceId, List<Integer> rpcIds) {
+
+        Long traceId_ = initTraceId(traceId);
+        List<Integer> rpcIds_ = initRpcIds(rpcIds);
 
         return PlanUtil.execute(sqlPlans, headers, new JSONObject(), command -> {
             CallNode callNode = handler.apply(command);
-            Pair<List<FieldInfo>, List<JSONObject>> call = callNode.call(command.getHeader(), command.getParams(), traceId, rpcId);
+            Pair<List<FieldInfo>, List<JSONObject>> call = callNode.call(command.getHeader(), command.getParams(), traceId_, rpcIds_);
             NodeInvokeResult nodeInvokeResult = new NodeInvokeResult(null);
             nodeInvokeResult.setFieldInfos(call.getKey());
             nodeInvokeResult.setResult(call.getValue());
             return nodeInvokeResult;
         });
+    }
+
+    /**
+     * 初始化rpcIds
+     *
+     * @param rpcIds
+     *
+     * @return
+     */
+    private List<Integer> initRpcIds(List<Integer> rpcIds) {
+        if (CollectionUtil.isNotEmpty(rpcIds)) {
+            TraceContext.setRpcId(rpcIds);
+            return rpcIds;
+        }
+        return TraceContext.getNextRpcIds();
+    }
+
+    /**
+     * 初始化traceId
+     *
+     * @param traceId
+     *
+     * @return
+     */
+    private Long initTraceId(Long traceId) {
+        if (traceId != null) {
+            TraceContext.setThraceId(traceId);
+            return traceId;
+        }
+        return TraceContext.getThraceId();
     }
 }
