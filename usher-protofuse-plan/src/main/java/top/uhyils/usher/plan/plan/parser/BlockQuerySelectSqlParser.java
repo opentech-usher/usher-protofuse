@@ -5,6 +5,8 @@ import com.alibaba.druid.sql.ast.expr.SQLAllColumnExpr;
 import com.alibaba.druid.sql.ast.expr.SQLBinaryOpExpr;
 import com.alibaba.druid.sql.ast.expr.SQLBinaryOperator;
 import com.alibaba.druid.sql.ast.expr.SQLBooleanExpr;
+import com.alibaba.druid.sql.ast.expr.SQLCaseExpr;
+import com.alibaba.druid.sql.ast.expr.SQLCaseExpr.Item;
 import com.alibaba.druid.sql.ast.expr.SQLCastExpr;
 import com.alibaba.druid.sql.ast.expr.SQLCharExpr;
 import com.alibaba.druid.sql.ast.expr.SQLIdentifierExpr;
@@ -30,6 +32,7 @@ import top.uhyils.usher.plan.exception.SqlParseException;
 import top.uhyils.usher.plan.plan.BinarySqlPlanImpl;
 import top.uhyils.usher.plan.plan.PlanFactory;
 import top.uhyils.usher.plan.plan.SqlPlan;
+import top.uhyils.usher.plan.plan.query.CaseSqlPlan;
 import top.uhyils.usher.plan.plan.query.MethodInvokePlan;
 import top.uhyils.usher.plan.plan.query.impl.ResultMappingPlanImpl;
 import top.uhyils.usher.plan.pojo.SqlTableSourceBinaryTreeInfo;
@@ -60,12 +63,12 @@ public class BlockQuerySelectSqlParser extends AbstractSelectSqlParser {
         return parseSelect(sql.getSelect(), headers);
     }
 
-    private List<UsherSQLSelectItem> parseSelectList(List<SqlPlan> planResults, List<SQLSelectItem> selectList, Map<String, String> headers) {
+    private List<UsherSQLSelectItem> parseSelectList(SqlPlan lastMainPlan, List<SqlPlan> planResults, List<SQLSelectItem> selectList, Map<String, String> headers) {
         List<UsherSQLSelectItem> result = new ArrayList<>();
         for (int i = 0; i < selectList.size(); i++) {
             SQLSelectItem t = selectList.get(i);
             // 解析语句块
-            UsherSQLSelectItem sqlSelectItems = parseSelectListItem(planResults, i, headers, t);
+            UsherSQLSelectItem sqlSelectItems = parseSelectListItem(lastMainPlan, planResults, i, headers, t);
             result.add(sqlSelectItems);
         }
         return result;
@@ -74,16 +77,17 @@ public class BlockQuerySelectSqlParser extends AbstractSelectSqlParser {
     /**
      * 解析可作为单个字段的语句块
      *
-     * @param result     之前的结果
-     * @param index      语句块index
+     * @param lastMainPlan
+     * @param result       之前的结果
+     * @param index        语句块index
      * @param headers
-     * @param selectItem 语句块
+     * @param selectItem   语句块
      *
      * @return
      */
-    private UsherSQLSelectItem parseSelectListItem(List<SqlPlan> result, int index, Map<String, String> headers, SQLSelectItem selectItem) {
+    private UsherSQLSelectItem parseSelectListItem(SqlPlan lastMainPlan, List<SqlPlan> result, int index, Map<String, String> headers, SQLSelectItem selectItem) {
         SQLExpr expr = selectItem.getExpr();
-        UsherSQLSelectItem expr1 = parseExpr(result, index, headers, selectItem, expr);
+        UsherSQLSelectItem expr1 = parseExpr(lastMainPlan, result, index, headers, selectItem, expr);
         if (expr1 != null) {
             return expr1;
         }
@@ -94,14 +98,15 @@ public class BlockQuerySelectSqlParser extends AbstractSelectSqlParser {
     /**
      * 解析可作为单个字段的语句块
      *
-     * @param result     之前的结果
-     * @param index      语句块index
+     * @param lastMainPlan
+     * @param result       之前的结果
+     * @param index        语句块index
      * @param headers
-     * @param selectItem 语句块
+     * @param selectItem   语句块
      *
      * @return
      */
-    private UsherSQLSelectItem parseExpr(List<SqlPlan> result, int index, Map<String, String> headers, SQLSelectItem selectItem, SQLExpr expr) {
+    private UsherSQLSelectItem parseExpr(SqlPlan lastMainPlan, List<SqlPlan> result, int index, Map<String, String> headers, SQLSelectItem selectItem, SQLExpr expr) {
         // 查询参数的,或者查询常规,直接返回
         if (expr instanceof SQLVariantRefExpr || (expr instanceof SQLPropertyExpr && ((SQLPropertyExpr) expr).getOwner() instanceof SQLVariantRefExpr)
             || expr instanceof SQLPropertyExpr || expr instanceof SQLIdentifierExpr || expr instanceof SQLAllColumnExpr) {
@@ -127,6 +132,14 @@ public class BlockQuerySelectSqlParser extends AbstractSelectSqlParser {
             result.add(newPlan);
             return new UsherSQLSelectItem(new SQLIdentifierExpr("&" + newPlan.getId()), selectItem.getAlias(), selectItem, newPlan.getMethodEnum());
         }
+        if (expr instanceof SQLCaseExpr) {
+            SQLCaseExpr sqlMethodInvokeExpr = (SQLCaseExpr) expr;
+            List<Item> arguments = sqlMethodInvokeExpr.getItems();
+            CaseSqlPlan newPlan = PlanFactory.buildCaseJoinSqlPlan(expr.toString(), headers, arguments, selectItem.getAlias(), lastMainPlan.getId());
+            result.add(newPlan);
+            return new UsherSQLSelectItem(new SQLIdentifierExpr("&" + newPlan.getId()), selectItem.getAlias(), selectItem);
+
+        }
         if (expr instanceof SQLBinaryOpExpr) {
             SQLBinaryOpExpr binaryOpExpr = (SQLBinaryOpExpr) expr;
             List<SQLExpr> sqlExprs = parseMethodArgument(result, headers, Arrays.asList(binaryOpExpr.getLeft(), binaryOpExpr.getRight()));
@@ -141,7 +154,7 @@ public class BlockQuerySelectSqlParser extends AbstractSelectSqlParser {
             return new UsherSQLSelectItem(expr, selectItem.getAlias(), selectItem);
         }
         if (expr instanceof SQLCastExpr) {
-            return parseExpr(result, index, headers, selectItem, ((SQLCastExpr) expr).getExpr());
+            return parseExpr(lastMainPlan, result, index, headers, selectItem, ((SQLCastExpr) expr).getExpr());
         }
         return null;
     }
@@ -281,7 +294,7 @@ public class BlockQuerySelectSqlParser extends AbstractSelectSqlParser {
         // 3.selectList 查询字段的子查询
         SqlPlan lastMainPlan = mainPlans.get(mainPlans.size() - 1);
         // 解析sql语句中字段
-        List<UsherSQLSelectItem> selectList = parseSelectList(plans, query.getSelectList(), headers);
+        List<UsherSQLSelectItem> selectList = parseSelectList(lastMainPlan, plans, query.getSelectList(), headers);
         // 添加结果字段映射节点
         plans.add(PlanFactory.buildResultMappingPlan(headers, lastMainPlan, selectList));
 

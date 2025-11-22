@@ -3,18 +3,16 @@ package top.uhyils.usher.plan.pojo.sys;
 import cn.hutool.core.collection.CollectionUtil;
 import com.alibaba.fastjson2.JSONObject;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.Set;
 import java.util.stream.Collectors;
 import top.uhyils.usher.common.enums.FieldTypeEnum;
 import top.uhyils.usher.common.enums.ModuleTypeEnum;
+import top.uhyils.usher.common.pojo.DBTableInfo;
 import top.uhyils.usher.common.pojo.FieldInfo;
 import top.uhyils.usher.common.pojo.ModuleDTO;
-import top.uhyils.usher.common.pojo.DBTableInfo;
 import top.uhyils.usher.common.util.StringUtil;
 import top.uhyils.usher.plan.PlanHandler;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
@@ -34,13 +32,15 @@ public class ITables extends AbstractSysModule {
 
     @Override
     public NodeInvokeResult doGetResultNoParams() {
-        String namespace = (String) params.get("table_schema");
+        Object tableSchema = params.get("table_schema");
+        List<String> namespaces = new ArrayList<>();
+        if (tableSchema instanceof String) {
+            namespaces.add((String) tableSchema);
+        } else if (tableSchema instanceof Collection) {
+            namespaces.addAll((Collection<? extends String>) tableSchema);
+        }
 
         Long userId = (Long) params.get("user_id");
-        List<String> namespaces = new ArrayList<>();
-        if (StringUtil.isNotEmpty(namespace)) {
-            namespaces.add(namespace);
-        }
         List<ModuleDTO> callNodeDTOS = handler.findModuleByUserIdAndNamespace(userId, namespaces);
 
         List<JSONObject> newResults = new ArrayList<>();

@@ -131,7 +131,9 @@ public enum SqlMethodEnum {
             result.add(item);
         }
         return result;
-    }), SUM("sum", 1, Long.class, true, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
+    }),
+
+    SUM("sum", 1, Long.class, true, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
         if (arguments.size() != 1) {
             throw new ProtofuseException("sql语句中方法使用错误,sum方法入参只能为1个");
         }
@@ -155,17 +157,23 @@ public enum SqlMethodEnum {
             maps.add(item);
             return maps;
         }
-    }), VERSION("version", 0, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
+    }),
+
+    VERSION("version", 0, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
 
         List<JSONObject> maps = new ArrayList<>();
         JSONObject item = new JSONObject();
         item.put(fieldName, ProtofuseContent.VERSION);
         maps.add(item);
         return maps;
-    }), DATABASE("database", 0, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
+    }),
+
+    DATABASE("database", 0, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
         List<SqlPlan> sqlPlans = PlanUtil.showTable(null, null, fieldName);
         return PlanUtil.execute(sqlPlans, headers, new JSONObject(), handler).getResult();
-    }), SCHEMA("schema", 0, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
+    }),
+
+    SCHEMA("schema", 0, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
         ProtofuseSession value = ProtofuseContent.getCallerInfo();
 
         List<JSONObject> maps = new ArrayList<>();
@@ -173,7 +181,9 @@ public enum SqlMethodEnum {
         item.put(fieldName, value.getNamespace());
         maps.add(item);
         return maps;
-    }), USER("user", 0, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
+    }),
+
+    USER("user", 0, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
         ProtofuseSession value = ProtofuseContent.getCallerInfo();
         LoginUserDTO userDTO = value.getUserDTO();
 
@@ -182,7 +192,9 @@ public enum SqlMethodEnum {
         item.put(fieldName, userDTO.getUsername() + "@" + userDTO.getIp());
         maps.add(item);
         return maps;
-    }), LOWER("lower", 1, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
+    }),
+
+    LOWER("lower", 1, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
         SQLExpr argName = arguments.get(0);
         List<JSONObject> maps = new ArrayList<>();
         for (Object objectMap : parentInvokeResult.getResult()) {
@@ -192,7 +204,9 @@ public enum SqlMethodEnum {
             maps.add(item);
         }
         return maps;
-    }), GROUP_CONCAT("group_concat", 1, String.class, true, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
+    }),
+
+    GROUP_CONCAT("group_concat", 1, String.class, true, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> {
         List<JSONObject> parentResult = parentInvokeResult.getResult();
 
         List<JSONObject> result = new ArrayList<>();
@@ -212,7 +226,9 @@ public enum SqlMethodEnum {
         e.put(fieldName, sb.toString());
         result.add(e);
         return result;
-    }), COALESCE("coalesce", -1, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> new ArrayList<>()),
+    }),
+
+    COALESCE("coalesce", -1, String.class, false, (lastAllPlanResult, parentInvokeResult, arguments, fieldName, headers, handler) -> new ArrayList<>()),
 
     ;
 
@@ -290,6 +306,10 @@ public enum SqlMethodEnum {
 
     public Boolean getMergeable() {
         return mergeable;
+    }
+
+    public String getName() {
+        return name;
     }
 
     /**

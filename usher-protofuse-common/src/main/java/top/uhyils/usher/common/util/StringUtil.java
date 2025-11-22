@@ -275,4 +275,14 @@ public final class StringUtil {
         }
         return false;
     }
+
+    public static boolean equalsObject(Object left, Object right) {
+        if (left == null || right == null) {
+            return false;
+        }
+        if (left instanceof String || right instanceof String) {
+            return Objects.equals(left.toString(), right.toString());
+        }
+        return Objects.equals(left, right);
+    }
 }

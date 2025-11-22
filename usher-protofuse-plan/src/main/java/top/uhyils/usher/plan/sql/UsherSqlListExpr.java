@@ -7,6 +7,7 @@ import com.alibaba.druid.sql.visitor.SQLASTVisitor;
 import com.alibaba.fastjson2.JSON;
 import java.util.List;
 import java.util.Objects;
+import top.uhyils.usher.ustream.UStream;
 
 /**
  * @author uhyils <247452312@qq.com>
@@ -53,7 +54,8 @@ public class UsherSqlListExpr extends SQLExprImpl implements MySqlExpr {
 
     @Override
     public String toString() {
-        return JSON.toJSONString(values);
+        List<String> list = UStream.of(values).map(Object::toString).toList();
+        return JSON.toJSONString(list);
     }
 
     @Override

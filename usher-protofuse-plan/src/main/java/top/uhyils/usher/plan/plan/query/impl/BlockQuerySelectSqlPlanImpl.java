@@ -20,8 +20,10 @@ import top.uhyils.usher.plan.plan.query.BlockQuerySelectSqlPlan;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
 import top.uhyils.usher.plan.pojo.SqlTableSourceBinaryTreeInfo;
 import top.uhyils.usher.plan.sql.ExprParseResultInfo;
+import top.uhyils.usher.plan.sql.UsherSqlListExpr;
 import top.uhyils.usher.plan.util.SqlStringUtil;
 import top.uhyils.usher.plan.util.UsherSqlPlanUtil;
+import top.uhyils.usher.ustream.UStream;
 
 /**
  * 简单sql执行计划
@@ -92,7 +94,9 @@ public class BlockQuerySelectSqlPlanImpl extends BlockQuerySelectSqlPlan {
                     whereParams.put(leftStr, rightObjs);
                 } else if (right instanceof MySqlCharExpr) {
                     whereParams.put(leftStr, SqlStringUtil.trimTarget(right.toString(), "'"));
-                    Object value = ((MySqlCharExpr) right).getValue();
+                } else if (right instanceof UsherSqlListExpr) {
+                    List<SQLExpr> values = ((UsherSqlListExpr) right).getValues();
+                    whereParams.put(leftStr, UStream.of(values).map(t -> SqlStringUtil.trimTarget(t.toString(), "'")).toList());
                 } else {
                     whereParams.put(leftStr, SqlStringUtil.trimTarget(right.toString(), "'"));
                 }

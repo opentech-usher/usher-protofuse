@@ -64,22 +64,30 @@ public final class SqlStringUtil {
     /**
      * 匹配like
      *
-     * @param key          字段名称
-     * @param variableName 入参(可能带有%)
+     * @param key 字段名称
+     * @param o   入参(可能带有%)
      *
      * @return
      */
-    public static boolean likeMatching(String key, List<Object> variableName) {
-        for (Object o : variableName) {
-            if (o instanceof String) {
-                boolean equals = Objects.equals(key, o);
-                if (equals) {
-                    return true;
-                }
-            }
+    public static boolean likeMatching(String key, Object o) {
+        if (o == null) {
+            return false;
         }
-        // todo 匹配like
-        return false;
+        if (o instanceof String) {
+            String pattern = trimTarget((String) o, "'");
+            // 处理null的key情况
+            if (key == null) {
+                return false;
+            }
+            // 将MySQL的LIKE模式转换为Java正则表达式
+            String regex = pattern
+                .replace("%", ".*")
+                .replace("_", ".");
+
+            return key.matches(regex);
+        }
+        // 对于非字符串对象，转换为字符串进行匹配
+        return key != null && key.equals(String.valueOf(o));
     }
 
     /**

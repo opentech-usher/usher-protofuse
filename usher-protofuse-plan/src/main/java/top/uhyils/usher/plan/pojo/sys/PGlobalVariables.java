@@ -46,7 +46,7 @@ public class PGlobalVariables extends AbstractSysModule {
         List<JSONObject> newResults = new ArrayList<>();
         jsonObject.entrySet().stream().filter(t -> {
             String key = t.getKey();
-            return SqlStringUtil.likeMatching(key, Collections.singletonList(variableName));
+            return SqlStringUtil.likeMatching(key, variableName);
         }).forEach(t -> {
             GlobalVariablesInfo globalVariablesInfo = new GlobalVariablesInfo();
             globalVariablesInfo.setVariableName(t.getKey());

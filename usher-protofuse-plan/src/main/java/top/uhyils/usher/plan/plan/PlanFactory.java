@@ -3,6 +3,7 @@ package top.uhyils.usher.plan.plan;
 import com.alibaba.druid.sql.ast.SQLExpr;
 import com.alibaba.druid.sql.ast.SQLObject;
 import com.alibaba.druid.sql.ast.expr.SQLBinaryOperator;
+import com.alibaba.druid.sql.ast.expr.SQLCaseExpr.Item;
 import com.alibaba.druid.sql.ast.expr.SQLMethodInvokeExpr;
 import com.alibaba.druid.sql.ast.expr.SQLPropertyExpr;
 import com.alibaba.druid.sql.ast.statement.SQLExprTableSource;
@@ -12,11 +13,13 @@ import java.util.Map;
 import top.uhyils.usher.plan.plan.delete.DeleteSqlPlanImpl;
 import top.uhyils.usher.plan.plan.query.AbstractResultMappingPlan;
 import top.uhyils.usher.plan.plan.query.BlockQuerySelectSqlPlan;
+import top.uhyils.usher.plan.plan.query.CaseSqlPlan;
 import top.uhyils.usher.plan.plan.query.InnerJoinSqlPlan;
 import top.uhyils.usher.plan.plan.query.LeftJoinSqlPlan;
 import top.uhyils.usher.plan.plan.query.MethodInvokePlan;
 import top.uhyils.usher.plan.plan.query.RightJoinSqlPlan;
 import top.uhyils.usher.plan.plan.query.impl.BlockQuerySelectSqlPlanImpl;
+import top.uhyils.usher.plan.plan.query.impl.CaseSqlPlanImpl;
 import top.uhyils.usher.plan.plan.query.impl.InnerJoinSqlPlanImpl;
 import top.uhyils.usher.plan.plan.query.impl.LeftJoinSqlPlanImpl;
 import top.uhyils.usher.plan.plan.query.impl.MethodInvokePlanImpl;
@@ -45,6 +48,10 @@ public class PlanFactory {
 
     public static InnerJoinSqlPlan buildInnerJoinSqlPlan(Map<String, String> headers, SqlTableSourceBinaryTreeInfo tree, Long leftPlanId, Long rightPlanId) {
         return new InnerJoinSqlPlanImpl(headers, tree, leftPlanId, rightPlanId);
+    }
+
+    public static CaseSqlPlan buildCaseJoinSqlPlan(String sql, Map<String, String> headers, List<Item> items, String alias, Long parentSqlPlanId) {
+        return new CaseSqlPlanImpl(sql, headers, items, alias, parentSqlPlanId);
     }
 
 
