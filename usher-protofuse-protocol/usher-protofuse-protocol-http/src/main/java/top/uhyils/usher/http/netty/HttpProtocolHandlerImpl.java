@@ -1,4 +1,4 @@
-package top.uhyils.usher.http.impl;
+package top.uhyils.usher.http.netty;
 
 
 import com.alibaba.fastjson2.JSONObject;
@@ -9,7 +9,6 @@ import io.netty.handler.codec.http.HttpHeaders;
 import io.netty.handler.codec.http.HttpMethod;
 import top.uhyils.usher.common.user.LoginUserDTO;
 import top.uhyils.usher.http.HttpProtofuseHandler;
-import top.uhyils.usher.http.netty.HttpProtocolHandler;
 
 /**
  * @author uhyils <247452312@qq.com>

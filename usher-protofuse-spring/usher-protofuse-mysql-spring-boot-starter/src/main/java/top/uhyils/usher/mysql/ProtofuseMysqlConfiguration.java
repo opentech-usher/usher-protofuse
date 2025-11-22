@@ -4,7 +4,6 @@ package top.uhyils.usher.mysql;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.context.annotation.Bean;
-import top.uhyils.usher.mysql.impl.MysqlServiceHandlerImpl;
 import top.uhyils.usher.mysql.netty.MysqlNettyServer;
 
 /**

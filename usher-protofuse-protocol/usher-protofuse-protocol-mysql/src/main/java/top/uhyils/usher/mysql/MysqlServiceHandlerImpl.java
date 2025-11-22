@@ -1,4 +1,4 @@
-package top.uhyils.usher.mysql.impl;
+package top.uhyils.usher.mysql;
 
 
 import io.netty.channel.ChannelHandlerContext;
@@ -8,7 +8,6 @@ import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
 import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.mysql.MysqlProtofuseHandler;
-import top.uhyils.usher.mysql.MysqlServiceHandler;
 import top.uhyils.usher.mysql.pojo.DTO.LoginResInfo;
 import top.uhyils.usher.mysql.pojo.DTO.UserInfo;
 import top.uhyils.usher.mysql.pojo.cqe.TableQuery;

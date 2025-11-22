@@ -4,9 +4,9 @@ package top.uhyils.usher.http;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.context.annotation.Bean;
-import top.uhyils.usher.http.impl.HttpProtocolHandlerImpl;
 import top.uhyils.usher.http.netty.HttpNettyServer;
 import top.uhyils.usher.http.netty.HttpProtocolHandler;
+import top.uhyils.usher.http.netty.HttpProtocolHandlerImpl;
 
 /**
  * @author uhyils <247452312@qq.com>
