@@ -16,6 +16,7 @@ import top.uhyils.usher.common.pojo.ModuleDTO;
 import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.user.LoginUserDTO;
 import top.uhyils.usher.common.user.ProtofuseSession;
+import top.uhyils.usher.context.TraceContext;
 import top.uhyils.usher.mysql.pojo.DTO.UserInfo;
 import top.uhyils.usher.mysql.pojo.cqe.TableQuery;
 import top.uhyils.usher.mysql.pojo.cqe.UserQuery;
@@ -126,34 +127,10 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
      * @param mysqlBytes
      */
     @Override
-    public void onChannelRead(ChannelHandlerContext ctx, byte[] mysqlBytes) {
-        super.onChannelRead(ctx, mysqlBytes);
+    public void onChannelRead(ChannelHandlerContext ctx, byte[] mysqlBytes) throws Exception {
+        TraceContext.clean();
         // 每次响应前清理trace
-    }
-
-    /**
-     * mysql协议响应前切面
-     *
-     * @param ctx
-     * @param protofuseSession
-     * @param invoke
-     */
-    @Override
-    public void beforeChannelReadDoResponse(ChannelHandlerContext ctx, ProtofuseSession protofuseSession, List<MysqlResponse> invoke) {
-        super.beforeChannelReadDoResponse(ctx, protofuseSession, invoke);
-        // 将当前登录用户转移到当前系统的登录用户中
-    }
-
-    /**
-     * mysql协议响应后切面
-     *
-     * @param ctx
-     * @param protofuseSession
-     * @param invoke
-     */
-    @Override
-    public void afterChannelReadDoResponse(ChannelHandlerContext ctx, ProtofuseSession protofuseSession, List<MysqlResponse> invoke) {
-        super.afterChannelReadDoResponse(ctx, protofuseSession, invoke);
+        super.onChannelRead(ctx, mysqlBytes);
     }
 
     /**

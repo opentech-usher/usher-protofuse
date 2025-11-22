@@ -1,6 +1,7 @@
 package top.uhyils.usher.mysql;
 
 
+import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandlerContext;
 import java.util.List;
 import org.slf4j.Logger;
@@ -9,7 +10,6 @@ import top.uhyils.usher.common.pojo.ModuleDTO;
 import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
 import top.uhyils.usher.common.user.LoginUserDTO;
-import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.mysql.pojo.DTO.LoginResInfo;
 import top.uhyils.usher.mysql.pojo.DTO.UserInfo;
 import top.uhyils.usher.mysql.pojo.cqe.TableQuery;
@@ -17,7 +17,6 @@ import top.uhyils.usher.mysql.pojo.cqe.UserQuery;
 import top.uhyils.usher.mysql.pojo.cqe.impl.MysqlAuthCommand;
 import top.uhyils.usher.mysql.pojo.entity.MysqlTcpLink;
 import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
-import top.uhyils.usher.mysql.pojo.response.impl.AuthResponse;
 
 /**
  * @author uhyils <247452312@qq.com>
@@ -61,10 +60,11 @@ public interface MysqlProtofuseHandler {
      */
     List<ModuleDTO> queryModule(TableQuery tableQuery);
 
+
     /**
-     * 系统变量
+     * 获取全局系统变量配置。
      *
-     * @return
+     * @return 返回当前系统的全局变量配置对象
      */
     SqlGlobalVariables findMysqlGlobalVariables();
 
@@ -78,93 +78,66 @@ public interface MysqlProtofuseHandler {
      */
     List<ModuleDTO> findTableByUserIdAndNamespace(Long userId, List<String> databases);
 
+
     /**
-     * 执行sql
+     * 执行给定的SQL语句，支持查询、更新等多种操作。
      *
-     * @param sql
+     * @param sql 待执行的SQL字符串
      *
-     * @return
+     * @return 执行结果封装为MysqlResponse列表
      */
     List<MysqlResponse> execute(String sql);
 
 
     /**
-     * 查询当前登录的user
+     * 查询当前登录用户的详细信息。
      *
-     * @return
+     * @return 包含当前登录用户信息的列表
      */
     List<LoginUserDTO> queryLoginUser();
 
 
     /**
-     * 查询调用的表的信息
+     * 查询所有可用模块信息。
      *
-     * @return
+     * @return 模块信息列表
      */
     List<ModuleDTO> queryModule();
 
     /*--------------------------------------------------切面---------------------------------------------------------------------------*/
 
     /**
-     * 初始化链接切面
+     * 当通道激活（即新连接建立）时触发此方法。
+     * 初始化连接信息，向客户端发送初始握手包。
      *
-     * @param userInfo
-     * @param authResponse
+     * @param mysqlChannel Netty通道对象，代表一个TCP连接
      */
-    default void onChannelActive(ProtofuseSession userInfo, AuthResponse authResponse) {
+    void onChannelActive(Channel mysqlChannel);
 
-    }
 
     /**
-     * 链接断开切面
+     * 当处理器被移除时调用该方法，清理相关资源。
      *
-     * @param mysqlTcpLink
+     * @param ctx Netty上下文对象
      */
-    default void onHandlerRemoved(MysqlTcpLink mysqlTcpLink) {
+    void onHandlerRemoved(ChannelHandlerContext ctx);
 
-    }
 
     /**
-     * mysql协议异常切面
+     * 捕获异常事件，屏蔽部分可忽略的网络中断异常，其余异常记录日志并关闭连接。
      *
-     * @param ctx
-     * @param cause
+     * @param ctx   Netty上下文对象
+     * @param cause 异常对象
      */
-    default void onExceptionCaught(ChannelHandlerContext ctx, Throwable cause) {
-
-    }
+    void onExceptionCaught(ChannelHandlerContext ctx, Throwable cause);
 
     /**
-     * mysql协议响应切面
+     * 接收来自客户端的消息字节流，解析成对应命令并执行。
      *
-     * @param ctx
-     * @param mysqlBytes
+     * @param ctx        Netty上下文对象
+     * @param mysqlBytes 来自客户端的原始字节数组消息
      */
-    default void onChannelRead(ChannelHandlerContext ctx, byte[] mysqlBytes) {
-
-    }
-
-    /**
-     * mysql协议响应前切面
-     *
-     * @param ctx
-     * @param protofuseSession
-     * @param invoke
-     */
-    default void beforeChannelReadDoResponse(ChannelHandlerContext ctx, ProtofuseSession protofuseSession, List<MysqlResponse> invoke) {
-
-    }
-
-    /**
-     * mysql协议响应后切面
-     *
-     * @param ctx
-     * @param protofuseSession
-     * @param invoke
-     */
-    default void afterChannelReadDoResponse(ChannelHandlerContext ctx, ProtofuseSession protofuseSession, List<MysqlResponse> invoke) {
-
-    }
+    void onChannelRead(ChannelHandlerContext ctx, byte[] mysqlBytes) throws Exception;
 
     /**
      * sql执行前切面
