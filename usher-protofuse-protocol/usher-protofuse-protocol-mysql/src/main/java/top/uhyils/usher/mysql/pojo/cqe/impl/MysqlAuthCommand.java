@@ -5,7 +5,7 @@ import java.util.List;
 import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.common.util.StringUtil;
-import top.uhyils.usher.mysql.MysqlServiceHandler;
+import top.uhyils.usher.mysql.MysqlProtofuseHandler;
 import top.uhyils.usher.mysql.content.MysqlContent;
 import top.uhyils.usher.mysql.enums.ClientPowerEnum;
 import top.uhyils.usher.mysql.enums.MysqlCommandTypeEnum;
@@ -32,7 +32,7 @@ public class MysqlAuthCommand extends AbstractMysqlCommand {
     /**
      * 对接平台服务
      */
-    private final MysqlServiceHandler service;
+    private final MysqlProtofuseHandler service;
 
     /**
      * 客户端权能标志
@@ -81,7 +81,7 @@ public class MysqlAuthCommand extends AbstractMysqlCommand {
     private String pluginName;
 
 
-    public MysqlAuthCommand(byte[] mysqlBytes, MysqlServiceHandler handler) {
+    public MysqlAuthCommand(byte[] mysqlBytes, MysqlProtofuseHandler handler) {
         super(mysqlBytes);
         this.service = handler;
     }

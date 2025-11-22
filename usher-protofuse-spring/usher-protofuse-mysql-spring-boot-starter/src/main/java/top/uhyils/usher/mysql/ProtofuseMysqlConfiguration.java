@@ -18,12 +18,7 @@ public class ProtofuseMysqlConfiguration {
 
 
     @Bean
-    public MysqlServiceHandler mysqlServiceHandler(MysqlProtofuseHandler mysqlProtofuseHandler) {
-        return new MysqlServiceHandlerImpl(mysqlProtofuseHandler);
-    }
-
-    @Bean
-    public MysqlNettyServer mysqlNettyServer(MysqlServiceHandler mysqlServiceHandler) throws InterruptedException {
+    public MysqlNettyServer mysqlNettyServer(MysqlProtofuseHandler mysqlServiceHandler) throws InterruptedException {
         MysqlNettyServer mysqlNettyServer = new MysqlNettyServer(mysqlServiceHandler, port);
         mysqlNettyServer.init();
         return mysqlNettyServer;

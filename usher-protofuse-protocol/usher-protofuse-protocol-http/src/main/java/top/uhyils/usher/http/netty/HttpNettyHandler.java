@@ -19,6 +19,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.user.LoginUserDTO;
+import top.uhyils.usher.http.HttpProtofuseHandler;
 
 /**
  * http相关处理
@@ -33,11 +34,11 @@ public class HttpNettyHandler extends SimpleChannelInboundHandler<FullHttpReques
      */
     private static final String SEPARATOR = "/";
 
-    private final HttpProtocolHandler httpProtocolHandler;
+    private final HttpProtofuseHandler httpProtocolHandler;
 
     private final Logger logger = LoggerFactory.getLogger(HttpNettyHandler.class);
 
-    public HttpNettyHandler(HttpProtocolHandler httpProtocolHandler) {
+    public HttpNettyHandler(HttpProtofuseHandler httpProtocolHandler) {
         this.httpProtocolHandler = httpProtocolHandler;
     }
 

@@ -12,6 +12,7 @@ import io.netty.handler.codec.http.HttpObjectAggregator;
 import io.netty.handler.codec.http.HttpServerCodec;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import top.uhyils.usher.http.HttpProtofuseHandler;
 
 /**
  * @author uhyils <247452312@qq.com>
@@ -24,9 +25,9 @@ public class HttpNettyServer extends ChannelInitializer<SocketChannel> {
 
     private final Integer port;
 
-    private final HttpProtocolHandler httpProtocolHandler;
+    private final HttpProtofuseHandler httpProtocolHandler;
 
-    public HttpNettyServer(HttpProtocolHandler httpProtocolHandler, Integer port) {
+    public HttpNettyServer(HttpProtofuseHandler httpProtocolHandler, Integer port) {
         this.port = port;
         this.httpProtocolHandler = httpProtocolHandler;
     }

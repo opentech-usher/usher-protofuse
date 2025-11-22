@@ -7,7 +7,7 @@ import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import top.uhyils.usher.common.util.StringUtil;
-import top.uhyils.usher.mysql.MysqlServiceHandler;
+import top.uhyils.usher.mysql.MysqlProtofuseHandler;
 import top.uhyils.usher.mysql.enums.MysqlCommandTypeEnum;
 import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
 import top.uhyils.usher.mysql.pojo.response.impl.ErrResponse;
@@ -24,16 +24,16 @@ public class ComQueryCommand extends MysqlSqlCommand {
     private static final Logger logger = LoggerFactory.getLogger(ComQueryCommand.class);
 
 
-    private final MysqlServiceHandler mysqlServiceHandler;
+    private final MysqlProtofuseHandler mysqlServiceHandler;
 
     private String completeSql;
 
-    public ComQueryCommand(byte[] mysqlBytes, String sql, MysqlServiceHandler mysqlServiceHandler) {
+    public ComQueryCommand(byte[] mysqlBytes, String sql, MysqlProtofuseHandler mysqlServiceHandler) {
         this(mysqlBytes, mysqlServiceHandler);
         this.completeSql = sql;
     }
 
-    public ComQueryCommand(byte[] mysqlBytes, MysqlServiceHandler mysqlServiceHandler) {
+    public ComQueryCommand(byte[] mysqlBytes, MysqlProtofuseHandler mysqlServiceHandler) {
         super(mysqlBytes);
         this.mysqlServiceHandler = mysqlServiceHandler;
     }

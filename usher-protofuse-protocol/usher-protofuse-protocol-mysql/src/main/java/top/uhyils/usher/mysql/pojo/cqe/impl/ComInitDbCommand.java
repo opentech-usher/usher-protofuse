@@ -8,7 +8,7 @@ import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.common.util.StringUtil;
-import top.uhyils.usher.mysql.MysqlServiceHandler;
+import top.uhyils.usher.mysql.MysqlProtofuseHandler;
 import top.uhyils.usher.mysql.content.MysqlContent;
 import top.uhyils.usher.mysql.enums.MysqlCommandTypeEnum;
 import top.uhyils.usher.mysql.enums.SqlTypeEnum;
@@ -31,11 +31,11 @@ public class ComInitDbCommand extends AbstractMysqlCommand {
      */
     private static final String SQL_START = "USE ";
 
-    private final MysqlServiceHandler mysqlSdkService;
+    private final MysqlProtofuseHandler mysqlSdkService;
 
     private String sql;
 
-    public ComInitDbCommand(byte[] mysqlBytes, MysqlServiceHandler handler) {
+    public ComInitDbCommand(byte[] mysqlBytes, MysqlProtofuseHandler handler) {
         super(mysqlBytes);
         this.mysqlSdkService = handler;
     }
@@ -50,7 +50,7 @@ public class ComInitDbCommand extends AbstractMysqlCommand {
             return Collections.singletonList(new OkResponse(SqlTypeEnum.USE));
         }
         // 获取这个人有权限的数据库列表
-        List<NamespaceInfo> namespaceInfos = mysqlSdkService.getAllDatabaseInfo();
+        List<NamespaceInfo> namespaceInfos = mysqlSdkService.getAllNamespaceInfo();
         Optional<NamespaceInfo> first = namespaceInfos.stream().filter(t -> StringUtil.equalsIgnoreCase(t.getSchemaName(), sql)).findFirst();
         if (first.isPresent()) {
             NamespaceInfo namespaceInfo = first.get();

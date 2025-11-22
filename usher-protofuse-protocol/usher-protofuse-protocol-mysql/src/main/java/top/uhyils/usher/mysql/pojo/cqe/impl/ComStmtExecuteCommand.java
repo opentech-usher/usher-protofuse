@@ -2,7 +2,7 @@ package top.uhyils.usher.mysql.pojo.cqe.impl;
 
 import java.util.ArrayList;
 import java.util.List;
-import top.uhyils.usher.mysql.MysqlServiceHandler;
+import top.uhyils.usher.mysql.MysqlProtofuseHandler;
 import top.uhyils.usher.mysql.content.MysqlContent;
 import top.uhyils.usher.mysql.enums.FieldTypeToByteEnum;
 import top.uhyils.usher.mysql.enums.MysqlCommandTypeEnum;
@@ -22,7 +22,7 @@ import top.uhyils.usher.mysql.util.Proto;
 public class ComStmtExecuteCommand extends MysqlSqlCommand {
 
 
-    private final MysqlServiceHandler serviceHandler;
+    private final MysqlProtofuseHandler serviceHandler;
 
     /**
      * 预处理语句
@@ -44,7 +44,7 @@ public class ComStmtExecuteCommand extends MysqlSqlCommand {
      */
     private PrepareMarkEnum parse;
 
-    public ComStmtExecuteCommand(byte[] mysqlBytes, MysqlServiceHandler serviceHandler) {
+    public ComStmtExecuteCommand(byte[] mysqlBytes, MysqlProtofuseHandler serviceHandler) {
         super(mysqlBytes);
         this.serviceHandler = serviceHandler;
     }

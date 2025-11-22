@@ -10,7 +10,7 @@ import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import top.uhyils.usher.mysql.MysqlServiceHandler;
+import top.uhyils.usher.mysql.MysqlProtofuseHandler;
 import top.uhyils.usher.mysql.decode.MysqlDecoder;
 
 /**
@@ -21,7 +21,7 @@ public class MysqlNettyServer extends ChannelInitializer<SocketChannel> {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(MysqlNettyServer.class.getName());
 
-    private final MysqlServiceHandler mysqlServiceHandler;
+    private final MysqlProtofuseHandler mysqlServiceHandler;
 
     private final Integer port;
 
@@ -35,7 +35,7 @@ public class MysqlNettyServer extends ChannelInitializer<SocketChannel> {
      */
     private EventLoopGroup workerGroup;
 
-    public MysqlNettyServer(MysqlServiceHandler mysqlServiceHandler, Integer port) {
+    public MysqlNettyServer(MysqlProtofuseHandler mysqlServiceHandler, Integer port) {
         this.mysqlServiceHandler = mysqlServiceHandler;
         this.port = port;
     }

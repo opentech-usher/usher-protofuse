@@ -18,7 +18,7 @@ import org.slf4j.LoggerFactory;
 import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.exception.ProtofuseException;
 import top.uhyils.usher.common.user.ProtofuseSession;
-import top.uhyils.usher.mysql.MysqlServiceHandler;
+import top.uhyils.usher.mysql.MysqlProtofuseHandler;
 import top.uhyils.usher.mysql.content.MySqlLoginInfoHelper;
 import top.uhyils.usher.mysql.content.MysqlContent;
 import top.uhyils.usher.mysql.decode.MysqlDecoder;
@@ -76,14 +76,14 @@ public class MysqlInfoNettyHandler extends ChannelInboundHandlerAdapter implemen
     /**
      * mysql协议相关服务处理器
      */
-    private final MysqlServiceHandler mysqlServiceHandler;
+    private final MysqlProtofuseHandler mysqlServiceHandler;
 
     /**
      * 连接
      */
     private Channel mysqlChannel;
 
-    public MysqlInfoNettyHandler(MysqlServiceHandler mysqlServiceHandler) {
+    public MysqlInfoNettyHandler(MysqlProtofuseHandler mysqlServiceHandler) {
         this.mysqlServiceHandler = mysqlServiceHandler;
     }
 
