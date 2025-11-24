@@ -13,10 +13,19 @@ import top.uhyils.usher.node.pojo.NodeModuleInfo;
  */
 public abstract class AbstractCallNode implements CallNode {
 
+    /**
+     * 节点信息
+     */
     protected NodeModuleInfo nodeModuleInfo;
 
+    /**
+     * 节点处理器
+     */
     protected AbstractNodeHandler nodeHandler;
 
+    /**
+     * 当前节点的调用命令
+     */
     protected SqlInvokeCommand myInvokeCommand;
 
     public AbstractCallNode(SqlInvokeCommand myInvokeCommand, NodeModuleInfo nodeModuleInfo, AbstractNodeHandler nodeHandler) {

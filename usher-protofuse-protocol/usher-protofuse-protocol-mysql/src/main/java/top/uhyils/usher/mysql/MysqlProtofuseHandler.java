@@ -86,7 +86,7 @@ public interface MysqlProtofuseHandler {
      *
      * @return 执行结果封装为MysqlResponse列表
      */
-    List<MysqlResponse> execute(String sql);
+    List<MysqlResponse> execute(String sql, Long trace, List<Integer> rpcIds);
 
 
     /**

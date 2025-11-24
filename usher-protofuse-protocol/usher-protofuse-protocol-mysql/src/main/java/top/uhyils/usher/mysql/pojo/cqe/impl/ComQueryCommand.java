@@ -12,6 +12,8 @@ import top.uhyils.usher.mysql.enums.MysqlCommandTypeEnum;
 import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
 import top.uhyils.usher.mysql.pojo.response.impl.ErrResponse;
 import top.uhyils.usher.mysql.util.Proto;
+import top.uhyils.usher.plan.pojo.SqlComment;
+import top.uhyils.usher.plan.util.SqlStringUtil;
 
 
 /**
@@ -43,14 +45,20 @@ public class ComQueryCommand extends MysqlSqlCommand {
         if (StringUtil.isEmpty(completeSql)) {
             return Collections.singletonList(ErrResponse.build("sql语句不能为空"));
         }
+
+        SqlComment comment = SqlStringUtil.extractHeaderComment(sql);
+        Long trace = comment != null ? comment.getTrace() : null;
+        List<Integer> rpcIds = comment != null ? comment.getRpcIds() : null;
+
         if (mysqlServiceHandler.showSqlLog()) {
             logger.info("[protofuse] mysql协议sql执行了:{}", completeSql);
         }
+
         String[] split = completeSql.split(";");
         split = mysqlServiceHandler.beforeSqlInvoke(split);
         List<MysqlResponse> result = new ArrayList<>();
         for (String sql : split) {
-            List<MysqlResponse> execute = mysqlServiceHandler.execute(sql);
+            List<MysqlResponse> execute = mysqlServiceHandler.execute(sql, trace, rpcIds);
             result.addAll(execute);
             mysqlServiceHandler.afterSqlInvoke(sql, execute);
         }

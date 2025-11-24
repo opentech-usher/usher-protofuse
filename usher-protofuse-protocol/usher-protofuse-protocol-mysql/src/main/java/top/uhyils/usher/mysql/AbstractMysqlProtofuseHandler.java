@@ -77,8 +77,6 @@ import top.uhyils.usher.node.pojo.NodeModuleInfo;
 import top.uhyils.usher.plan.PlanHandler;
 import top.uhyils.usher.plan.exception.SqlParseException;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
-import top.uhyils.usher.plan.pojo.SqlComment;
-import top.uhyils.usher.plan.util.SqlStringUtil;
 import top.uhyils.usher.protocol.AbstractProtocolCoreHandler;
 import top.uhyils.usher.protocol.ProtocolContext;
 
@@ -240,16 +238,12 @@ public abstract class AbstractMysqlProtofuseHandler extends AbstractProtocolCore
      * @return 执行结果封装为MysqlResponse列表
      */
     @Override
-    public List<MysqlResponse> execute(String sql) {
+    public List<MysqlResponse> execute(String sql, Long trace, List<Integer> rpcIds) {
         List<MysqlResponse> result = new ArrayList<>();
-
-        SqlComment comment = SqlStringUtil.extractHeaderComment(sql);
 
         NodeInvokeResult execute;
         try {
             Map<String, String> headers = new HashMap<>();
-            Long trace = comment != null ? comment.getTrace() : null;
-            List<Integer> rpcIds = comment != null ? comment.getRpcIds() : null;
             execute = invoke(sql, headers, new ProtocolContext(), command -> {
                 boolean isSysTable = MysqlContent.SYS_DATABASE.contains(command.getNamespace());
                 return isSysTable ? new SysProviderCallNode(command.getNamespace(), command.getModule(), command.getAlias(), planHandler()) : nodeHandler().makeNode(command);

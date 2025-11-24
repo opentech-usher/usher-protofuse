@@ -16,6 +16,7 @@ import top.uhyils.usher.node.handler.impl.AbstractNodeHandler;
 import top.uhyils.usher.node.pojo.CallInfo;
 import top.uhyils.usher.node.pojo.NodeModuleInfo;
 import top.uhyils.usher.node.util.HttpUtil;
+import top.uhyils.usher.util.LogUtil;
 
 /**
  * @author uhyils <247452312@qq.com>
@@ -63,11 +64,13 @@ public class HttpLeafCallNode extends AbstractLeafCallNode {
         String string = params.getString(PARAMS_KEY);
         if (StringUtil.isNotEmpty(string)) {
             if (!StringUtil.isJson(string)) {
+                LogUtil.info("发送http请求, method:{}, url:{}", method, url);
                 String send = HttpUtil.send(method, url, header, string);
                 return dealStrResult(send);
             }
             sendParams.putAll(JSONObject.parseObject(string));
         }
+        LogUtil.info("发送http请求, method:{}, url:{}", method, url);
         String send = HttpUtil.send(method, url, sendHeaders, sendParams);
         return dealStrResult(send);
     }
