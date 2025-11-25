@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2015 Baidu, Inc. All Rights Reserved.
  */
-package top.uhyils.usher.mysql.util;
+package top.uhyils.usher.redis.util;
 
 import java.util.ArrayList;
 import org.apache.commons.codec.DecoderException;
@@ -12,21 +12,28 @@ import org.slf4j.LoggerFactory;
 
 /**
  * 协议解析工具
+ * 根据mysql协议解析工具转换而来
  * 参考: https://gitee.com/337163833/avalon.git
  */
-public class Proto {
+public class RedisProto {
 
-    private static final Logger logger = LoggerFactory.getLogger(Proto.class);
+    private static final Logger logger = LoggerFactory.getLogger(RedisProto.class);
 
+    /**
+     * 内容
+     */
     public byte[] packet = null;
 
+    /**
+     * 偏移
+     */
     public int offset = 0;
 
-    public Proto(byte[] packet) {
+    public RedisProto(byte[] packet) {
         this.packet = packet;
     }
 
-    public Proto(byte[] packet, int offset) {
+    public RedisProto(byte[] packet, int offset) {
         this.packet = packet;
         this.offset = offset;
     }
@@ -72,7 +79,7 @@ public class Proto {
     }
 
     public static byte[] build_lenenc_str(String str) {
-        return Proto.build_lenenc_str(str, false);
+        return RedisProto.build_lenenc_str(str, false);
     }
 
     public static byte[] build_lenenc_str(String str, boolean base64) {
@@ -87,8 +94,8 @@ public class Proto {
             strsize = Base64.decodeBase64(str).length;
         }
 
-        byte[] size = Proto.build_lenenc_int(strsize);
-        byte[] strByte = Proto.build_fixed_str(strsize, str, base64);
+        byte[] size = RedisProto.build_lenenc_int(strsize);
+        byte[] strByte = RedisProto.build_fixed_str(strsize, str, base64);
         byte[] packet = new byte[size.length + strByte.length];
         System.arraycopy(size, 0, packet, 0, size.length);
         System.arraycopy(strByte, 0, packet, size.length, strByte.length);
@@ -146,7 +153,7 @@ public class Proto {
     }
 
     public static byte[] build_null_str(String str) {
-        return Proto.build_null_str(str, false);
+        return RedisProto.build_null_str(str, false);
     }
 
     public static byte[] build_null_str(String str, boolean base64) {
@@ -154,23 +161,23 @@ public class Proto {
         if (base64) {
             size = Base64.decodeBase64(str).length + 1;
         }
-        return Proto.build_fixed_str(str.length() + 1, str, base64);
+        return RedisProto.build_fixed_str(str.length() + 1, str, base64);
     }
 
     public static byte[] build_fixed_str(long size, String str) {
-        return Proto.build_fixed_str((int) size, str);
+        return RedisProto.build_fixed_str((int) size, str);
     }
 
     public static byte[] build_fixed_str(int size, String str) {
-        return Proto.build_fixed_str(size, str, false);
+        return RedisProto.build_fixed_str(size, str, false);
     }
 
     public static byte[] build_fixed_str(long size, String str, boolean base64) {
-        return Proto.build_fixed_str((int) size, str, base64);
+        return RedisProto.build_fixed_str((int) size, str, base64);
     }
 
     public static byte[] build_eop_str(String str) {
-        return Proto.build_eop_str(str, false);
+        return RedisProto.build_eop_str(str, false);
     }
 
     public static byte[] build_eop_str(String str, boolean base64) {
@@ -178,11 +185,11 @@ public class Proto {
         if (base64) {
             size = Base64.decodeBase64(str).length;
         }
-        return Proto.build_fixed_str(size, str, base64);
+        return RedisProto.build_fixed_str(size, str, base64);
     }
 
     public static byte[] build_filler(int len) {
-        return Proto.build_filler(len, (byte) 0x00);
+        return RedisProto.build_filler(len, (byte) 0x00);
     }
 
     public static byte[] build_filler(int len, byte filler_value) {
@@ -194,7 +201,7 @@ public class Proto {
     }
 
     public static byte[] build_filler(int len, int filler_value) {
-        return Proto.build_filler(len, (byte) filler_value);
+        return RedisProto.build_filler(len, (byte) filler_value);
     }
 
     public static byte[] build_byte(byte value) {
@@ -274,7 +281,7 @@ public class Proto {
         StringBuilder str = new StringBuilder(len);
 
         for (int i = start; i < end; i++) {
-            str.append(Proto.int2char(packet[i]));
+            str.append(RedisProto.int2char(packet[i]));
             this.offset += 1;
         }
 

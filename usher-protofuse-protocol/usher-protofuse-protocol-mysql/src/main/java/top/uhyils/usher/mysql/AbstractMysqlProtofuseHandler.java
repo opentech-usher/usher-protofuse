@@ -70,8 +70,8 @@ import top.uhyils.usher.mysql.pojo.response.impl.AuthResponse;
 import top.uhyils.usher.mysql.pojo.response.impl.ErrResponse;
 import top.uhyils.usher.mysql.pojo.response.impl.OkResponse;
 import top.uhyils.usher.mysql.pojo.response.impl.ResultSetResponse;
+import top.uhyils.usher.mysql.util.MysqlProto;
 import top.uhyils.usher.mysql.util.MysqlUtil;
-import top.uhyils.usher.mysql.util.Proto;
 import top.uhyils.usher.node.handler.impl.AbstractNodeHandler;
 import top.uhyils.usher.node.pojo.NodeModuleInfo;
 import top.uhyils.usher.plan.PlanHandler;
@@ -587,9 +587,9 @@ public abstract class AbstractMysqlProtofuseHandler extends AbstractProtocolCore
      * @return 索引号
      */
     private long findIndex(byte[] mysqlBytes) {
-        Proto proto = new Proto(mysqlBytes);
-        proto.getFixedInt(3);
-        return proto.getFixedInt(1);
+        MysqlProto mysqlProto = new MysqlProto(mysqlBytes);
+        mysqlProto.getFixedInt(3);
+        return mysqlProto.getFixedInt(1);
     }
 
     /**
