@@ -23,7 +23,7 @@ public class MysqlDecoder extends ByteToMessageDecoder {
             return;
         }
         if (logger.isDebugEnabled()) {
-            logger.debug("[protofuse] 客户端发来请求:\n" + MysqlUtil.dump(packet));
+            logger.debug("[protofuse] mysql客户端发来请求:\n" + MysqlUtil.dump(packet));
 
         }
         out.add(packet);

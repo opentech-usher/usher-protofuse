@@ -11,7 +11,7 @@ import top.uhyils.usher.mysql.MysqlProtofuseHandler;
 import top.uhyils.usher.mysql.enums.MysqlCommandTypeEnum;
 import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
 import top.uhyils.usher.mysql.pojo.response.impl.ErrResponse;
-import top.uhyils.usher.mysql.util.Proto;
+import top.uhyils.usher.mysql.util.MysqlProto;
 import top.uhyils.usher.plan.pojo.SqlComment;
 import top.uhyils.usher.plan.util.SqlStringUtil;
 
@@ -76,8 +76,8 @@ public class ComQueryCommand extends MysqlSqlCommand {
 
     @Override
     protected void load() {
-        Proto proto = new Proto(mysqlBytes, 5);
-        this.completeSql = proto.get_null_str();
+        MysqlProto mysqlProto = new MysqlProto(mysqlBytes, 5);
+        this.completeSql = mysqlProto.get_null_str();
     }
 
 }

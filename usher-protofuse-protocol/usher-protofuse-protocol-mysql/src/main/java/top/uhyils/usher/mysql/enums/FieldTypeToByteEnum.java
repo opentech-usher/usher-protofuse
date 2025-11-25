@@ -5,7 +5,7 @@ import java.util.function.Function;
 import top.uhyils.usher.common.enums.FieldTypeEnum;
 import top.uhyils.usher.common.exception.ProtofuseException;
 import top.uhyils.usher.common.pojo.FieldInfo;
-import top.uhyils.usher.mysql.util.Proto;
+import top.uhyils.usher.mysql.util.MysqlProto;
 
 /**
  * mysql列类型
@@ -105,9 +105,9 @@ public enum FieldTypeToByteEnum {
     /**
      * 解析byte
      */
-    private final Function<Proto, Object> parseByte;
+    private final Function<MysqlProto, Object> parseByte;
 
-    FieldTypeToByteEnum(byte code, Function<Proto, Object> parseByte) {
+    FieldTypeToByteEnum(byte code, Function<MysqlProto, Object> parseByte) {
         this.code = code;
         this.parseByte = parseByte;
     }
@@ -154,8 +154,8 @@ public enum FieldTypeToByteEnum {
      *
      * @return
      */
-    public Object invokeProto(Proto proto) {
-        return parseByte.apply(proto);
+    public Object invokeProto(MysqlProto mysqlProto) {
+        return parseByte.apply(mysqlProto);
     }
 
 }

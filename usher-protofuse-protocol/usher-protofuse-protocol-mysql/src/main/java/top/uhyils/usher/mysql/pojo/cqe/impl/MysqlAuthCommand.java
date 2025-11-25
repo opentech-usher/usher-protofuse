@@ -15,8 +15,8 @@ import top.uhyils.usher.mysql.pojo.cqe.AbstractMysqlCommand;
 import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
 import top.uhyils.usher.mysql.pojo.response.impl.ErrResponse;
 import top.uhyils.usher.mysql.pojo.response.impl.OkResponse;
+import top.uhyils.usher.mysql.util.MysqlProto;
 import top.uhyils.usher.mysql.util.MysqlUtil;
-import top.uhyils.usher.mysql.util.Proto;
 
 
 /**
@@ -176,23 +176,23 @@ public class MysqlAuthCommand extends AbstractMysqlCommand {
 
     @Override
     protected void load() {
-        Proto proto = new Proto(mysqlBytes, 3);
-        this.sequenceId = proto.getFixedInt(1);
-        this.abilityFlags = proto.getFixedInt(4);
-        this.maxMsgSize = proto.getFixedInt(4);
-        this.charset = proto.getFixedInt(1);
+        MysqlProto mysqlProto = new MysqlProto(mysqlBytes, 3);
+        this.sequenceId = mysqlProto.getFixedInt(1);
+        this.abilityFlags = mysqlProto.getFixedInt(4);
+        this.maxMsgSize = mysqlProto.getFixedInt(4);
+        this.charset = mysqlProto.getFixedInt(1);
         // 32位填充值
-        proto.get_filler(23);
-        if (!proto.has_remaining_data()) {
+        mysqlProto.get_filler(23);
+        if (!mysqlProto.has_remaining_data()) {
             throw new RuntimeException("暂不支持mysql的SSL连接,请在连接串后添加<useSSL=false>");
         }
-        this.username = proto.get_null_str();
+        this.username = mysqlProto.get_null_str();
 
-        this.challengeLength = proto.get_lenenc_int();
-        this.challenge = proto.get_fixed_str(this.challengeLength, true);
+        this.challengeLength = mysqlProto.get_lenenc_int();
+        this.challenge = mysqlProto.get_fixed_str(this.challengeLength, true);
 
         if (MysqlUtil.hasAbility(this.abilityFlags, ClientPowerEnum.CLIENT_CONNECT_WITH_DB.getCode())) {
-            this.dbName = proto.get_null_str();
+            this.dbName = mysqlProto.get_null_str();
             if (StringUtil.isNotEmpty(dbName)) {
                 ProtofuseSession value = ProtofuseContent.getCallerInfo();
                 value.setNamespace(dbName);
@@ -200,7 +200,7 @@ public class MysqlAuthCommand extends AbstractMysqlCommand {
         }
 
         if (MysqlUtil.hasAbility(this.abilityFlags, ClientPowerEnum.CLIENT_SECURE_CONNECTION.getCode())) {
-            this.pluginName = proto.get_null_str();
+            this.pluginName = mysqlProto.get_null_str();
         }
     }
 }

@@ -16,7 +16,7 @@ import top.uhyils.usher.mysql.pojo.cqe.AbstractMysqlCommand;
 import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
 import top.uhyils.usher.mysql.pojo.response.impl.ErrResponse;
 import top.uhyils.usher.mysql.pojo.response.impl.OkResponse;
-import top.uhyils.usher.mysql.util.Proto;
+import top.uhyils.usher.mysql.util.MysqlProto;
 
 
 /**
@@ -68,8 +68,8 @@ public class ComInitDbCommand extends AbstractMysqlCommand {
 
     @Override
     protected void load() {
-        Proto proto = new Proto(mysqlBytes, 4);
-        this.sql = proto.get_lenenc_str().trim().toUpperCase(Locale.ROOT);
+        MysqlProto mysqlProto = new MysqlProto(mysqlBytes, 4);
+        this.sql = mysqlProto.get_lenenc_str().trim().toUpperCase(Locale.ROOT);
 
     }
 

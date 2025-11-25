@@ -58,8 +58,8 @@ public final class MysqlUtil {
      * @return
      */
     public static MysqlCommandTypeEnum load(byte[] mysqlBytes) {
-        Proto proto = new Proto(mysqlBytes, 4);
-        long type = proto.getFixedInt(1);
+        MysqlProto mysqlProto = new MysqlProto(mysqlBytes, 4);
+        long type = mysqlProto.getFixedInt(1);
         return MysqlCommandTypeEnum.parse(type);
     }
 
@@ -166,7 +166,7 @@ public final class MysqlUtil {
     }
 
     public static int getBytesSize(byte[] packet) {
-        return (int) new Proto(packet).getFixedInt(3);
+        return (int) new MysqlProto(packet).getFixedInt(3);
     }
 
     /**

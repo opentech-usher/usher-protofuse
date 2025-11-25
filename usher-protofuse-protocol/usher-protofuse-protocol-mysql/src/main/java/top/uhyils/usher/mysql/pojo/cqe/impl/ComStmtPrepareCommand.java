@@ -10,7 +10,7 @@ import top.uhyils.usher.mysql.pojo.DTO.PrepareInfo;
 import top.uhyils.usher.mysql.pojo.cqe.AbstractMysqlCommand;
 import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
 import top.uhyils.usher.mysql.pojo.response.impl.OkResponse;
-import top.uhyils.usher.mysql.util.Proto;
+import top.uhyils.usher.mysql.util.MysqlProto;
 
 
 /**
@@ -42,8 +42,8 @@ public class ComStmtPrepareCommand extends AbstractMysqlCommand {
 
     @Override
     protected void load() {
-        Proto proto = new Proto(mysqlBytes, 1);
-        String sql = proto.get_lenenc_str();
+        MysqlProto mysqlProto = new MysqlProto(mysqlBytes, 1);
+        String sql = mysqlProto.get_lenenc_str();
         this.prepareId = MysqlContent.MYSQL_TCP_INFO.get().addPrepareSql(new PrepareInfo(sql));
     }
 

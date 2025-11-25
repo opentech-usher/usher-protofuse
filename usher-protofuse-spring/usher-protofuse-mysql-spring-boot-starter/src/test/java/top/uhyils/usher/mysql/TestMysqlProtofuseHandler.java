@@ -15,14 +15,12 @@ import top.uhyils.usher.common.enums.InvokeTypeEnum;
 import top.uhyils.usher.common.pojo.ModuleDTO;
 import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.user.LoginUserDTO;
-import top.uhyils.usher.common.user.ProtofuseSession;
 import top.uhyils.usher.context.TraceContext;
 import top.uhyils.usher.mysql.pojo.DTO.UserInfo;
 import top.uhyils.usher.mysql.pojo.cqe.TableQuery;
 import top.uhyils.usher.mysql.pojo.cqe.UserQuery;
 import top.uhyils.usher.mysql.pojo.cqe.impl.MysqlAuthCommand;
 import top.uhyils.usher.mysql.pojo.entity.MysqlTcpLink;
-import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
 import top.uhyils.usher.node.pojo.CallInfo;
 import top.uhyils.usher.node.pojo.NodeModuleInfo;
 
@@ -131,40 +129,6 @@ public class TestMysqlProtofuseHandler extends AbstractMysqlProtofuseHandler {
         TraceContext.clean();
         // 每次响应前清理trace
         super.onChannelRead(ctx, mysqlBytes);
-    }
-
-    /**
-     * sql执行前切面
-     *
-     * @param sqlList
-     *
-     * @return
-     */
-    @Override
-    public String[] beforeSqlInvoke(String[] sqlList) {
-        return super.beforeSqlInvoke(sqlList);
-    }
-
-    /**
-     * 单个sql执行后切面
-     *
-     * @param sql
-     * @param execute
-     */
-    @Override
-    public void afterSqlInvoke(String sql, List<MysqlResponse> execute) {
-        super.afterSqlInvoke(sql, execute);
-    }
-
-    /**
-     * 全部sql执行后切面
-     *
-     * @param sqls
-     * @param result
-     */
-    @Override
-    public void afterAllSqlInvoke(String[] sqls, List<MysqlResponse> result) {
-        super.afterAllSqlInvoke(sqls, result);
     }
 
     /**
