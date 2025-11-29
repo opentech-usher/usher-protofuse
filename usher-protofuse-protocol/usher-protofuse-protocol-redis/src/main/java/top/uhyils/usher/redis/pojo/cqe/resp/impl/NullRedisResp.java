@@ -6,7 +6,6 @@ import java.util.List;
 import top.uhyils.usher.redis.enums.RedisRespTypeEnum;
 import top.uhyils.usher.redis.pojo.cqe.resp.AbstractRedisResp;
 import top.uhyils.usher.redis.pojo.cqe.resp.SimpleRedisResp;
-import top.uhyils.usher.redis.pojo.response.RedisResponse;
 
 /**
  * @author uhyils <247452312@qq.com>
@@ -25,7 +24,7 @@ public class NullRedisResp extends AbstractRedisResp {
      * @return
      */
     @Override
-    public List<SimpleRedisResp> getCommands() {
+    public List<SimpleRedisResp> getSubResp() {
         return Collections.emptyList();
     }
 
@@ -50,8 +49,13 @@ public class NullRedisResp extends AbstractRedisResp {
     }
 
 
+    /**
+     * 值
+     *
+     * @return
+     */
     @Override
-    public List<RedisResponse> invoke(AttributesRedisResp attributes) {
+    protected List<byte[]> valueBytes() {
         return Collections.emptyList();
     }
 }

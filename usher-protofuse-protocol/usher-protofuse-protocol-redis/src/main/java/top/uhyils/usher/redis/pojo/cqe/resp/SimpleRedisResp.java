@@ -3,8 +3,6 @@ package top.uhyils.usher.redis.pojo.cqe.resp;
 
 import java.util.List;
 import top.uhyils.usher.redis.enums.RedisRespTypeEnum;
-import top.uhyils.usher.redis.pojo.cqe.resp.impl.AttributesRedisResp;
-import top.uhyils.usher.redis.pojo.response.RedisResponse;
 
 /**
  * 简单的redis命令
@@ -19,7 +17,7 @@ public interface SimpleRedisResp extends Comparable<SimpleRedisResp> {
      *
      * @return
      */
-    List<SimpleRedisResp> getCommands();
+    List<SimpleRedisResp> getSubResp();
 
     /**
      * 命令类型
@@ -29,18 +27,17 @@ public interface SimpleRedisResp extends Comparable<SimpleRedisResp> {
     RedisRespTypeEnum type();
 
     /**
-     * 值
+     * 纯净值,不包含前缀符号/分隔符等协议内容的值
      *
      * @return
      */
     String value();
 
     /**
-     * 执行命令
-     *
-     * @param attributes 属性
+     * 转为字节
      *
      * @return
      */
-    List<RedisResponse> invoke(AttributesRedisResp attributes);
+    byte[] toByte();
+
 }

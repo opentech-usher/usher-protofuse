@@ -22,6 +22,11 @@ public class RedisContent {
     public static final String DELIMITER = "\r\n";
 
     /**
+     * 执行成功返回
+     */
+    public static final String SUCESS_RESPONSE = "ok";
+
+    /**
      * 默认的分隔符第一个
      */
     public static final byte FIRST_DELIMITER = '\r';

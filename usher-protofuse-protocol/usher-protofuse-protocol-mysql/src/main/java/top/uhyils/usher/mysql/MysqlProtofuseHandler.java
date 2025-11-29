@@ -10,13 +10,13 @@ import top.uhyils.usher.common.pojo.ModuleDTO;
 import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
 import top.uhyils.usher.common.user.LoginUserDTO;
-import top.uhyils.usher.mysql.pojo.DTO.LoginResInfo;
 import top.uhyils.usher.mysql.pojo.DTO.UserInfo;
 import top.uhyils.usher.mysql.pojo.cqe.TableQuery;
 import top.uhyils.usher.mysql.pojo.cqe.UserQuery;
 import top.uhyils.usher.mysql.pojo.cqe.impl.MysqlAuthCommand;
 import top.uhyils.usher.mysql.pojo.entity.MysqlTcpLink;
 import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
+import top.uhyils.usher.pojo.DTO.LoginResInfo;
 
 /**
  * @author uhyils <247452312@qq.com>

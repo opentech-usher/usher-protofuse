@@ -1,15 +1,22 @@
 package top.uhyils.usher.redis.pojo.cqe.command;
 
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import top.uhyils.usher.common.content.ProtofuseContent;
 import top.uhyils.usher.common.user.LoginUserDTO;
 import top.uhyils.usher.common.user.ProtofuseSession;
+import top.uhyils.usher.context.TraceContext;
+import top.uhyils.usher.plan.pojo.SqlComment;
+import top.uhyils.usher.redis.RedisProtofuseHandler;
 import top.uhyils.usher.redis.content.RedisContent;
 import top.uhyils.usher.redis.content.RedisLoginInfoHelper;
-import top.uhyils.usher.redis.pojo.cqe.command.impl.AttributesRedisCommand;
-import top.uhyils.usher.ustream.UStream;
+import top.uhyils.usher.redis.pojo.cqe.resp.RedisRespFactory;
+import top.uhyils.usher.redis.pojo.cqe.resp.SimpleRedisResp;
+import top.uhyils.usher.redis.pojo.cqe.resp.impl.AttributesRedisResp;
 
 /**
  * @author uhyils <247452312@qq.com>
@@ -17,15 +24,23 @@ import top.uhyils.usher.ustream.UStream;
  */
 public abstract class AbstractRedisCommand implements SimpleRedisCommand {
 
-    private AttributesRedisCommand attributes;
+    /**
+     * 属性
+     */
+    protected AttributesRedisResp attributes;
 
+    /**
+     * 处理器
+     */
+    protected RedisProtofuseHandler handler;
 
-    public AbstractRedisCommand(AttributesRedisCommand attributes) {
-        this();
+    public AbstractRedisCommand(RedisProtofuseHandler handler, AttributesRedisResp attributes) {
+        this(handler);
         this.attributes = attributes;
     }
 
-    protected AbstractRedisCommand() {
+    protected AbstractRedisCommand(RedisProtofuseHandler handler) {
+        this.handler = handler;
         ProtofuseSession protofuseSession = ProtofuseContent.getCallerInfo();
         LoginUserDTO userInfo = protofuseSession.getUserDTO();
         if (userInfo != null) {
@@ -106,32 +121,69 @@ public abstract class AbstractRedisCommand implements SimpleRedisCommand {
     }
 
     /**
-     * 移除掩码
-     *
-     * @param value
+     * 值
      *
      * @return
      */
-    protected String removeMask(String value) {
-        return value.substring(type().getMask().length());
-    }
-
-
-    /**
-     * 根据分隔符获取所有值
-     *
-     * @return
-     */
-    protected List<String> findByDelimiter(String value) {
-        return UStream.of(value.split(RedisContent.DELIMITER)).toList();
+    @Override
+    public String value() {
+        StringBuilder sb = new StringBuilder();
+        if (attributes != null) {
+            sb.append(attributes.value());
+        }
+        sb.append(RedisContent.DELIMITER);
+        sb.append(getResp().value());
+        sb.append(RedisContent.DELIMITER);
+        return sb.toString();
     }
 
     /**
-     * 根据分隔符获取所有值
+     * 执行命令
      *
      * @return
      */
-    protected String findFirstByDelimiter(String value) {
+    @Override
+    public List<SimpleRedisResp> invoke() {
+        return Collections.singletonList(RedisRespFactory.createErrorResponse("暂未支持命令: " + type().getCode()));
+    }
 
+    /**
+     * 获取链路追踪信息
+     *
+     * @return
+     */
+    protected Optional<SqlComment> traceInfo() {
+        // 获取链路追踪相关信息
+        SimpleRedisResp traceId = attributes.get(TraceContext.NORMAL_HEADER_TRACE_ID);
+        SimpleRedisResp rpcIdsStr = attributes.get(TraceContext.HEADER_RPC);
+        // 尝试解析SQL注释中的链路追踪信息
+        return Optional.ofNullable(SqlComment.tryParse(traceId.value(), rpcIdsStr.value()));
+    }
+
+    /**
+     * 执行SQL
+     *
+     * @param completeSql
+     * @param trace
+     * @param rpcIds
+     *
+     * @return
+     */
+    protected List<SimpleRedisResp> executeSql(String completeSql, Long trace, List<Integer> rpcIds) {
+        // 分割多条SQL语句，并进行前置处理
+        String[] split = completeSql.split(";");
+        split = handler.beforeSqlInvoke(split);
+
+        // 逐条执行SQL，并收集结果
+        List<SimpleRedisResp> result = new ArrayList<>();
+        for (String sql : split) {
+            List<SimpleRedisResp> execute = handler.execute(sql, trace, rpcIds);
+            result.addAll(execute);
+            handler.afterSqlInvoke(sql, execute);
+        }
+
+        // 所有SQL执行完成后的后置处理
+        handler.afterAllSqlInvoke(split, result);
+        return result;
     }
 }

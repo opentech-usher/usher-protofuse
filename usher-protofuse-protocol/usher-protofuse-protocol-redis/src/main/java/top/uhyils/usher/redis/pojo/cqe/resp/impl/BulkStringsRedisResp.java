@@ -1,12 +1,13 @@
 package top.uhyils.usher.redis.pojo.cqe.resp.impl;
 
 
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import top.uhyils.usher.redis.enums.RedisRespTypeEnum;
 import top.uhyils.usher.redis.pojo.cqe.resp.AbstractRedisResp;
 import top.uhyils.usher.redis.pojo.cqe.resp.SimpleRedisResp;
-import top.uhyils.usher.redis.pojo.response.RedisResponse;
 
 /**
  * @author uhyils <247452312@qq.com>
@@ -26,7 +27,7 @@ public class BulkStringsRedisResp extends AbstractRedisResp {
      * @return
      */
     @Override
-    public List<SimpleRedisResp> getCommands() {
+    public List<SimpleRedisResp> getSubResp() {
         return Collections.emptyList();
     }
 
@@ -47,12 +48,31 @@ public class BulkStringsRedisResp extends AbstractRedisResp {
      */
     @Override
     public String value() {
-        return value.toString();
+        return value;
     }
 
-
+    /**
+     * 值
+     *
+     * @return
+     */
     @Override
-    public List<RedisResponse> invoke(AttributesRedisResp attributes) {
-        return Collections.emptyList();
+    protected List<byte[]> valueBytes() {
+        ArrayList<byte[]> result = new ArrayList<>();
+        result.add(value.getBytes(StandardCharsets.UTF_8));
+        return result;
+    }
+
+    /**
+     * 前缀
+     *
+     * @return
+     */
+    @Override
+    protected List<byte[]> prefix() {
+        List<byte[]> result = new ArrayList<>(super.prefix());
+        byte[] valueBytes = value.getBytes(StandardCharsets.UTF_8);
+        result.add(Integer.toString(valueBytes.length).getBytes(StandardCharsets.UTF_8));
+        return result;
     }
 }

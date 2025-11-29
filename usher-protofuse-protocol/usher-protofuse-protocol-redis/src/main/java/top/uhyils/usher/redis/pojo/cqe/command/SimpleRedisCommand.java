@@ -3,6 +3,7 @@ package top.uhyils.usher.redis.pojo.cqe.command;
 
 import java.util.List;
 import top.uhyils.usher.redis.enums.RedisCommandTypeEnum;
+import top.uhyils.usher.redis.pojo.cqe.resp.SimpleRedisResp;
 
 /**
  * 简单的redis命令
@@ -13,11 +14,11 @@ import top.uhyils.usher.redis.enums.RedisCommandTypeEnum;
 public interface SimpleRedisCommand extends Comparable<SimpleRedisCommand> {
 
     /**
-     * 获取子命令(如果有的话)
+     * 获取原始命令(如果有的话)
      *
      * @return
      */
-    List<SimpleRedisCommand> getCommands();
+    SimpleRedisResp getResp();
 
     /**
      * 命令类型
@@ -32,4 +33,11 @@ public interface SimpleRedisCommand extends Comparable<SimpleRedisCommand> {
      * @return
      */
     String value();
+
+    /**
+     * 执行命令
+     *
+     * @return
+     */
+    List<SimpleRedisResp> invoke();
 }

@@ -39,6 +39,11 @@ public class SqlComment implements Serializable {
         return sqlComment;
     }
 
+    @Nullable
+    public static SqlComment tryParse(String traceIdStr, String rpcIdStr) {
+        return tryParse(traceIdStr + "." + rpcIdStr);
+    }
+
 
     public Long getTrace() {
         return trace;

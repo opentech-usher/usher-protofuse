@@ -1,6 +1,7 @@
 package top.uhyils.usher.redis.pojo.cqe.resp.impl;
 
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -10,7 +11,6 @@ import top.uhyils.usher.redis.content.RedisContent;
 import top.uhyils.usher.redis.enums.RedisRespTypeEnum;
 import top.uhyils.usher.redis.pojo.cqe.resp.AbstractRedisResp;
 import top.uhyils.usher.redis.pojo.cqe.resp.SimpleRedisResp;
-import top.uhyils.usher.redis.pojo.response.RedisResponse;
 import top.uhyils.usher.ustream.UStream;
 
 /**
@@ -19,7 +19,7 @@ import top.uhyils.usher.ustream.UStream;
  */
 public class AttributesRedisResp extends AbstractRedisResp {
 
-    private Map<SimpleRedisResp, SimpleRedisResp> kv;
+    private Map<String, SimpleRedisResp> kv;
 
     /**
      * 全命令
@@ -32,7 +32,7 @@ public class AttributesRedisResp extends AbstractRedisResp {
         for (int i = 0; i < allCommands.size(); i += 2) {
             SimpleRedisResp key = allCommands.get(i);
             SimpleRedisResp value = allCommands.get(i + 1);
-            kv.put(key, value);
+            kv.put(key.value(), value);
         }
     }
 
@@ -47,7 +47,7 @@ public class AttributesRedisResp extends AbstractRedisResp {
      * @return
      */
     @Override
-    public List<SimpleRedisResp> getCommands() {
+    public List<SimpleRedisResp> getSubResp() {
         return allCommands;
     }
 
@@ -72,8 +72,45 @@ public class AttributesRedisResp extends AbstractRedisResp {
     }
 
 
+    public SimpleRedisResp get(String key) {
+        return kv.get(key);
+    }
+
+    public SimpleRedisResp put(String key, SimpleRedisResp value) {
+        return kv.put(key, value);
+    }
+
+
+    /**
+     * 值
+     *
+     * @return
+     */
     @Override
-    public List<RedisResponse> invoke(AttributesRedisResp attributes) {
+    protected List<byte[]> valueBytes() {
+        List<byte[]> result = new ArrayList<>();
+        for (SimpleRedisResp value : allCommands) {
+            byte[] valueBytes = value.value().getBytes(StandardCharsets.UTF_8);
+            result.add(valueBytes);
+            result.addAll(super.suffix());
+        }
+        return result;
+    }
+
+    /**
+     * 前缀
+     *
+     * @return
+     */
+    @Override
+    protected List<byte[]> prefix() {
+        List<byte[]> result = new ArrayList<>(super.prefix());
+        result.add(Integer.toString(allCommands.size()).getBytes(StandardCharsets.UTF_8));
+        return result;
+    }
+
+    @Override
+    protected List<byte[]> suffix() {
         return Collections.emptyList();
     }
 }

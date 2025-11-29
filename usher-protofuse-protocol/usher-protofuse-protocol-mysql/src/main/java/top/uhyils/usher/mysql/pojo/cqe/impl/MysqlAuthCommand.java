@@ -10,13 +10,13 @@ import top.uhyils.usher.mysql.content.MysqlContent;
 import top.uhyils.usher.mysql.enums.ClientPowerEnum;
 import top.uhyils.usher.mysql.enums.MysqlCommandTypeEnum;
 import top.uhyils.usher.mysql.enums.SqlTypeEnum;
-import top.uhyils.usher.mysql.pojo.DTO.LoginResInfo;
 import top.uhyils.usher.mysql.pojo.cqe.AbstractMysqlCommand;
 import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
 import top.uhyils.usher.mysql.pojo.response.impl.ErrResponse;
 import top.uhyils.usher.mysql.pojo.response.impl.OkResponse;
 import top.uhyils.usher.mysql.util.MysqlProto;
 import top.uhyils.usher.mysql.util.MysqlUtil;
+import top.uhyils.usher.pojo.DTO.LoginResInfo;
 
 
 /**

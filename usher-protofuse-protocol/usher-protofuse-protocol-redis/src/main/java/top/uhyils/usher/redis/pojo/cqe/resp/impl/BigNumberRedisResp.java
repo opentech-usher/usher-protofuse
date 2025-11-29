@@ -1,12 +1,13 @@
 package top.uhyils.usher.redis.pojo.cqe.resp.impl;
 
 
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import top.uhyils.usher.redis.enums.RedisRespTypeEnum;
 import top.uhyils.usher.redis.pojo.cqe.resp.AbstractRedisResp;
 import top.uhyils.usher.redis.pojo.cqe.resp.SimpleRedisResp;
-import top.uhyils.usher.redis.pojo.response.RedisResponse;
 import top.uhyils.usher.util.Asserts;
 import top.uhyils.usher.util.StringUtil;
 
@@ -30,7 +31,7 @@ public class BigNumberRedisResp extends AbstractRedisResp {
      * @return
      */
     @Override
-    public List<SimpleRedisResp> getCommands() {
+    public List<SimpleRedisResp> getSubResp() {
         return Collections.emptyList();
     }
 
@@ -54,8 +55,16 @@ public class BigNumberRedisResp extends AbstractRedisResp {
         return value;
     }
 
+
+    /**
+     * 值
+     *
+     * @return
+     */
     @Override
-    public List<RedisResponse> invoke(AttributesRedisResp attributes) {
-        return Collections.emptyList();
+    protected List<byte[]> valueBytes() {
+        ArrayList<byte[]> bytes = new ArrayList<>();
+        bytes.add(value.getBytes(StandardCharsets.UTF_8));
+        return bytes;
     }
 }

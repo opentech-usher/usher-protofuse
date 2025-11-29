@@ -31,7 +31,6 @@ import top.uhyils.usher.mysql.enums.MysqlCommandTypeEnum;
 import top.uhyils.usher.mysql.enums.MysqlHandlerStatusEnum;
 import top.uhyils.usher.mysql.enums.SqlTypeEnum;
 import top.uhyils.usher.mysql.node.SysProviderCallNode;
-import top.uhyils.usher.mysql.pojo.DTO.LoginResInfo;
 import top.uhyils.usher.mysql.pojo.cqe.MysqlCommand;
 import top.uhyils.usher.mysql.pojo.cqe.TableQuery;
 import top.uhyils.usher.mysql.pojo.cqe.impl.ComBinlogDumpCommand;
@@ -77,6 +76,7 @@ import top.uhyils.usher.node.pojo.NodeModuleInfo;
 import top.uhyils.usher.plan.PlanHandler;
 import top.uhyils.usher.plan.exception.SqlParseException;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
+import top.uhyils.usher.pojo.DTO.LoginResInfo;
 import top.uhyils.usher.protocol.AbstractProtocolCoreHandler;
 import top.uhyils.usher.protocol.ProtocolContext;
 

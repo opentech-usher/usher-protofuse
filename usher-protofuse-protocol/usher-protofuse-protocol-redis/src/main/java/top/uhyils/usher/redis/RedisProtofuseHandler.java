@@ -10,10 +10,10 @@ import top.uhyils.usher.common.pojo.ModuleDTO;
 import top.uhyils.usher.common.pojo.NamespaceInfo;
 import top.uhyils.usher.common.pojo.info.SqlGlobalVariables;
 import top.uhyils.usher.common.user.LoginUserDTO;
-import top.uhyils.usher.redis.pojo.cqe.TableQuery;
-import top.uhyils.usher.redis.pojo.cqe.command.impl3.RedisAuthCommand;
+import top.uhyils.usher.pojo.DTO.LoginResInfo;
+import top.uhyils.usher.redis.pojo.cqe.command.impl.AuthRedisCommand;
+import top.uhyils.usher.redis.pojo.cqe.resp.SimpleRedisResp;
 import top.uhyils.usher.redis.pojo.entity.RedisTcpLink;
-import top.uhyils.usher.redis.pojo.response.RedisResponse;
 
 /**
  * @author uhyils <247452312@qq.com>
@@ -30,7 +30,7 @@ public interface RedisProtofuseHandler {
      *
      * @return
      */
-    LoginResInfo redisLogin(RedisAuthCommand redisCommand, RedisTcpLink redisTcpLink);
+    LoginResInfo redisLogin(AuthRedisCommand redisCommand, RedisTcpLink redisTcpLink);
 
     /**
      * 获取有权限的数据库列表
@@ -38,7 +38,6 @@ public interface RedisProtofuseHandler {
      * @return
      */
     List<NamespaceInfo> getAllNamespaceInfo();
-
 
 
     /**
@@ -57,7 +56,6 @@ public interface RedisProtofuseHandler {
      * @return
      */
     List<ModuleDTO> findTableByUserIdAndNamespace(Long userId, List<String> databases);
-
 
 
     /**
@@ -127,7 +125,7 @@ public interface RedisProtofuseHandler {
      * @param sql
      * @param execute
      */
-    default void afterSqlInvoke(String sql, List<RedisResponse> execute) {
+    default void afterSqlInvoke(String sql, List<SimpleRedisResp> execute) {
 
     }
 
@@ -137,7 +135,7 @@ public interface RedisProtofuseHandler {
      * @param sqls
      * @param result
      */
-    default void afterAllSqlInvoke(String[] sqls, List<RedisResponse> result) {
+    default void afterAllSqlInvoke(String[] sqls, List<SimpleRedisResp> result) {
 
     }
 
@@ -158,4 +156,13 @@ public interface RedisProtofuseHandler {
     default boolean showResponseLog() {
         return false;
     }
+
+    /**
+     * 执行给定的SQL语句，支持查询、更新等多种操作。
+     *
+     * @param sql 待执行的SQL字符串
+     *
+     * @return 执行结果封装为MysqlResponse列表
+     */
+    List<SimpleRedisResp> execute(String sql, Long trace, List<Integer> rpcIds);
 }
