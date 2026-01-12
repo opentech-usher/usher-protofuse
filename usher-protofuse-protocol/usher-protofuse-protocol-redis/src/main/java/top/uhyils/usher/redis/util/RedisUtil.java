@@ -154,7 +154,9 @@ public final class RedisUtil {
     }
 
     public static int getBytesSize(byte[] packet) {
-        return (int) new RedisProto(packet).getFixedInt(3);
+        //        return (int) new RedisProto(packet).getFixedInt(3);
+        // todo 待完善
+        return 0;
     }
 
     /**
