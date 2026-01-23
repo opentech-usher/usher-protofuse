@@ -12,7 +12,7 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
 /**
  * 该表存放这存储过程和存储函数的参数信息以及存储函数的返回值，及我们一般意义上的存储过程和函数，统称为stored routines
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年09月13日 08时28分
  */
 public class IParameters extends AbstractSysModule {

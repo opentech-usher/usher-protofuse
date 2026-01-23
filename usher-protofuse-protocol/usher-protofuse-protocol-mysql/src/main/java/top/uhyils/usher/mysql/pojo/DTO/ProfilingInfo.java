@@ -8,7 +8,7 @@ import java.math.BigDecimal;
  * <p>
  * 这个情况下session2 去查询只会返回一个空表
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年09月08日 14时40分
  */
 public class ProfilingInfo implements Serializable {

@@ -12,7 +12,7 @@ import top.uhyils.usher.node.pojo.NodeModuleInfo;
 /**
  * 执行节点
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年01月08日 16时26分
  */
 public interface CallNode {

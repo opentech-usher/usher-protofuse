@@ -9,7 +9,7 @@ import java.io.Serializable;
  * 用于在系统各层之间传递用户相关信息
  * </p>
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @version 1.0
  * @date 文件创建日期 2021年08月25日 20时32分
  */

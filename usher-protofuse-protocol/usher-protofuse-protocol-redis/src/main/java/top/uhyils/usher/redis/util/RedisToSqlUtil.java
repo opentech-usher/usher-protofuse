@@ -4,7 +4,7 @@ package top.uhyils.usher.redis.util;
 import top.uhyils.usher.redis.pojo.cqe.RedisKeyInfo;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年11月29日 10时48分
  */
 public class RedisToSqlUtil {

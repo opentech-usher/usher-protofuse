@@ -10,7 +10,7 @@ import top.uhyils.usher.annotation.Nullable;
 import top.uhyils.usher.plan.pojo.SqlComment;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2023年05月16日 14时50分
  */
 public final class SqlStringUtil {

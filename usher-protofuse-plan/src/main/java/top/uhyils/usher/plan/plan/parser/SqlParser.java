@@ -8,7 +8,7 @@ import top.uhyils.usher.plan.plan.SqlPlan;
 /**
  * sql解析器
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年03月29日 08时41分
  */
 public interface SqlParser {

@@ -1,7 +1,7 @@
 package top.uhyils.usher.mysql.enums;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年03月21日 10时14分
  */
 public enum ProtocolTypeEnum {

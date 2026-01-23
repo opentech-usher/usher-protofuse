@@ -5,7 +5,7 @@ import java.util.List;
 import top.uhyils.usher.common.util.StringUtil;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @version 1.0
  * @date 文件创建日期 2021年11月06日 15时39分
  */

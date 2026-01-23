@@ -10,7 +10,7 @@ import top.uhyils.usher.redis.pojo.cqe.resp.AbstractRedisResp;
 import top.uhyils.usher.redis.pojo.cqe.resp.SimpleRedisResp;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年11月24日 18时18分
  */
 public class ErrorRedisResp extends AbstractRedisResp {

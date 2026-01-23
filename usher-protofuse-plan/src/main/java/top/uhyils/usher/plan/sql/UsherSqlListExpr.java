@@ -10,7 +10,7 @@ import java.util.Objects;
 import top.uhyils.usher.ustream.UStream;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2021年11月25日 09时24分
  */
 public class UsherSqlListExpr extends SQLExprImpl implements MySqlExpr {

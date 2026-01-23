@@ -28,7 +28,7 @@ import top.uhyils.usher.ustream.UStream;
 /**
  * 简单sql执行计划
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年08月26日 16时31分
  */
 public class BlockQuerySelectSqlPlanImpl extends BlockQuerySelectSqlPlan {

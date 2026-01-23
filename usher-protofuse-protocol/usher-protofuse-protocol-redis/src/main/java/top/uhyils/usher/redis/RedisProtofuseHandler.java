@@ -16,7 +16,7 @@ import top.uhyils.usher.redis.pojo.cqe.resp.SimpleRedisResp;
 import top.uhyils.usher.redis.pojo.entity.RedisTcpLink;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年10月18日 11时13分
  */
 public interface RedisProtofuseHandler {

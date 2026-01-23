@@ -3,7 +3,7 @@ package top.uhyils.usher.mysql.enums;
 /**
  * 执行计划类型
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年04月01日 16时19分
  */
 public enum MysqlPlanTypeEnum {

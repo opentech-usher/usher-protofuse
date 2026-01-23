@@ -35,7 +35,7 @@ import top.uhyils.usher.plan.util.SqlStringUtil;
 import top.uhyils.usher.plan.util.UsherSqlPlanUtil;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年08月26日 16时33分
  */
 public class ResultMappingPlanImpl extends AbstractResultMappingPlan {

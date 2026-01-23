@@ -26,7 +26,7 @@ import top.uhyils.usher.plan.plan.parser.SqlParser;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2023年08月30日 17时41分
  */
 public final class PlanUtil {

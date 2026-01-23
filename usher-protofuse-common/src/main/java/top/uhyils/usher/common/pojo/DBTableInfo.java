@@ -7,7 +7,7 @@ import top.uhyils.usher.common.enums.ModuleTypeEnum;
 /**
  * 表信息
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年09月08日 09时30分
  */
 public class DBTableInfo implements Serializable {

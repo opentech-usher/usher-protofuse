@@ -23,7 +23,7 @@ import top.uhyils.usher.plan.util.UsherSqlPlanUtil;
 /**
  * sql 方法
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2023年04月25日 16时45分
  */
 public enum SqlMethodEnum {

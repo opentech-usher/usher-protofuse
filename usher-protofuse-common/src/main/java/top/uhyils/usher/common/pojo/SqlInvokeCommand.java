@@ -8,7 +8,7 @@ import top.uhyils.usher.common.enums.InvokeTypeEnum;
 /**
  * 对接中心执行方法command
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年08月12日 10时19分
  */
 public class SqlInvokeCommand implements Serializable {

@@ -19,7 +19,7 @@ import org.slf4j.LoggerFactory;
 /**
  * 加密算法
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2020年04月26日 14时19分
  */
 public class AESUtil {

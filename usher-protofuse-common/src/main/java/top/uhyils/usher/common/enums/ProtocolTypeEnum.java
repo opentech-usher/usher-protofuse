@@ -4,7 +4,7 @@ package top.uhyils.usher.common.enums;
 import java.util.Objects;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年10月27日 11时10分
  */
 public enum ProtocolTypeEnum {

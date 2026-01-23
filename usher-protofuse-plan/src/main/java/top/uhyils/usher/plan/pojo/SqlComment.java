@@ -10,7 +10,7 @@ import top.uhyils.usher.util.StringUtil;
 /**
  * sql注释部分
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年11月12日 09时55分
  */
 public class SqlComment implements Serializable {

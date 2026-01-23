@@ -9,7 +9,7 @@ import java.io.Serializable;
  * 通过ThreadLocal在请求处理链中传递
  * </p>
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年01月08日 16时51分
  */
 public class ProtofuseSession implements Serializable {

@@ -59,7 +59,7 @@ import top.uhyils.usher.plan.sql.UsherSQLSelectItem;
  * <p>
  * 注: 为什么没有 select a.id,(select b.`name` from user b where b.id  = a.id ) as name from user a where a.id in (1,2) 这种复杂子查询? 因为这种sql语句在解析为执行计划时会优化为 SELECT a.id, b.age FROM `user` a INNER JOIN `user` b ON a.id = b.id WHERE a.id IN ( 1, 2 )
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年08月26日 15时57分
  */
 public abstract class AbstractResultMappingPlan extends AbstractSqlSqlPlan {

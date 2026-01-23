@@ -26,7 +26,7 @@ import top.uhyils.usher.util.MapUtil;
 /**
  * case sql执行计划
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年08月26日 16时31分
  */
 public class CaseSqlPlanImpl extends CaseSqlPlan {

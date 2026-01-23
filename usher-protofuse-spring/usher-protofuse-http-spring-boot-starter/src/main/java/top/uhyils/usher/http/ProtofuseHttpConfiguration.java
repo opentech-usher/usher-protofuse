@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Bean;
 import top.uhyils.usher.http.netty.HttpNettyServer;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年10月18日 11时25分
  */
 @AutoConfigureAfter(HttpProtofuseHandler.class)

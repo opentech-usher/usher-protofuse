@@ -6,7 +6,7 @@ import java.util.Date;
 /**
  * 存储子程序（存储程序和函数）的信息
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年09月13日 08时56分
  */
 public class RoutinesInfo implements Serializable {

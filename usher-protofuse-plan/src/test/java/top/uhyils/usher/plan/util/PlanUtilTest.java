@@ -6,7 +6,7 @@ import top.uhyils.usher.plan.pojo.SqlComment;
 
 /**
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年11月12日 09时29分
  */
 class PlanUtilTest {

@@ -21,7 +21,7 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
 /**
  * 里面记录了mysql所有库中所有表的字段信息
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年09月08日 14时24分
  */
 public class IColumns extends AbstractSysModule {

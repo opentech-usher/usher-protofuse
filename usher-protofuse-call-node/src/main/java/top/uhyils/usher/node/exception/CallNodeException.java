@@ -8,7 +8,7 @@ import top.uhyils.usher.common.exception.ProtofuseException;
  * <p>
  * 该异常类用于处理调用节点过程中发生的异常情况，继承自ProtofuseException
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年10月16日 15时48分
  */
 public class CallNodeException extends ProtofuseException {

@@ -57,7 +57,7 @@ import top.uhyils.usher.redis.pojo.cqe.resp.impl.ArraysRedisResp;
 import top.uhyils.usher.redis.pojo.cqe.resp.impl.AttributesRedisResp;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年11月25日 11时10分
  */
 public enum RedisCommandTypeEnum {

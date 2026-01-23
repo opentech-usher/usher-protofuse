@@ -11,7 +11,7 @@ import top.uhyils.usher.mysql.pojo.DTO.PrepareInfo;
 /**
  * mysql此次tcp请求的连接信息
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年03月22日 19时24分
  */
 public class MysqlTcpLink {

@@ -15,7 +15,7 @@ import top.uhyils.usher.plan.pojo.ISchemaPrivilegesInfo;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2023年08月23日 13时51分
  */
 public class ISchemaPrivileges extends AbstractSysModule {

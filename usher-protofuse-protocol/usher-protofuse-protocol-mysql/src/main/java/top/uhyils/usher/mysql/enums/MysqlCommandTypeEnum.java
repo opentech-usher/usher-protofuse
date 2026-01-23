@@ -6,7 +6,7 @@ import top.uhyils.usher.common.exception.ProtofuseException;
 /**
  * mysql请求类型代码
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @version 1.0
  * @date 文件创建日期 2021年11月03日 18时29分
  */

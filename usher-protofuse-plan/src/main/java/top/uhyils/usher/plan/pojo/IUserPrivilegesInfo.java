@@ -5,7 +5,7 @@ import java.io.Serializable;
 /**
  * 用户表的另一个显示
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2023年08月23日 13时53分
  */
 public class IUserPrivilegesInfo implements Serializable {

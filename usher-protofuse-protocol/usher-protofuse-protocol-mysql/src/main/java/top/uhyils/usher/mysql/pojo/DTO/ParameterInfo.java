@@ -5,7 +5,7 @@ import java.io.Serializable;
 /**
  * 视图信息
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年09月13日 08时34分
  */
 public class ParameterInfo implements Serializable {

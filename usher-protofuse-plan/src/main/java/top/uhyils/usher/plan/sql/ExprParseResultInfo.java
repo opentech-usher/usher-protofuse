@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * 局部字符串解析结果
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2023年08月31日 12时26分
  */
 public class ExprParseResultInfo<T> implements Serializable {

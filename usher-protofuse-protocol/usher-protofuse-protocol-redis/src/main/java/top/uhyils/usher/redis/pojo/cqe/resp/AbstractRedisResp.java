@@ -8,7 +8,7 @@ import top.uhyils.usher.redis.content.RedisContent;
 import top.uhyils.usher.ustream.UStream;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年11月24日 18时16分
  */
 public abstract class AbstractRedisResp implements SimpleRedisResp {

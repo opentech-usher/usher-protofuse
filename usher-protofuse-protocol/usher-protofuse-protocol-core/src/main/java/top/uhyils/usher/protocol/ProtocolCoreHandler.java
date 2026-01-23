@@ -12,7 +12,7 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
 /**
  * 协议核心处理
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年10月27日 11时22分
  */
 public interface ProtocolCoreHandler {

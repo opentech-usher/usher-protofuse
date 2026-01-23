@@ -19,7 +19,7 @@ import top.uhyils.usher.mysql.pojo.response.MysqlResponse;
 import top.uhyils.usher.pojo.DTO.LoginResInfo;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年10月18日 11时13分
  */
 public interface MysqlProtofuseHandler {

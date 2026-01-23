@@ -35,7 +35,7 @@ import top.uhyils.usher.plan.pojo.SqlTableSourceBinaryTreePool;
 import top.uhyils.usher.plan.sql.UsherSqlListExpr;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年01月09日 16时18分
  */
 public abstract class AbstractSqlParser implements SqlParser {

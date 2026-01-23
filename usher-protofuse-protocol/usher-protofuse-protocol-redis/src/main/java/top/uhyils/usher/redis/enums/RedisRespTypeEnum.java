@@ -20,7 +20,7 @@ import top.uhyils.usher.redis.util.RedisProto;
 import top.uhyils.usher.util.Pair;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年11月24日 17时52分
  */
 public enum RedisRespTypeEnum {

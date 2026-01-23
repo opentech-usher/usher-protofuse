@@ -22,7 +22,7 @@ import top.uhyils.usher.plan.util.PlanUtil;
  * rpc可以根据请求的节点拼装为一个sql语句 再跑mysql的逻辑
  * mq可以根据topic 和tag 来确定一个节点 拼装撑sql后执行
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年01月08日 16时34分
  */
 public class SqlCallCallNode extends AbstractCallNode {

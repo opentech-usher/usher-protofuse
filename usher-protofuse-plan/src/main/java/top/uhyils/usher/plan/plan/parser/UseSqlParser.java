@@ -13,7 +13,7 @@ import top.uhyils.usher.plan.util.SqlStringUtil;
 /**
  * sql
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2023年08月29日 10时20分
  */
 public class UseSqlParser implements SqlParser {

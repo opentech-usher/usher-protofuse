@@ -12,7 +12,7 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
 /**
  * 排序规则
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2023年08月02日 10时39分
  */
 public class ICollatinos extends AbstractSysModule {

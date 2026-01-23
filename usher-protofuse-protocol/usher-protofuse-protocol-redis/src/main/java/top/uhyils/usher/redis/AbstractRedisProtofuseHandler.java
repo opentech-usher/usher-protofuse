@@ -39,7 +39,7 @@ import top.uhyils.usher.ustream.UStream;
 /**
  * 抽象Redis协议处理器，用于处理与Redis客户端之间的通信、认证及SQL执行等操作。
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年10月18日 15时42分
  */
 public abstract class AbstractRedisProtofuseHandler extends AbstractProtocolCoreHandler implements RedisProtofuseHandler {

@@ -6,7 +6,7 @@ import top.uhyils.usher.redis.pojo.cqe.resp.impl.ErrorRedisResp;
 import top.uhyils.usher.redis.pojo.cqe.resp.impl.StringRedisResp;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年11月29日 10时04分
  */
 public class RedisRespFactory {

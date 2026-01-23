@@ -19,7 +19,7 @@ import top.uhyils.usher.ustream.UStream;
  * information_schema库 SCHEMATA表
  * 提供了关于数据库中的库的信息。详细表述了某个库的名称，默认编码，排序规则。
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年09月01日 14时22分
  */
 public class ISchemata extends AbstractSysModule {

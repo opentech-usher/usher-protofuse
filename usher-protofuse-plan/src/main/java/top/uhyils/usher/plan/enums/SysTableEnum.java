@@ -34,7 +34,7 @@ import top.uhyils.usher.plan.pojo.sys.SysTable;
 /**
  * 系统表枚举
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年09月01日 13时46分
  */
 public enum SysTableEnum {

@@ -16,7 +16,7 @@ import top.uhyils.usher.plan.util.UsherSqlPlanUtil;
 /**
  * 表达式执行计划
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2023年08月20日 13时13分
  */
 public class BinarySqlPlanImpl extends BinarySqlPlan {

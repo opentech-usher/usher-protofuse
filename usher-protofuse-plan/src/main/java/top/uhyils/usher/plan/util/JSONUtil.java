@@ -5,7 +5,7 @@ import com.alibaba.fastjson2.JSONObject;
 import top.uhyils.usher.plan.exception.SqlParseException;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2023年08月24日 17时35分
  */
 public final class JSONUtil {

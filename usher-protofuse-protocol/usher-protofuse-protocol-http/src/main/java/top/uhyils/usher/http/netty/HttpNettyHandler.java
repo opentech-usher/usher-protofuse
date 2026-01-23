@@ -24,7 +24,7 @@ import top.uhyils.usher.http.HttpProtofuseHandler;
 /**
  * http相关处理
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年10月24日 16时52分
  */
 public class HttpNettyHandler extends SimpleChannelInboundHandler<FullHttpRequest> {

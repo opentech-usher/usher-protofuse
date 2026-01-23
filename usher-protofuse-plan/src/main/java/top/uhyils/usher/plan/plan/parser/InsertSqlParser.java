@@ -10,7 +10,7 @@ import top.uhyils.usher.plan.plan.SqlPlan;
 /**
  * 常规insert语句解析类
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @version 1.0
  * @date 文件创建日期 2025年1月9日 15时50分
  */

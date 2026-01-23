@@ -6,7 +6,7 @@ import top.uhyils.usher.plan.pojo.IUserPrivilegesInfo;
 import top.uhyils.usher.plan.pojo.MUserInfo;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年01月10日 16时32分
  */
 public class CompanyAssembler {

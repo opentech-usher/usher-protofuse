@@ -15,7 +15,7 @@ import org.slf4j.LoggerFactory;
 import top.uhyils.usher.http.HttpProtofuseHandler;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年03月22日 09时18分
  */
 public class HttpNettyServer extends ChannelInitializer<SocketChannel> {

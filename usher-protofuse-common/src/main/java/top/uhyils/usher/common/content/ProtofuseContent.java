@@ -4,7 +4,7 @@ import com.alibaba.ttl.TransmittableThreadLocal;
 import top.uhyils.usher.common.user.ProtofuseSession;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年01月09日 19时39分
  */
 public class ProtofuseContent {

@@ -3,7 +3,7 @@ package top.uhyils.usher.mysql.enums;
 import java.util.Objects;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @version 1.0
  * @date 文件创建日期 2021年10月19日 08时30分
  */

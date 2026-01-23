@@ -23,7 +23,7 @@ import top.uhyils.usher.common.util.StringUtil;
 /**
  * redis协议解析方法
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年03月18日 08时51分
  */
 public final class RedisUtil {

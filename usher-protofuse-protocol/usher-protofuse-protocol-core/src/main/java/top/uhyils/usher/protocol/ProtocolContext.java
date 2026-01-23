@@ -8,7 +8,7 @@ import top.uhyils.usher.common.user.LoginUserDTO;
 /**
  * 存储协议上下文信息
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年10月27日 11时23分
  */
 public class ProtocolContext {

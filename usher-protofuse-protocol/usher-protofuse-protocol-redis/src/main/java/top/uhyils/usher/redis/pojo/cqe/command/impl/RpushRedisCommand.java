@@ -10,7 +10,7 @@ import top.uhyils.usher.redis.pojo.cqe.resp.impl.AttributesRedisResp;
 /**
  * 描述: RPUSH命令
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年11月29日 09时53分
  */
 public class RpushRedisCommand extends AbstractRedisCommand {

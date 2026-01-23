@@ -20,7 +20,7 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
 /**
  * information_schema.TABLES 表
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年09月08日 09时13分
  */
 public class ITables extends AbstractSysModule {

@@ -12,7 +12,7 @@ import top.uhyils.usher.mysql.util.MysqlUtil;
 /**
  * 预处理ok报文
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @version 1.0
  * @date 文件创建日期 2021年11月04日 20时04分
  */

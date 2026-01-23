@@ -4,7 +4,7 @@ package top.uhyils.usher.mysql.pojo.DTO;
 import top.uhyils.usher.mysql.enums.FieldTypeToByteEnum;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @version 1.0
  * @date 文件创建日期 2021年11月06日 16时33分
  */

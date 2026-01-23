@@ -8,7 +8,7 @@ import top.uhyils.usher.common.enums.InvokeTypeEnum;
 import top.uhyils.usher.common.exception.ProtofuseException;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年08月15日 09时19分
  */
 public class SqlInvokeCommandBuilder {

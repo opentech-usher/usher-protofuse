@@ -5,7 +5,7 @@ import java.io.Serializable;
 /**
  * 全局系统参数
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年09月22日 09时58分
  */
 public class GlobalVariablesInfo implements Serializable {

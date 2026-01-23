@@ -83,7 +83,7 @@ import top.uhyils.usher.protocol.ProtocolContext;
 /**
  * 抽象MySQL协议处理器，用于处理与MySQL客户端之间的通信、认证及SQL执行等操作。
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年10月18日 15时42分
  */
 public abstract class AbstractMysqlProtofuseHandler extends AbstractProtocolCoreHandler implements MysqlProtofuseHandler {

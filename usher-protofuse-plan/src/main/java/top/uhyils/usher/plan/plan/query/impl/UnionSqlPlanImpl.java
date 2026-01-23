@@ -9,7 +9,7 @@ import top.uhyils.usher.plan.plan.query.UnionSqlPlan;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年08月26日 16时34分
  */
 public class UnionSqlPlanImpl extends UnionSqlPlan {

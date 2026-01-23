@@ -12,7 +12,7 @@ import top.uhyils.usher.util.Asserts;
 import top.uhyils.usher.util.StringUtil;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年11月24日 18时50分
  */
 public class IntegerRedisResp extends AbstractRedisResp {

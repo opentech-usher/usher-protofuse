@@ -23,7 +23,7 @@ import top.uhyils.usher.plan.sql.ExprParseResultInfo;
 import top.uhyils.usher.plan.util.UsherSqlPlanUtil;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年01月09日 16时36分
  */
 public class UpdateSqlPlanImpl extends AbstractSqlSqlPlan {

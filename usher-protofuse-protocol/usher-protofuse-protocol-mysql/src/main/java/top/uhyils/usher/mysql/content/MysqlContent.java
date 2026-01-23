@@ -9,7 +9,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import top.uhyils.usher.mysql.pojo.entity.MysqlTcpLink;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年03月22日 19时25分
  */
 public class MysqlContent {

@@ -19,7 +19,7 @@ import top.uhyils.usher.node.util.HttpUtil;
 import top.uhyils.usher.util.LogUtil;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年01月10日 09时01分
  */
 public class HttpLeafCallNode extends AbstractLeafCallNode {

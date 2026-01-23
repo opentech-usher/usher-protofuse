@@ -12,7 +12,7 @@ import top.uhyils.usher.plan.PlanHandler;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年09月16日 09时54分
  */
 public class IView extends AbstractSysModule {

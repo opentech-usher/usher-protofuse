@@ -18,7 +18,7 @@ import top.uhyils.usher.plan.util.SqlStringUtil;
  * 所有系统模块都应继承此类并实现具体的查询逻辑
  * </p>
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2023年08月01日 10时14分
  */
 public abstract class AbstractSysModule implements SysTable {

@@ -10,7 +10,7 @@ import top.uhyils.usher.redis.decode.RedisDecoder;
 /**
  * redis协议的处理器
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年03月22日 19时19分
  */
 public class RedisInfoNettyHandler extends ChannelInboundHandlerAdapter implements ChannelInboundHandler {

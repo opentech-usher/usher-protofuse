@@ -5,7 +5,7 @@ import java.util.Map;
 /**
  * use命令
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2023年08月29日 10时25分
  */
 public abstract class UsePlan extends AbstractSqlSqlPlan {

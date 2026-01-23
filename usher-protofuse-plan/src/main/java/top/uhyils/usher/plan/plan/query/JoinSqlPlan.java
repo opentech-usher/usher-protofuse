@@ -30,7 +30,7 @@ import top.uhyils.usher.plan.util.SqlStringUtil;
 import top.uhyils.usher.plan.util.UsherSqlPlanUtil;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2023年07月31日 15时35分
  */
 public abstract class JoinSqlPlan extends AbstractSqlSqlPlan {

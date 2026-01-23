@@ -17,7 +17,7 @@ import top.uhyils.usher.common.exception.ProtofuseException;
  * - 预留位(第60-64位)：5位预留位，供其他业务使用
  * </p>
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2020年12月06日 19时27分
  */
 public class IdUtil {

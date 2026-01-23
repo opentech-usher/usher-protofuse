@@ -11,7 +11,7 @@ import top.uhyils.usher.plan.PlanHandler;
 import top.uhyils.usher.plan.pojo.NodeInvokeResult;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2023年08月11日 16时15分
  */
 public class MProc extends AbstractSysModule {

@@ -4,7 +4,7 @@ package top.uhyils.usher.common.plugin;
 import top.uhyils.usher.common.enums.ProtocolTypeEnum;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年10月27日 11时09分
  */
 public interface PluginHandler {

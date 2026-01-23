@@ -5,7 +5,7 @@ import java.util.Optional;
 import top.uhyils.usher.common.user.LoginUserDTO;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @version 1.0
  * @date 文件创建日期 2021年08月22日 16时27分
  */

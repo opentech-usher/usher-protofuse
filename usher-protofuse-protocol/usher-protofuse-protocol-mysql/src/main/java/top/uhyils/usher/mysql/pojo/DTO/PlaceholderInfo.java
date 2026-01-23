@@ -3,7 +3,7 @@ package top.uhyils.usher.mysql.pojo.DTO;
 /**
  * 执行计划入参占位符
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年03月29日 09时18分
  */
 public class PlaceholderInfo {

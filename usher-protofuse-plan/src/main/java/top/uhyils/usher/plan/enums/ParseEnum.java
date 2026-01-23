@@ -12,7 +12,7 @@ import top.uhyils.usher.plan.plan.parser.UpdateSqlParser;
 import top.uhyils.usher.ustream.UStream;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年01月09日 09时05分
  */
 public enum ParseEnum {

@@ -7,7 +7,7 @@ import top.uhyils.usher.util.Asserts;
 /**
  * redis key 在当前框架中映射的sql规则
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年11月29日 10时28分
  */
 public class RedisKeyInfo implements Serializable {

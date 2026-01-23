@@ -5,7 +5,7 @@ import java.util.Objects;
 /**
  * 预处理标志位
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @version 1.0
  * @date 文件创建日期 2021年11月06日 15时04分
  */

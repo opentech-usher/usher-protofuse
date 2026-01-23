@@ -21,7 +21,7 @@ import top.uhyils.usher.plan.util.SqlStringUtil;
 /**
  * 系统变量
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年09月22日 09时30分
  */
 public class PGlobalVariables extends AbstractSysModule {

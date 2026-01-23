@@ -10,7 +10,7 @@ import java.util.Map;
 /**
  * http请求类
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2020年07月26日 10时56分
  */
 public final class HttpUtil {

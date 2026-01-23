@@ -7,7 +7,7 @@ import top.uhyils.usher.redis.enums.RedisRespTypeEnum;
 /**
  * 简单的redis命令
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年11月24日 18时13分
  */
 public interface SimpleRedisResp extends Comparable<SimpleRedisResp> {

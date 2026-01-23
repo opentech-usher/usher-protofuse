@@ -13,7 +13,7 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
  * 存储子程序（存储程序和函数）的信息
  * 提供有关存储例程(存储过程和存储函数)的信息。该ROUTINES表不包括内置SQL函数或用户定义函数(UDF)
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年09月13日 08时55分
  */
 public class IRoutines extends AbstractSysModule {

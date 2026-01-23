@@ -10,7 +10,7 @@ import java.util.Map;
 import top.uhyils.usher.plan.plan.SqlPlan;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年03月29日 08时54分
  */
 public class SetSqlParser implements SqlParser {

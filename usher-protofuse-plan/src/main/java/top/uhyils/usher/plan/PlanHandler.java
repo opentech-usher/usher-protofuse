@@ -7,7 +7,7 @@ import top.uhyils.usher.common.pojo.ModuleDTO;
 import top.uhyils.usher.common.user.LoginUserDTO;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年10月17日 11时04分
  */
 public interface PlanHandler {

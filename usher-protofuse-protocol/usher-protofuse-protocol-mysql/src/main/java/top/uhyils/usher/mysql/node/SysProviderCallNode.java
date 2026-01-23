@@ -16,7 +16,7 @@ import top.uhyils.usher.plan.pojo.NodeInvokeResult;
 import top.uhyils.usher.plan.pojo.sys.SysTable;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年09月01日 11时02分
  */
 public class SysProviderCallNode implements CallNode {

@@ -5,7 +5,7 @@ import java.io.Serializable;
 /**
  * 引擎信息
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年09月14日 09时42分
  */
 public class EnginesInfo implements Serializable {

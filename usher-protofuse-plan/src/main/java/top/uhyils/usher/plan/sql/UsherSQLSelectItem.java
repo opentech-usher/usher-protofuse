@@ -6,7 +6,7 @@ import com.alibaba.druid.sql.ast.statement.SQLSelectItem;
 import top.uhyils.usher.plan.enums.SqlMethodEnum;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2023年08月01日 11时50分
  */
 public class UsherSQLSelectItem extends SQLSelectItem {

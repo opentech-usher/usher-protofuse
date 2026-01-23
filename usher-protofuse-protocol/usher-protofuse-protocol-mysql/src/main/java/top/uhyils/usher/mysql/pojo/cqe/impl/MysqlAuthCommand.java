@@ -22,7 +22,7 @@ import top.uhyils.usher.pojo.DTO.LoginResInfo;
 /**
  * 客户端登录请求
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @version 1.0
  * @date 文件创建日期 2021年11月03日 15时03分
  */

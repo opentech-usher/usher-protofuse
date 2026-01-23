@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 /**
  * 用户表
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2023年08月23日 11时10分
  */
 public class MUserInfo implements Serializable {

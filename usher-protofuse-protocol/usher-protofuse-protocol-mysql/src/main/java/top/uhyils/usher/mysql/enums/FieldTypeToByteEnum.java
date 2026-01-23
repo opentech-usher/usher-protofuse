@@ -10,7 +10,7 @@ import top.uhyils.usher.mysql.util.MysqlProto;
 /**
  * mysql列类型
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @version 1.0
  * @date 文件创建日期 2021年11月04日 14时27分
  */

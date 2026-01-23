@@ -5,7 +5,7 @@ import java.io.Serializable;
 /**
  * 列信息
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年09月08日 14时40分
  */
 public class ColumnsInfo implements Serializable {

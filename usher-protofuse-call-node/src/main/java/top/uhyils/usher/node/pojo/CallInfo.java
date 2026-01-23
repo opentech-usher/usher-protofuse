@@ -9,7 +9,7 @@ import top.uhyils.usher.common.enums.InvokeTypeEnum;
 /**
  * 叶子节点真正执行时需要的信息
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年01月10日 09时39分
  */
 public class CallInfo implements Serializable {

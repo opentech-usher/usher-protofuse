@@ -8,7 +8,7 @@ import top.uhyils.usher.common.pojo.FieldInfo;
 import top.uhyils.usher.plan.plan.SqlPlan;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年03月24日 19时03分
  */
 public class NodeInvokeResult implements Serializable {

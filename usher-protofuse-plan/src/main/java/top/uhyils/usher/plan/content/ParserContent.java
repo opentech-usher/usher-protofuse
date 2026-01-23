@@ -11,7 +11,7 @@ import top.uhyils.usher.plan.plan.parser.SqlParser;
 import top.uhyils.usher.plan.plan.parser.UseSqlParser;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年01月11日 13时20分
  */
 public class ParserContent {

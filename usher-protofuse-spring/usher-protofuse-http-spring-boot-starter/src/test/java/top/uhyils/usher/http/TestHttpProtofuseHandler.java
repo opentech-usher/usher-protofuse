@@ -25,7 +25,7 @@ import top.uhyils.usher.node.pojo.CallInfo;
 import top.uhyils.usher.node.pojo.NodeModuleInfo;
 
 /**
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年10月18日 15时26分
  */
 public class TestHttpProtofuseHandler extends AbstractHttpProtofuseHandler {

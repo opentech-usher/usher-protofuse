@@ -5,7 +5,7 @@ import java.io.Serializable;
 /**
  * 根节点对应的实际执行的信息,对外表现为一个数据库表,所以类名为tableInfo
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年01月10日 09时28分
  */
 public class NodeModuleInfo implements Serializable {

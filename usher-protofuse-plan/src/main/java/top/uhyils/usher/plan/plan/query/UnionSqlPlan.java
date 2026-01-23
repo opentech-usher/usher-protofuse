@@ -8,7 +8,7 @@ import top.uhyils.usher.plan.plan.AbstractSqlSqlPlan;
 /**
  * union语句执行计划
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2022年08月26日 15时56分
  */
 public abstract class UnionSqlPlan extends AbstractSqlSqlPlan {

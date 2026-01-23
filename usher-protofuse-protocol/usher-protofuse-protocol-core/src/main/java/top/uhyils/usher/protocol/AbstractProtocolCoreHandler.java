@@ -22,7 +22,7 @@ import top.uhyils.usher.plan.util.PlanUtil;
 /**
  * 抽象协议核心处理模板
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @date 文件创建日期 2025年10月27日 14时04分
  */
 public abstract class AbstractProtocolCoreHandler implements ProtocolCoreHandler {

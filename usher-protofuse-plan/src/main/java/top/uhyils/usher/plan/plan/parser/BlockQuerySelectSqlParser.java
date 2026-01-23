@@ -42,7 +42,7 @@ import top.uhyils.usher.plan.sql.UsherSQLSelectItem;
 /**
  * 常规查询语句解析类
  *
- * @author uhyils <247452312@qq.com>
+ * @author uhyils 「247452312@qq.com」
  * @version 1.0
  * @date 文件创建日期 2021年11月20日 14时18分
  */
