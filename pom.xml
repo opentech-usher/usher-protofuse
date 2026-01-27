@@ -30,12 +30,7 @@
         </license>
     </licenses>
 
-    <distributionManagement>
-        <snapshotRepository>
-            <url>https://central.sonatype.com</url>
-            <id>usher</id>
-        </snapshotRepository>
-    </distributionManagement>
+
 
     <modules>
         <module>usher-protofuse-common</module>
